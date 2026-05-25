@@ -3,7 +3,7 @@
 We loosely follow the [GNU Coding Standards](https://www.gnu.org/prep/standards/standards.html) with some local deviations. Whether you agree with them or not, do check it out—it is an educational read. In a nutshell:
 
 - Use templates for new files (see [maint/templates](https://github.com/MidnightCommander/mc/tree/master/maint/templates) in the source tree)
-- Maximum line width is 100 characters[1](#fn:1)
+- Maximum line width is 100 characters
 - No tabs, indent with 4 spaces
 - No trailing whitespace
 
@@ -268,7 +268,8 @@ Right
 
 ```
 {
-    while (TRUE) {
+    while (TRUE)
+    {
         int foo = 0;
 
         do_bar (foo);
@@ -281,7 +282,8 @@ Wrong
 ```
 {
     int foo = 0;
-    while (TRUE) {
+    while (TRUE)
+    {
         do_bar (foo);
     }
 }
