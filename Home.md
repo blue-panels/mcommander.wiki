@@ -1,4 +1,4 @@
-Welcome to the mcdev wiki!
+Welcome to the wiki!
 
 [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style)
 

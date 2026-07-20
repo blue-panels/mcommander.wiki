@@ -1,4 +1,4 @@
-# mcdev v6.0.1 (2026-07-20)
+# v6.0.1 (2026-07-20)
 
 Based on GNU Midnight Commander 4.8.33.
 
