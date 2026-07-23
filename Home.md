@@ -70,16 +70,6 @@ get room for a command.
 
 ![Hide a panel, run a command](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/panel-hide.gif)
 
-## Getting help
-
-Press `F1` inside mc, or read the `mc(1)`, `mcedit(1)` and `mcview(1)`
-manual pages.
-
-For a problem, open an
-[issue](https://github.com/ilia-maslakov/mcdev/issues) with `mc --version`,
-your OS and distribution, and the compiler and configure flags if you know
-them. For a crash, attach a backtrace: `gdb mc core`, then `where`.
-
 ## Elsewhere
 
 - [Releases](https://github.com/ilia-maslakov/mcdev/wiki/Releases), what
