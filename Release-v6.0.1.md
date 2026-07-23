@@ -77,8 +77,9 @@ user-editable view modes, and the file manager can now host a real shell.
   dependency-free built-in parsers with the YAML subset stated as a grammar;
   XML and HTML use libxml2. Hardened against deep nesting and alias bombs, and
   fuzzed with ASan and UBSan. The `mcview_structured_auto` option opens
-  supported extensions in tree mode directly, and the mctree panel plugin is
-  removed in favour of this mode.
+  supported extensions in tree mode directly. The mctree panel plugin is
+  removed in favour of this mode; its tree model stays as an internal library
+  that the viewer builds on.
   ([#80](https://github.com/ilia-maslakov/mcdev/pull/80))
 
 - **Grep-style live filter.** A filtered view over the same datasource, so only
@@ -135,7 +136,8 @@ user-editable view modes, and the file manager can now host a real shell.
 ### mcterm
 
 - **Embedded terminal.** An optional PTY widget running an interactive shell
-  inside the file manager, emulated with libvterm. Ctrl+O toggles it. The shell
+  inside the file manager, drawn through the viewer's own terminal emulator, so
+  it adds no library dependency. Ctrl+O toggles it. The shell
   starts in the panel's directory and stays in sync with it through OSC 7
   tracking. Supports command-line passthrough, prompt detection, mouse, and
   focus cycling between panel and terminal.
