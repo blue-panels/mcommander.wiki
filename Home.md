@@ -70,18 +70,6 @@ get room for a command.
 
 ![Hide a panel, run a command](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/panel-hide.gif)
 
-## Building
-
-```sh
-./autogen.sh          # from a git checkout
-./configure
-make
-sudo make install
-```
-
-`INSTALL` in the source tree lists the dependencies. `mc --version`
-identifies this fork.
-
 ## Getting help
 
 Press `F1` inside mc, or read the `mc(1)`, `mcedit(1)` and `mcview(1)`
