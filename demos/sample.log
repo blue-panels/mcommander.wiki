@@ -1,0 +1,25 @@
+2026-07-22 09:00:01 INFO  server starting on :8080
+2026-07-22 09:00:01 INFO  loading config from /etc/app.conf
+2026-07-22 09:00:02 INFO  connected to database
+2026-07-22 09:00:03 WARN  cache miss for key user:42
+2026-07-22 09:00:04 INFO  request GET /api/towns 200 12ms
+2026-07-22 09:00:05 ERROR failed to fetch town list: timeout after 5s
+2026-07-22 09:00:05 INFO  retrying request GET /api/towns
+2026-07-22 09:00:06 INFO  request GET /api/towns 200 34ms
+2026-07-22 09:00:07 WARN  slow query: SELECT * FROM stadt (820ms)
+2026-07-22 09:00:08 INFO  request POST /api/login 200 8ms
+2026-07-22 09:00:09 ERROR invalid credentials for user admin
+2026-07-22 09:00:10 INFO  request GET /api/health 200 1ms
+2026-07-22 09:00:11 INFO  background job started: cleanup
+2026-07-22 09:00:12 WARN  disk usage at 82%
+2026-07-22 09:00:13 ERROR disk write failed: /var/data/tmp: no space left
+2026-07-22 09:00:14 INFO  background job finished: cleanup
+2026-07-22 09:00:15 INFO  request GET /api/towns 200 11ms
+2026-07-22 09:00:16 INFO  request GET /api/towns 200 9ms
+2026-07-22 09:00:17 ERROR panic recovered in handler /api/report: nil pointer
+2026-07-22 09:00:18 INFO  request GET /api/health 200 1ms
+2026-07-22 09:00:19 WARN  cache miss for key user:7
+2026-07-22 09:00:20 INFO  request GET /api/towns 200 15ms
+2026-07-22 09:00:21 ERROR connection reset by peer: 10.0.0.5
+2026-07-22 09:00:22 INFO  request GET /api/health 200 2ms
+2026-07-22 09:00:23 INFO  shutting down gracefully

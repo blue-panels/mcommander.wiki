@@ -1,0 +1,30 @@
+# Demo-only keymap. Merged over mc's built-in defaults when mc is launched
+# with MC_KEYMAP pointing at this file, so it does NOT touch the real
+# ~/.config/mc/mc.keymap.
+#
+# Purpose: add keys VHS can send (Ctrl+letter, plain letters) where a demo
+# would otherwise need a function key or an Alt combo. VHS in this setup
+# does not accept F-keys or "Alt+<letter>", so we use Ctrl instead.
+
+[filemanager]
+# Ctrl-G opens the menu bar (default F9). Lets a demo reach menu items
+# such as arcmc's "Create archive" (hardcoded to Shift-F1/F11 in the
+# plugin, also registered in the Command menu) without a function key.
+Menu = f9; ctrl-g
+# Ctrl-K opens the plugin drive menu (default Alt-F1), used to enter panel
+# plugins like git/docker without the Alt-F1 combo.
+PluginDriveLeft = alt-f1; ctrl-k
+# Ctrl-W hides/shows the left panel (default Ctrl-F1), so a demo can hide
+# a panel and show subshell output under it without a function-key combo.
+PanelToggleLeft = ctrl-f1; ctrl-w
+
+[viewer]
+# Ctrl-L activates the grep-style live filter (default F6), which VHS
+# cannot send. FilterFollow (Ctrl-T) and next/prev (]/[) are already
+# VHS-friendly, so they need no rebind.
+FilterActivate = f6; ctrl-l
+
+[viewer:structured]
+# Ctrl-Y copies the current node's jq-path (default Alt-Enter), which VHS
+# cannot send as an Alt combo.
+StructCopyPath = alt-enter; ctrl-y

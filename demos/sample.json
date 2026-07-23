@@ -1,0 +1,18 @@
+{
+  "name": "mc",
+  "version": "6.0.1",
+  "based_on": "GNU Midnight Commander 4.8.33",
+  "plugins": ["git", "docker", "k8s", "mongodb", "s3", "arcmc"],
+  "viewer": {
+    "modes": ["text", "hex", "structured"],
+    "structured": {
+      "formats": ["json", "yaml", "xml", "html"],
+      "search": true,
+      "copy_path": "alt-enter"
+    }
+  },
+  "editor": {
+    "folding": true,
+    "undo_history": true
+  }
+}
