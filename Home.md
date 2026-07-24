@@ -86,6 +86,24 @@ The filter applies to the current data source and shows only the matching lines,
 
 ![Live filter over a log file](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-filter.gif)
 
+### Configuring and formatting logs
+
+The log fetch parameters can be changed directly in the viewer, without closing it or returning to the panel. You can set the number of records loaded, the time interval, fetching the log of the previous container instance, and continuous refresh mode.
+
+The fetched data can also be passed to an external command for transformation or formatting. This is available both for Docker logs, in the **Container logs source** dialog, and for Kubernetes logs, in the **Pod logs source** dialog.
+
+Without extra processing, structured logs, such as Serilog records in JSON, can be inconvenient to read:
+
+![A raw log stream](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/log_source_before.png)
+
+In the source dialog you can set the log fetch parameters and specify the processing command in the **Pipe through** field:
+
+![The log source dialog](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/log_source_dialog.png)
+
+After processing, the data is shown in a more readable form:
+
+![The formatted stream](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/log_source_after.png)
+
 ## ANSI and terminal recordings
 
 `mcview` gained support for ANSI colours and a terminal replay mode.
