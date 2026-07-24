@@ -258,11 +258,12 @@ The release also includes:
 
 ## Summary
 
-Version 6.0.1 is mostly devoted to three directions:
+Version 6.0.1 is mostly devoted to four directions:
 
 1. The move to extensible panel plugins.
 2. The development of the viewer for structured data, logs and terminal recordings.
-3. Improvements to the editor and the addition of an embedded command shell.
+3. Improvements to the editor.
+4. The addition of an embedded command shell.
 
 Five screenshots are enough to illustrate the page:
 
