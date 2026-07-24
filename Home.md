@@ -84,7 +84,7 @@ The filter offers:
 
 The filter applies to the current data source and shows only the matching lines, without creating a second file or a separate process.
 
-> **Screenshot:** streaming Docker logs with an active filter.
+![Live filter over a log file](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-filter.gif)
 
 ## ANSI and terminal recordings
 
