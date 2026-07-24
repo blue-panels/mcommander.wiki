@@ -49,6 +49,7 @@ RUN ./autogen.sh \
         --with-internal-edit \
         --with-diff-viewer \
         --with-screen=slang \
+        --enable-mcterm=yes \
         --enable-panel-plugin-arcmc=yes \
         --enable-panel-plugin-ftp=no \
         --enable-panel-plugin-s3=no \
@@ -65,8 +66,8 @@ RUN printf '/* demo: local modification shown by the git panel */\n' \
 
 WORKDIR /demo
 
-COPY demo.keymap sample.json sample.log /demo/
-COPY arcmc.tape git-panel.tape panel-hide.tape viewer-filter.tape viewer-tree.tape /demo/tapes/
+COPY demo.keymap sample.json sample.log sample.c /demo/
+COPY arcmc.tape git-panel.tape panel-hide.tape viewer-filter.tape viewer-tree.tape mcterm.tape fold.tape /demo/tapes/
 
 ENV MC_KEYMAP=/demo/demo.keymap \
     TERM=xterm-256color

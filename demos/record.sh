@@ -14,7 +14,7 @@ assets=$here/../assets
 image=${IMAGE:-mcdev-demos}
 mc_ref=${MC_REF:-master}
 
-tapes='arcmc git-panel panel-hide viewer-filter viewer-tree'
+tapes='arcmc git-panel panel-hide viewer-filter viewer-tree mcterm fold'
 
 if [ "${1:-}" = build ]; then
     docker build --build-arg MC_REF="$mc_ref" -t "$image" "$here"

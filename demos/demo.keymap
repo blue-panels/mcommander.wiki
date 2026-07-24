@@ -18,6 +18,11 @@ PluginDriveLeft = alt-f1; ctrl-k
 # a panel and show subshell output under it without a function-key combo.
 PanelToggleLeft = ctrl-f1; ctrl-w
 
+[editor]
+# Ctrl-G toggles the code fold at the cursor (default Alt+Shift+F), which
+# VHS cannot send. Ctrl-G is unbound in the editor by default.
+FoldToggle = alt-shift-f; ctrl-g
+
 [viewer]
 # Ctrl-L activates the grep-style live filter (default F6), which VHS
 # cannot send. FilterFollow (Ctrl-T) and next/prev (]/[) are already
