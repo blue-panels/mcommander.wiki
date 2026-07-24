@@ -229,17 +229,17 @@ Samba-плагин предоставляет доступ к SMB-сервера
 
 Пользователь может создавать собственные режимы отображения панелей и выбирать состав и ширину колонок.
 
-Добавлены отдельные диалоги:
+Добавлены три отдельных диалога.
 
-* Key Bindings;
-* Learn Keys;
-* Key Sniffer.
-
-Они позволяют изменять привязки клавиш, находить конфликты, распознавать модификаторы и проверять получаемые терминалом escape-последовательности.
+**Key Bindings** изменяет привязки клавиш и находит конфликты между ними; привязки разбиты по областям на вкладки.
 
 ![Диалог Key Bindings](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/bindings.png)
 
+**Learn Keys** распознаёт модификаторы, поэтому Ctrl, Alt и Shift запоминаются вместе с основной клавишей.
+
 ![Learn keys с флажками модификаторов](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/learn.png)
+
+**Key Sniffer** показывает escape-последовательность, которую терминал отправляет для клавиши, вместе с сочетанием, назначенным действием и кодом клавиши.
 
 ![Диалог Key Sniffer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/keysn.png)
 

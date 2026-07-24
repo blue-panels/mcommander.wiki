@@ -229,17 +229,17 @@ The Samba plugin gives access to SMB servers and shared resources.
 
 Users can create their own panel display modes and choose the set and the width of the columns.
 
-Separate dialogs were added:
+Three separate dialogs were added.
 
-* Key Bindings;
-* Learn Keys;
-* Key Sniffer.
-
-They make it possible to change key bindings, find conflicts, recognise modifiers and check the escape sequences the terminal receives.
+**Key Bindings** changes the key bindings and finds conflicts between them, with the bindings grouped by area into tabs.
 
 ![The Key Bindings dialog](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/bindings.png)
 
+**Learn Keys** recognises the modifiers, so Ctrl, Alt and Shift are captured together with the base key.
+
 ![Learn keys with modifier checkboxes](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/learn.png)
+
+**Key Sniffer** shows the escape sequence the terminal sends for a key, along with the shortcut, the mapped action and the keycode.
 
 ![The Key Sniffer dialog](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/keysn.png)
 
