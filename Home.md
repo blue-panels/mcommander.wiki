@@ -1,5 +1,7 @@
 # Midnight Commander 6.0.1
 
+[Русская версия](https://github.com/ilia-maslakov/mcdev/wiki/Home-ru)
+
 Version 6.0.1 is based on GNU Midnight Commander 4.8.33.
 
 The main change of the release is the new panel plugin framework. Panel contents can now be supplied by a dynamically loaded plugin, not only by the local filesystem or the built-in VFS modules.
@@ -41,7 +43,7 @@ Supported:
 
 During extraction, absolute paths and `..` components are checked, so the contents of an archive cannot escape the selected directory.
 
-> **Screenshot:** an opened archive in one panel and the destination directory in the other.
+![Creating an archive from tagged files](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/arcmc.gif)
 
 ## Structured data viewing
 
@@ -58,7 +60,7 @@ In tree mode you can expand and collapse nodes, set the expansion depth, search 
 
 The `mcview_structured_auto` option makes supported files open in structured mode automatically.
 
-> **Screenshot:** JSON or YAML in tree mode with expanded nodes.
+![JSON in tree mode](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-tree.gif)
 
 ## Viewing and filtering logs
 
@@ -173,6 +175,8 @@ Caching of character positions inside long lines was added. This reduces the del
 The Git plugin shows commits, branches and changed files. The built-in diff viewer is used for comparison.
 
 Repositories can be saved as favorites. When a changed file is selected, the other panel moves to the corresponding file in the working directory.
+
+![Git panel with a file diff](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/git-panel.gif)
 
 ### Docker
 
