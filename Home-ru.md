@@ -24,7 +24,7 @@
 
 Пользовательские плагины загружаются из `~/.local/lib/mc/panel-plugins`.
 
-> **Скриншот:** меню выбора панельных плагинов.
+![Меню панельных плагинов](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pluguns.png)
 
 ## Работа с архивами
 
@@ -96,6 +96,8 @@ journalctl -f
 
 Режимы `None`, `SGR` и `Term` переключаются через F9. Отображение ANSI-цветов можно включать и отключать через Shift+F9.
 
+![Запись htop, воспроизведённая в просмотрщике](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcterm_htop.png)
+
 ## Встроенный терминал
 
 Компонент **mcterm** добавляет интерактивную командную оболочку непосредственно в файловый менеджер.
@@ -112,7 +114,7 @@ journalctl -f
 
 Эмуляция терминала выполняется собственным движком просмотрщика, без внешней библиотеки.
 
-> **Скриншот:** панели MC и встроенный терминал с выполненной командой `git status`.
+![htop во встроенном терминале](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/htop_mcterm.png)
 
 ## Изменения в редакторе
 
@@ -195,7 +197,7 @@ Docker-плагин предоставляет доступ к:
 
 В комплект входит скрипт форматирования логов .NET и Serilog.
 
-> **Скриншот:** список контейнеров и Quick View с логами.
+![Настройка логов контейнера в просмотрщике](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/cont_source.png)
 
 ### Kubernetes
 
@@ -234,6 +236,12 @@ Samba-плагин предоставляет доступ к SMB-сервера
 * Key Sniffer.
 
 Они позволяют изменять привязки клавиш, находить конфликты, распознавать модификаторы и проверять получаемые терминалом escape-последовательности.
+
+![Диалог Key Bindings](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/bindings.png)
+
+![Learn keys с флажками модификаторов](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/learn.png)
+
+![Диалог Key Sniffer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/keysn.png)
 
 Терминальные настройки сохраняются в:
 

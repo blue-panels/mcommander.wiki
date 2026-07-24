@@ -24,7 +24,7 @@ Plugins can add:
 
 User plugins are loaded from `~/.local/lib/mc/panel-plugins`.
 
-> **Screenshot:** the panel plugin selection menu.
+![The panel plugin menu](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pluguns.png)
 
 ## Working with archives
 
@@ -96,6 +96,8 @@ Terminal mode handles the control sequences for positioning, screen erasing and 
 
 The `None`, `SGR` and `Term` modes are switched with F9. ANSI colour rendering can be turned on and off with Shift+F9.
 
+![An htop recording replayed in the viewer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcterm_htop.png)
+
 ## Embedded terminal
 
 The **mcterm** component adds an interactive command shell directly into the file manager.
@@ -112,7 +114,7 @@ Supported:
 
 Terminal emulation is done by the viewer's own engine, without an external library.
 
-> **Screenshot:** the MC panels and the embedded terminal with a `git status` command executed.
+![htop running in the embedded terminal](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/htop_mcterm.png)
 
 ## Editor changes
 
@@ -195,7 +197,7 @@ Local and SSH profiles are supported. For logs you can configure the number of l
 
 A formatting script for .NET and Serilog logs is included.
 
-> **Screenshot:** the container list and Quick View with logs.
+![Configuring container logs in the viewer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/cont_source.png)
 
 ### Kubernetes
 
@@ -234,6 +236,12 @@ Separate dialogs were added:
 * Key Sniffer.
 
 They make it possible to change key bindings, find conflicts, recognise modifiers and check the escape sequences the terminal receives.
+
+![The Key Bindings dialog](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/bindings.png)
+
+![Learn keys with modifier checkboxes](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/learn.png)
+
+![The Key Sniffer dialog](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/keysn.png)
 
 Terminal settings are stored in:
 
