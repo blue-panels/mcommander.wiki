@@ -19,9 +19,10 @@ PluginDriveLeft = alt-f1; ctrl-k
 PanelToggleLeft = ctrl-f1; ctrl-w
 
 [editor]
-# Ctrl-G toggles the code fold at the cursor (default Alt+Shift+F), which
-# VHS cannot send. Ctrl-G is unbound in the editor by default.
-FoldToggle = alt-shift-f; ctrl-g
+# Ctrl-A toggles the code fold at the cursor (default Alt+Shift+F, which VHS
+# cannot send). Ctrl-A is unbound in the editor by default; Ctrl-G is not
+# used because the spell plugin already claims it.
+FoldToggle = alt-shift-f; ctrl-a
 
 [viewer]
 # Ctrl-L activates the grep-style live filter (default F6), which VHS
