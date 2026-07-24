@@ -162,7 +162,7 @@ Folding is available:
 
 The command uses the selected area, or determines the nearest enclosing block relative to the cursor.
 
-> **Screenshot:** source code with several folded methods.
+![Folding and unfolding a block in mcedit](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/fold.gif)
 
 ### Undo history
 
