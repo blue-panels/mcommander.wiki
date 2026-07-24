@@ -8,7 +8,7 @@ The main change of the release is the new panel plugin framework. Panel contents
 
 Along with the new architecture, plugins for archives, Git, Docker, Kubernetes, MongoDB, S3, FTP, SFTP, Samba and others were added. The editor and the file viewer were extended considerably as well, and an embedded terminal appeared.
 
-> **Screenshot:** general view of MC with two panels and the embedded terminal open.
+![General view of MC with two panels and the embedded terminal open](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/htop_mcterm.png)
 
 ## Panel plugins
 
@@ -131,8 +131,6 @@ Supported:
 * shell prompt tracking.
 
 Terminal emulation is done by the viewer's own engine, without an external library.
-
-![htop running in the embedded terminal](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/htop_mcterm.png)
 
 ## Editor changes
 
