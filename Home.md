@@ -114,8 +114,6 @@ Terminal mode handles the control sequences for positioning, screen erasing and 
 
 The `None`, `SGR` and `Term` modes are switched with F9. ANSI colour rendering can be turned on and off with Shift+F9.
 
-![An htop recording replayed in the viewer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcterm_htop.png)
-
 ## Embedded terminal
 
 The **mcterm** component adds an interactive command shell directly into the file manager.
