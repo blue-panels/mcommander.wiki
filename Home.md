@@ -1,85 +1,269 @@
-# Midnight Commander (fork)
+# Midnight Commander 6.0.1
 
-**A Midnight Commander built around plugins.**
+Version 6.0.1 is based on GNU Midnight Commander 4.8.33.
 
-A panel does not have to show a directory. Its contents can come from a
-module loaded at runtime, so a git working tree, containers, Kubernetes
-objects, an S3 bucket or a remote host are browsed with the same keys as a
-local directory. The editor has a plugin framework of its own, and the
-viewer understands structured data and live output rather than plain text
-only.
+The main change of the release is the new panel plugin framework. Panel contents can now be supplied by a dynamically loaded plugin, not only by the local filesystem or the built-in VFS modules.
 
-This is a fork of [GNU Midnight Commander](https://midnight-commander.org),
-based on version 4.8.33. It runs on the OS console, in xterm, and over ssh.
+Along with the new architecture, plugins for archives, Git, Docker, Kubernetes, MongoDB, S3, FTP, SFTP, Samba and others were added. The editor and the file viewer were extended considerably as well, and an embedded terminal appeared.
 
-It is not an official GNU package. Report issues
-[here](https://github.com/ilia-maslakov/mcdev/issues), not upstream. Version
-numbering is its own line and starts at `v6.0.1`.
+> **Screenshot:** general view of MC with two panels and the embedded terminal open.
 
-## What this fork adds
+## Panel plugins
 
-### Panel plugins
+A plugin panel works like a regular file panel: it supports navigation, file viewing and the standard operations through F4, F5 and F6.
 
-A panel no longer has to show a directory. Its contents can come from a
-plugin loaded at runtime: git, docker, Kubernetes, MongoDB, S3, FTP/FTPS,
-SFTP, Samba, systemd, shell connections, External Panelize, and arcmc. The
-old built-in `ftpfs` and `sftpfs` VFS modules are gone, replaced by the FTP
-and SFTP plugins.
+Plugins can add:
 
-The git panel lists working tree changes and opens a file's diff in place.
+* their own data sources;
+* entries in the panel menus and in the drive menu;
+* settings and help;
+* loading and saving of files;
+* navigation history inside the plugin.
 
-![Git panel with inline diff](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/git-panel.gif)
+User plugins are loaded from `~/.local/lib/mc/panel-plugins`.
 
-### arcmc
+> **Screenshot:** the panel plugin selection menu.
 
-An archive manager built on libarchive. Browse, create, pack and extract
-zip, 7z, tar.\* and cpio, with progress and a working cancel.
+## Working with archives
 
-![arcmc](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/arcmc.gif)
+The **arcmc** plugin makes it possible to open archives directly in a panel.
 
-### Viewer
+Supported:
 
-Structured data gets a tree instead of a wall of text. JSON, YAML, XML and
-HTML fold, expand, search, and hand you the path to the node under the
-cursor.
+* browsing archives and nested archives;
+* adding and deleting files;
+* creating ZIP, 7z, TAR and CPIO;
+* compression settings;
+* passwords and encryption for the formats that support them;
+* bulk extraction;
+* display of progress, speed and remaining time;
+* cancellation of long operations.
 
-![Structured tree viewer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-tree.gif)
+During extraction, absolute paths and `..` components are checked, so the contents of an archive cannot escape the selected directory.
 
-Logs get a live filter that keeps only the matching lines while you type,
-and you can jump between matches without leaving it.
+> **Screenshot:** an opened archive in one panel and the destination directory in the other.
 
-![Grep-style live filter](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-filter.gif)
+## Structured data viewing
 
-The viewer also renders ANSI colour, replays terminal recordings, and
-streams output from a command that never ends.
+`mcview` gained a tree mode for:
 
-### Editor
+* JSON;
+* YAML;
+* XML;
+* HTML.
 
-Code folding, a browsable undo history, a macro explorer, and a plugin
-framework for extending the editor itself.
+It is available both in the fullscreen viewer and in Quick View.
 
-### Embedded terminal
+In tree mode you can expand and collapse nodes, set the expansion depth, search the whole structure and copy the path to the selected element in a format similar to `jq`.
 
-A shell inside the file manager. The panels follow its current directory.
+The `mcview_structured_auto` option makes supported files open in structured mode automatically.
 
-### Panels
+> **Screenshot:** JSON or YAML in tree mode with expanded nodes.
 
-View modes you can edit yourself, dialogs for managing key bindings and for
-learning what your terminal sends, and the classic flow of hiding a panel to
-get room for a command.
+## Viewing and filtering logs
 
-![Hide a panel, run a command](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/panel-hide.gif)
+The viewer can now work with commands that never finish their output, for example:
 
-## Elsewhere
+```shell
+docker logs -f
+journalctl -f
+```
 
-- [Releases](https://github.com/ilia-maslakov/mcdev/wiki/Releases), what
-  changed in each version
-- [Demos](https://github.com/ilia-maslakov/mcdev/wiki/Demos), how the
-  recordings on this wiki are made
-- [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style),
-  conventions for patches
-- [Source](https://github.com/ilia-maslakov/mcdev), the repository
+Data is read without blocking the interface and is updated as it arrives.
 
-## License
+The filter offers:
 
-GNU General Public License, version 3 or any later version.
+* plain search;
+* regular expressions;
+* case sensitivity;
+* whole word search;
+* charset selection;
+* checking the expression beforehand.
+
+The filter applies to the current data source and shows only the matching lines, without creating a second file or a separate process.
+
+> **Screenshot:** streaming Docker logs with an active filter.
+
+## ANSI and terminal recordings
+
+`mcview` gained support for ANSI colours and a terminal replay mode.
+
+Standard and bright colours, the 256-colour palette, True Color, bold and underlined text, italics and reverse video are supported.
+
+Terminal mode handles the control sequences for positioning, screen erasing and scrolling regions. This makes it possible to view `script(1)` recordings and saved output of fullscreen terminal programs.
+
+The `None`, `SGR` and `Term` modes are switched with F9. ANSI colour rendering can be turned on and off with Shift+F9.
+
+## Embedded terminal
+
+The **mcterm** component adds an interactive command shell directly into the file manager.
+
+The terminal is toggled with `Ctrl+O`, starts in the directory of the active panel and keeps the current path in sync with it through OSC 7.
+
+Supported:
+
+* interactive input;
+* mouse;
+* focus switching between the panels and the terminal;
+* command line passthrough;
+* shell prompt tracking.
+
+Terminal emulation is done by the viewer's own engine, without an external library.
+
+> **Screenshot:** the MC panels and the embedded terminal with a `git status` command executed.
+
+## Editor changes
+
+### Editor plugins
+
+The editor has a plugin framework of its own. A plugin can register actions, add entries to the editor menus and handle keys.
+
+Plugins are enabled and disabled per user in the Manage Plugins dialog, which also opens the settings of the selected plugin.
+
+Three plugins ship with the editor:
+
+* the spell checker;
+* etags support;
+* the ctags navigator.
+
+The spell checker and etags support were moved out of the editor core into plugins. The ctags navigator is new: it jumps to definitions and declarations, searches symbols and files, finds references, browses members, completes symbols and keeps the history of jumps. Indexes are managed per repository and can be rebuilt from the plugin.
+
+User plugins are loaded from `~/.local/lib/mc/editor-plugins`.
+
+### Code folding
+
+`mcedit` can fold multi-line blocks by the `{}`, `[]` and `()` brackets.
+
+Folding is available:
+
+* through the indicator in the editor gutter;
+* through the Command menu;
+* through `Alt+Shift+F`.
+
+The command uses the selected area, or determines the nearest enclosing block relative to the cursor.
+
+> **Screenshot:** source code with several folded methods.
+
+### Undo history
+
+`Alt+Shift+U` opens the list of undo and redo operations.
+
+For every group the line, the operation type, the number of characters and a fragment of the changed content are shown. From the list you can jump to any available point of the history.
+
+### Macro explorer
+
+`Alt+Shift+M` opens the list of recorded macros.
+
+For the selected macro you can look at the sequence of actions, run it, delete it, or open the corresponding definition in `mc.macros`.
+
+### Saving through sudo
+
+If a file cannot be saved because of insufficient permissions, the editor offers to repeat the operation through `sudo -S tee`.
+
+A failed attempt does not close the editor and does not lose the current buffer.
+
+### Performance on long lines
+
+Caching of character positions inside long lines was added. This reduces the delays during navigation, selection and redrawing of logs, CSV files and minified data.
+
+## Main plugins
+
+### Git
+
+The Git plugin shows commits, branches and changed files. The built-in diff viewer is used for comparison.
+
+Repositories can be saved as favorites. When a changed file is selected, the other panel moves to the corresponding file in the working directory.
+
+### Docker
+
+The Docker plugin gives access to:
+
+* containers;
+* container files;
+* images;
+* volumes;
+* networks;
+* mounts;
+* command execution;
+* logs.
+
+Local and SSH profiles are supported. For logs you can configure the number of lines, the time range, the previous run and the continuous reading mode.
+
+A formatting script for .NET and Serilog logs is included.
+
+> **Screenshot:** the container list and Quick View with logs.
+
+### Kubernetes
+
+The Kubernetes plugin works through `kubectl` and makes it possible to browse pods, nodes, services and workloads.
+
+Contexts, namespaces, describe, YAML, exec, resource deletion and log viewing are also available.
+
+### MongoDB
+
+The plugin makes it possible to browse connections, databases, collections and documents.
+
+Filtering, projection, sorting, limiting the number of results, paged reading of large collections and document editing are supported.
+
+### S3
+
+The S3 plugin supports uploading, downloading and deleting objects, creating buckets, viewing metadata and streaming objects into the viewer.
+
+Compatible storages can be used, including MinIO, Ceph and Cloudflare R2.
+
+### FTP, SFTP and Samba
+
+The FTP plugin supports FTP and FTPS, active and passive mode, proxies, keepalive and IP version settings.
+
+The SFTP plugin supports password and key authentication, compression, progress display and streaming of files.
+
+The Samba plugin gives access to SMB servers and shared resources.
+
+## Panel and key configuration
+
+Users can create their own panel display modes and choose the set and the width of the columns.
+
+Separate dialogs were added:
+
+* Key Bindings;
+* Learn Keys;
+* Key Sniffer.
+
+They make it possible to change key bindings, find conflicts, recognise modifiers and check the escape sequences the terminal receives.
+
+Terminal settings are stored in:
+
+```text
+~/.config/mc/term/<TERM>
+```
+
+## Additional changes
+
+The release also includes:
+
+* Markdown rendering in the viewer;
+* rectangular column selection in the editor;
+* an internal implementation of the diff viewer instead of a separate `mcdiff` process;
+* history filtering as you type;
+* copying and pasting between input lines and the editor;
+* the use of Procyon for decompiling Java classes;
+* faster horizontal scrolling of very long lines;
+* a fix for viewing DOCX, PPTX and XLSX;
+* preserved extensions of the temporary files created by plugins;
+* fixes for navigation and for restoring the panel format.
+
+## Summary
+
+Version 6.0.1 is mostly devoted to three directions:
+
+1. The move to extensible panel plugins.
+2. The development of the viewer for structured data, logs and terminal recordings.
+3. Improvements to the editor and the addition of an embedded command shell.
+
+Five screenshots are enough to illustrate the page:
+
+1. The general interface with the embedded terminal.
+2. The panel plugin menu.
+3. JSON or YAML in tree mode.
+4. Docker logs with a filter.
+5. Code folding in `mcedit`.
