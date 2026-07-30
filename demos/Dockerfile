@@ -66,6 +66,18 @@ RUN printf '/* demo: local modification shown by the git panel */\n' \
 
 WORKDIR /demo
 
+# aspell keeps the mcedit spell plugin quiet: without it the plugin pops an
+# "Aspell is not installed" dialog on open, which the fold demo would hit.
+# Installed after the mc build so that build layer stays cached.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends aspell aspell-en \
+    && rm -rf /var/lib/apt/lists/*
+
+# A plain prompt for the embedded-terminal demo, so mcterm.tape shows "$ "
+# instead of the base image's coloured prompt with escaped bracket codes.
+ENV SHELL=/bin/bash
+RUN printf 'PS1="\\$ "\n' > /root/.bashrc
+
 COPY demo.keymap sample.json sample.log sample.c /demo/
 COPY arcmc.tape git-panel.tape panel-hide.tape viewer-filter.tape viewer-tree.tape mcterm.tape fold.tape /demo/tapes/
 

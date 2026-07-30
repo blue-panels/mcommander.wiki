@@ -8,7 +8,7 @@
 #   q       quit
 # Sample log: sample.log.
 
-Output /out/viewer-filter.gif
+Output "/out/viewer-filter.gif"
 
 Set FontSize 18
 Set FontFamily "JetBrainsMonoNL NFM Thin"

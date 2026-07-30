@@ -5,7 +5,7 @@
 #   t toggle tree, arrows/Enter navigate, "/" search, Ctrl-Y copy path,
 #   q quit. Sample file: sample.json (avoids JSON quoting in Type).
 
-Output /out/viewer-tree.gif
+Output "/out/viewer-tree.gif"
 
 Set FontSize 18
 Set FontFamily "JetBrainsMonoNL NFM Thin"

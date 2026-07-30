@@ -10,7 +10,7 @@
 # different plugin set. The image pins the plugin set (see Dockerfile), so
 # re-verify both counts once against the image and then they stay stable.
 
-Output /out/git-panel.gif
+Output "/out/git-panel.gif"
 
 Set FontSize 18
 Set FontFamily "JetBrainsMonoNL NFM Thin"

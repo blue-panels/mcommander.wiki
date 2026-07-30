@@ -7,7 +7,7 @@
 # Needs the subshell (so the command output shows under the hidden panel),
 # hence NO --nosubshell here.
 
-Output /out/panel-hide.gif
+Output "/out/panel-hide.gif"
 
 Set FontSize 18
 Set FontFamily "JetBrainsMonoNL NFM Thin"

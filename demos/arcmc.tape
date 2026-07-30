@@ -13,7 +13,7 @@
 # bar; the menu path (Right count, the item hotkey) and the pack-dialog
 # fields still need verifying by hand once.
 
-Output /out/arcmc.gif
+Output "/out/arcmc.gif"
 
 Set FontSize 18
 Set FontFamily "JetBrainsMonoNL NFM Thin"
