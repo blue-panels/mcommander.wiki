@@ -1,20 +1,31 @@
-# v6.0.2 (2026-07-30)
+# v6.0.2 (2026-07-31)
 
-This release centres on updates to the **mcview**, **mcedit**, **mcterm**, and
-various **Plugins**. The **mcview** has a rewritten **XML viewer** that uses a
-built-in parser, while the **shell-link** plugin now handles file transfer over
-SSH using a library. The **mcedit** has improved terminal performance when
-pasting large amounts of text, and the **mcterm** has improved support for zsh
-and preserves the output of the first command run in it.
+The centre of this release is **mcview**'s new **Built-in XML mctree parser**:
+a non-validating, well-formedness parser implemented in the same three-layer
+shape as the JSON provider (micro-lexer, token parsers, grammar rules). It
+covers elements, attributes, text, CDATA, comments, processing instructions,
+DOCTYPE and character or predefined entity references; declared encodings are
+converted up front so non-UTF-8 input is transcoded before parsing; nesting is
+bounded by config->max_depth and every failure carries a byte offset. The HTML
+provider and the libxml2-based XML provider were dropped (.xhtml still resolves
+as XML) and the **libxml2** dependency and its headers are removed. The new
+parser was tested against 1,067 XML files under /usr/share and /etc and
+rejected only a zero-byte file and a multi-root fragment.
 
-The release also includes fixes for the core, such as a fix for column
-calculation in the editor, and updates to plugins like **arcmc**, which now
-allows users to customize the "Create archive" hotkey. Additionally, the
-**mcterm** now waits briefly for the shell's initial prompt after creating it,
-and the **core** has fixed a pointer type mismatch that could cause incorrect
-writing or reading of data. These changes are made up of updates to the **XML
-viewer**, **shell-link** plugin, **mcedit**, **mcterm**, and **arcmc** plugin,
-as well as fixes for the core.
+Around that, plugin and core refactors and several targeted fixes polish
+behaviour. The **shell-link** work moves the shell VFS out of the core into a
+library compiled into the plugin (**libshfs**), removes the old src/vfs/shell
+core files and the core linkage to **libssh2**, relocates helper scripts, keeps
+per-host overrides, adds panel plugin API calls (stat, exists, resume,
+streaming read/write), introduces **shfs-tool**, and drops the unused dynamic
+VFS plugin loader. Fixes include **mcedit** reducing repainting during large
+pastes to avoid freezing, **mcterm** preserving the output of the first command
+with added zsh support and shared OSC 7 bookkeeping (falling back to legacy
+execution on timeout), a core type fix making the editor visual column a long
+instead of off_t, and panel plugin hotkey consolidation in **lib/plugin-prefs**
+that removes per-plugin duplicates and makes arcmc's "Create archive" hotkey
+user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
+"none" disables) with menu labels derived from the binding.
 
 ---
 
@@ -22,30 +33,35 @@ as well as fixes for the core.
 
 ### mcview
 
-- **XML viewer.** The XML viewer has been rewritten to use a built-in parser
-  instead of relying on an external library, allowing it to parse XML files
-  without validating them, and covering the necessary elements such as
-  elements, attributes, text, and comments. This new parser also handles
-  declared encodings by converting non-UTF-8 input up front, and it is bounded
-  by a maximum depth to prevent excessive nesting. The HTML provider has also
-  been removed, as its main benefit was the recovering tag-soup parser provided
-  by the external library, which is not compatible with a well-formedness
-  parser.
+- **Built-in XML mctree parser.** It implements a non-validating
+  well-formedness parser in the same three-layer shape as the JSON provider
+  (micro-lexer, token parsers, grammar rules) and covers the tree view needs:
+  elements, attributes, text, CDATA, comments, processing instructions, DOCTYPE
+  and character or predefined entity references. Declared encodings are
+  converted up front from the encoding named in the XML declaration so
+  non-UTF-8 input is transcoded before parsing, and nesting is bounded by
+  `config->max_depth` with every failure carrying a byte offset. The HTML
+  provider and the libxml2-based XML provider were dropped; .xhtml keeps
+  resolving as XML and the libxml2 dependency and its headers are removed
+  entirely. The new parser was tested against 1067 XML files under /usr/share
+  and /etc and only rejected a zero-byte file and a multi-root fragment,
+  neither of which is a well-formed document.
   ([#88](https://github.com/ilia-maslakov/mcdev/pull/88))
 
 ### Plugins
 
 #### shell-link
 
-- **File transfer over SSH.** The shell-link panel plugin now uses a library to
-  handle the protocol, instead of relying on a VFS class in the core, which
-  means that the core no longer needs to link libssh2. The plugin API has been
-  extended with functions like `stat`, `exists`, `resume` and streaming
-  read/write, allowing for copying, overwriting and resuming to work between
-  plugin panels. The `shfs-tool` can be used to run the library without the UI,
-  helping to identify protocol bugs. This change replaces the old approach
-  where the FISH VFS was part of the core, and the shell-link plugin was a thin
-  wrapper over it.
+- **Shell-link plugin as a library.** The shell VFS that used to be a core VFS
+  class has been moved out of the core and now lives as a library behind the
+  shell-link panel plugin. The old core files at `src/vfs/shell` are gone and
+  the protocol now lives in `libshfs`, which is compiled into the plugin, and
+  the core no longer links `libssh2`. Helper scripts moved with the plugin
+  while per-host overrides still take precedence. The panel plugin API gained
+  `stat`, `exists`, `resume` and `streaming read/write`, so copying,
+  overwriting and resuming work between plugin panels. A new `shfs-tool` runs
+  the library without the UI to help tell a protocol bug from a UI bug, and the
+  dynamic VFS plugin loader was removed because nothing used it.
   ([#90](https://github.com/ilia-maslakov/mcdev/pull/90))
 
 ---
@@ -54,48 +70,56 @@ as well as fixes for the core.
 
 ### mcedit
 
-- **Terminal performance.** When you paste a large amount of text into the
-  editor, the UI will no longer freeze, because Midnight Commander has been
-  updated to stop repainting the screen for every key of a paste, which
-  previously caused the terminal to become overwhelmed with data. This fix
-  prevents the editor from drowning the terminal with escape sequences,
-  allowing it to handle large paste operations more efficiently. The update
-  checks the screen library's buffer and Midnight Commander's own decoded key
-  queue, in addition to the system file descriptor, to prevent a frantic
-  repaint loop. As a result, the screen will now show progress without flooding
-  the terminal when you paste a large amount of text.
+- **Reduced repainting during large pastes.** This prevents the MC editor from
+  freezing when you paste tens of kilobytes of text by stopping the program
+  from repainting the screen for nearly every key event. Previously a large
+  paste arrived as thousands of individual key events and MC tried to repaint
+  for almost every one, which translated 30 KB of text into roughly 286 KB of
+  escape sequences and could overwhelm the terminal and block in a write()
+  syscall. MC now also checks the screen library's buffer and its decoded key
+  queue and caps the repaint rate while input is still arriving, so the screen
+  can show progress without flooding the terminal.
   ([#92](https://github.com/ilia-maslakov/mcdev/pull/92))
 
 ### mcterm
 
-- **Embedded terminal.** The embedded terminal now preserves the output of the
-  first command run in it, which was previously lost if run before the first
-  `Ctrl-O` press, and it also adds support for zsh, in addition to bash, and
-  waits briefly for the shell's initial prompt after creating it, falling back
-  to the legacy execution path if initialization times out to prevent losing
-  the command.
+- **mcterm: preserve output of the first command.** Adds mcterm support for
+  `zsh`. Fixes lost console output when a command is run before the first
+  `Ctrl-O` by creating the mcterm shell on the first command and waiting
+  briefly for its initial `OSC 7` prompt. If that initialization times out, it
+  falls back to the legacy execution path so the command is not lost. It also
+  shares `OSC 7` setup bookkeeping between `bash` and `zsh`.
   ([#93](https://github.com/ilia-maslakov/mcdev/pull/93))
 
 ### Core
 
-- **Column calculation.** The column calculation in the editor has been fixed
-  to prevent a pointer type mismatch that could cause incorrect writing or
-  reading of data. This issue arose because the visual column was stored in a
-  type that could be either 4 or 8 bytes, depending on the system, but was
-  being passed to a function that expected a 4-byte type. The fix changes the
-  type of the visual column to a long, which is consistent with its use
-  elsewhere in the editor, and adds a cast to indicate when a byte distance is
-  being read into it.
+- **Editor column type consistency.** Fixes build warnings by making the
+  editor's visual column a `long` instead of an `off_t`. On systems where
+  `off_t` is `long long` (such as macOS) passing its address to code that
+  expects a `long *` could cause a pointer type mismatch, leading the callee to
+  write eight bytes through a pointer to four or to write in the wrong layout.
+  On x86_64 Linux the types coincided so the problem went unnoticed. The
+  declaration is now `long` throughout and the narrowing cast that previously
+  converted it back to `long` has been removed.
   ([#97](https://github.com/ilia-maslakov/mcdev/pull/97))
 
 ### Plugins
 
-#### arcmc
+#### git
 
-- **Panel plugins.** The handling of hotkey configurations has been unified and
-  the arcmc hotkey is now reassignable, allowing users to customize the "Create
-  archive" hotkey via `arcmc.ini` by setting the `[arcmc]/hotkey_create` value,
-  with the default being `shift-f1` and `"none"` disabling it, and the menu
-  shortcut label will be updated to reflect the new binding, keeping the text
-  and key in sync.
+- **Panel plugin hotkey handling and reassignable arcmc hotkey.** This
+  consolidates the hotkey config logic into `lib/plugin-prefs` so every panel
+  plugin resolves bindings identically, and it makes arcmc's "Create archive"
+  hotkey user-configurable. The per-plugin `*_parse_hotkey` and
+  `*_read_config_string` copies were removed from arcmc, ftp, git, k8s, s3,
+  sftp and shell-link and routed through the shared code. git (legacy paths)
+  and k8s (own kubectl reader) keep thin wrappers around the shared helpers.
+  The shared helpers in `lib/plugin-prefs` include `parse_hotkey` (name ->
+  normalized keycode, `\\"none\\"` disables, mc-native label),
+  `read_config_string`, and `load_hotkey` (reads user dir then system dir), and
+  default seeding now runs after the shared read so a seeded user file cannot
+  shadow a system config value. The arcmc "Create archive" hotkey is now
+  reassignable via `arcmc.ini` at `[arcmc]/hotkey_create` (default `shift-f1`,
+  `\\"none\\"` disables) and the menu shortcut label is derived from the
+  binding so text and key stay in sync.
   ([#87](https://github.com/ilia-maslakov/mcdev/pull/87))
