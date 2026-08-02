@@ -5,6 +5,7 @@
 - [ ] Rename the open milestone `Future release` to `vX.Y.Z`.
 
 - [ ] Actions -> **release-notes** -> **Run workflow**: milestone `vX.Y.Z`, all three boxes clear.
+<img width="317" height="372" alt="изображение" src="https://github.com/user-attachments/assets/5bdb9d4c-948a-4588-9e13-ba7a32fbf601" />
 
 - [ ] Read the notes on the Summary page of that run: every merged pull request
       of the milestone is there, the wording is right, and the short summary
