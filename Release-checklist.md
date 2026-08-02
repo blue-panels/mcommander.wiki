@@ -1,5 +1,3 @@
-# Release checklist
-
 `X.Y.Z` is the version, for example `6.0.3`.
 
 - [ ] Rename the open milestone `Future release` to `vX.Y.Z`.
