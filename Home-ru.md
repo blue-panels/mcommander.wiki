@@ -4,7 +4,7 @@
 
 Версия 6.0.1 основана на GNU Midnight Commander 4.8.33.
 
-Сборка, тестирование и участие в разработке: [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style) и [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/qatesting) — о Docker-песочнице, в которой проверяются панельные плагины.
+Сборка, тестирование и участие в разработке: [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style) и [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/QA-Testing) — о Docker-песочнице, в которой проверяются панельные плагины.
 
 Основное изменение релиза — новый фреймворк панельных плагинов. Теперь содержимое панели может предоставляться динамически загружаемым плагином, а не только локальной файловой системой или встроенными VFS-модулями.
 
