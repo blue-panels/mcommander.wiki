@@ -4,6 +4,8 @@
 
 Version 6.0.1 is based on GNU Midnight Commander 4.8.33.
 
+For building, testing and contributing, see [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style) and [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/qatesting), which describes the Docker sandbox the panel plugins are tried in.
+
 The main change of the release is the new panel plugin framework. Panel contents can now be supplied by a dynamically loaded plugin, not only by the local filesystem or the built-in VFS modules.
 
 Along with the new architecture, plugins for archives, Git, Docker, Kubernetes, MongoDB, S3, FTP, SFTP, Samba and others were added. The editor and the file viewer were extended considerably as well, and an embedded terminal appeared.
