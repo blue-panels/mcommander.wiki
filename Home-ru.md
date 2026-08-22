@@ -4,7 +4,9 @@
 
 Версия 6.0.1 основана на GNU Midnight Commander 4.8.33.
 
-Сборка, тестирование и участие в разработке: [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style) и [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/QA-Testing) — о Docker-песочнице, в которой проверяются панельные плагины.
+Сборка, тестирование и участие в разработке: [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style), [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/QA-Testing) — о Docker-песочнице, в которой проверяются панельные плагины, и [Local build check](https://github.com/ilia-maslakov/mcdev/wiki/Local-build-check) — о локальном прогоне сборки CI.
+
+Архитектура Lua-расширений описана на странице [Доменная модель Lua](https://github.com/ilia-maslakov/mcdev/wiki/Lua-domain-model-ru).
 
 Основное изменение релиза — новый фреймворк панельных плагинов. Теперь содержимое панели может предоставляться динамически загружаемым плагином, а не только локальной файловой системой или встроенными VFS-модулями.
 
