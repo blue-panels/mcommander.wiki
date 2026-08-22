@@ -1,442 +1,136 @@
 # Доменная модель Lua-расширений MC
 
-## Назначение
+## 1. Архитектурный обзор (Принципы)
 
-Lua в MC — это один runtime расширений, а не набор отдельных «Lua-плагинов
-редактора», «Lua-плагинов панелей» и специальных сценариев в ядре. Runtime
-загружает пакеты, изолирует их от внутренних структур MC и предоставляет
-несколько независимых предметных API.
+В основе архитектуры лежит жесткое разделение ответственности между политикой (Lua) и механизмом (MC Core).
 
-Главная архитектурная граница проходит между политикой расширения и
-механизмами MC:
+*   **Единый Runtime:** Lua в MC — это одна подсистема, а не набор отдельных плагинов. Она загружает пакеты, изолирует их от внутренних структур MC и предоставляет несколько независимых предметных API.
+*   **Архитектурная граница:**
+    1.  **Lua-пакет:** Определяет поведение, преобразования и содержимое.
+    2.  **Runtime adapter:** Проверяет Lua-значения, переводит их в стабильный C ABI.
+    3.  **Host services:** Выполняют разрешённые операции MC.
+    4.  **MC Core:** Владеет виджетами, памятью, жизненным циклом, отрисовкой.
+*   **Правило нулевого доступа:** Lua **никогда** не получает прямых указателей на внутренние структуры MC (`WPanel`, `WEdit`, буферы, widget ID, VFS-объекты и т.д.). Взаимодействие идет только через Opaque handles и immutable snapshots.
 
-- Lua-пакет определяет поведение, преобразования и содержимое;
-- runtime adapter проверяет Lua-значения и переводит их в стабильный C ABI;
-- host services выполняют разрешённые операции MC;
-- ядро владеет виджетами, памятью, жизненным циклом, отрисовкой и внутренними
-  структурами.
+### Иерархическая схема слоев
 
-Lua никогда не получает `WPanel`, `WEdit`, `WView`, `dir_list`, указатели на
-буферы, widget ID, VFS-объекты или функции ядра.
+```mermaid
+graph TD
+    %% Nodes
+    P[1. Lua Package]
+    RA[2. Lua Runtime Adapter / mc-lua]
+    HS[3. MC Host Services]
+    MC_W[Core: Editor, Panels, Viewer]
+    MC_M[Core: VFS, Memory, Events]
 
-## Слои системы
-
-```text
-Lua package
-    ↓ domain API: mc.editor, mc.panel_provider, mc.ui, ...
-Lua runtime adapter
-    ↓ typed, append-only runtime ABI
-MC host services
-    ↓ native public mechanisms
-Editor / panels / viewer / diff viewer / dialogs / processes
+    %% Edges
+    P -->|Domain API: mc.editor...| RA
+    RA -->|Validated, Typed ABI| HS
+    HS -->|Native public operations| MC_W
+    HS -->|Native public operations| MC_M
 ```
 
-### Lua package
+---
 
-Самостоятельный пользовательский пакет с декларативным описанием и
-callback-функциями. Пакет хранит собственную бизнес-логику и состояние, но не
-владеет объектами интерфейса MC.
+## 2. Фундаментальные технические концепции
 
-### Lua runtime adapter
+Эти сущности пронизывают все домены API. Они обеспечивают стабильность и безопасность.
 
-Единственный нативный Lua runtime (`mc-lua`). Он:
+*   **Runtime:** Загруженный движок (`mc-lua`). Регистрируется один раз, создает изолированные Lua-среды для пакетов.
+*   **Capability (Право):** Именованное разрешение на класс операций. Эффективное право есть пересечение возможностей сборки, хоста, рантайма, воркспейса и контекста.
+*   **Context:** Краткоживущий контекст активного вызова MC. Определяет доступные объекты и мутации *здесь и сейчас*. Хранить контекст для использования вне callback-функции нельзя.
+*   **Opaque handle:** Защищенная ссылка (`{kind, id, generation}`) на объект, принадлежащий хосту. Не раскрывает адрес памяти. При закрытии объекта handle становится `stale` и никогда не "оживает" повторно.
+*   **Snapshot & Revision:** Неизменяемое описание состояния объекта на конкретной временной отметке (revision). Операции с устаревшими координатами завершаются ошибкой `stale_revision`, не меняя данные.
+*   **Error Model:** На границе ABI используются стабильные машинные коды (`not_supported`, `closed`, `stale_revision`, `provider_busy`) и диагностический текст. Lua-ошибки в callback изолируются и не роняют MC.
+*   **Source (Источник данных):** Абстрактное описание откуда взять данные (bytes, локальный файл, процесс, pipeline). Хост сам материализует источник и передает его consumer'у.
 
-- обнаруживает и загружает пакеты;
-- создаёт изолированные Lua-состояния;
-- проверяет аргументы и результаты callbacks;
-- преобразует Lua-таблицы в типизированные ABI snapshots;
-- проверяет capability и активный контекст;
-- изолирует ошибки пакета;
-- не реализует прикладную логику пакетов.
+---
 
-### Runtime ABI
+## 3. Иерархия доменов API (Функциональные группы)
 
-Типизированная граница между runtime и MC. ABI развивается только добавлением
-новых полей и функций в конец структур. В нём передаются значения с явными
-размерами, immutable snapshots и opaque handles с generation.
+API разделены по предметным областям (workspaces). Пакет может требовать capabilities для нескольких доменов.
 
-ABI не должен содержать сущности конкретного пакета. В нём допустимы только
-общие операции: открыть diff, получить текст, предоставить элементы панели
-или запустить процесс.
+### 3.1. Управление пакетами (Package Model)
+Сущности, описывающие жизненный цикл самого расширения.
 
-### MC host
+1.  **Package:** Единица загрузки. Имеет ID, имя, точку входа и capabilities.
+2.  **Package Descriptor:** Декларативное описание (метаданные) пакета. Проверяется до исполнения Lua-кода.
+3.  **Workspace:** Область применения (file manager, editor, viewer, terminal). Определяет контекст.
+4.  **Package Origin & Precedence:** Системный или пользовательский каталог. Пакет с одинаковым ID в более приоритетном origin замещает менее приоритетный.
+5.  **Indicator:** Именованный фрагмент постоянного UI-состояния, принадлежащий пакету.
 
-Реализует механизмы, которые уже принадлежат MC: editor transactions, panel
-navigation, native viewer и mcdiff, диалоги, keymap, процессы, refresh и
-события. Host проверяет handles, владеет native memory и гарантирует cleanup.
+### 3.2. Домен Редактора (`mc.editor`)
+Работа с *открытым* текстовым документом. MC владеет документом, Lua получает его снимок.
 
-## Общие сущности
+*   **Editor Document:** Хостовый документ. Идентифицируется через handle.
+*   **Document Info Snapshot:** Состояние документа (path, readonly, modified, revision).
+*   **Position & Range:** Координаты в буфере. Завязаны на revision.
+*   **Selection:** Снимок выделения (режим + один или несколько ranges).
+*   **Edit & Transaction:**
+    *   *Edit:* Декларативная замена текста в range.
+    *   *Transaction:* Атомарный набор edits, создающий одну запись undo.
 
-### Package
+### 3.3. Домен Панелей (mc.panel & mc.panel_provider)
+Разделение на управление *существующими* панелями и *провайдеры* виртуальных пространств.
 
-Единица загрузки и изоляции. Имеет стабильный ID, отображаемое имя, workspace,
-точку входа, состояние enabled/disabled и набор требуемых capabilities.
+#### Базовое управление (существующие панели)
+*   **Panel & Panel Reference:** Временная ссылка на уже существующую активную или пассивную панель MC. Не дает владения виджетом.
 
-Один пакет может зарегистрировать несколько действий или providers, но Lua
-runtime остаётся одним загруженным runtime-плагином MC.
+#### Провайдеры (виртуальные пространства)
+*   **Panel Provider:** Глобальная регистрация логического пространства (например, `git:`, `arc:`, `ftp:`). Определяет capabilities, callbacks, действия.
+*   **Connection:** Сохраненное описание точки входа (например, конкретный URL).
+*   **Provider Instance:** Состояние одного открытия провайдера в конкретной панели. Живет пока открыта панель.
+*   **Panel View:** Revisioned snapshot текущего состояния панели (entries, columns, focus). Заменяется целиком после refresh.
+*   **Panel Entry:** Элемент view (snapshot, не файл). Может быть directory-like (навигация) или file-like (контент).
+*   **Column & Presentation:** Семантическое поле entry и правила его отображения (хост решает, как рисовать).
+*   **Panel Selection:** Снимок current entry и отмеченных IDs. Передается в action как значение.
+*   **Content Contract:** Механизм связи panel entry с consumer'ом содержимого (custom view, source/stream).
 
-### Context
+### 3.4. Домен Просмотра (`mc.ui` - Viewer)
+Просмотр данных в штатном viewer'е MC.
 
-Краткоживущий контекст активного вызова MC. Он определяет, какие объекты и
-мутации доступны сейчас. Сохранённый Lua-объект не даёт права выполнять
-операции после завершения callback.
+*   **Viewer Source Definition:** Глобальное описание семейства источников (имя, callbacks, хелп).
+*   **Viewer Session:** Состояние контроллера от момента `create` до закрытия.
+*   **Viewer Controller:** Opaque объект, связывающий сессию с host viewer'ом.
+*   **Viewer Source Specification:** Подготовленный immutable snapshot источника для открытия в viewer.
 
-### Opaque handle
+### 3.5. Общие UI-средства (`mc.ui` - Dialogs, Alerts)
+Общие host-owned элементы интерфейса.
 
-Ссылка вида `{kind, id, generation}` на host-owned объект. Handle не раскрывает
-адрес объекта. После закрытия объекта старый handle возвращает `closed` и не
-может ожить при повторном использовании внутреннего адреса.
+*   **Dialog Specification:** Декларативное описание модального диалога. Lua не управляет виджетами напрямую.
+*   **Dialog Control:** Типизированный элемент формы (label, input, checkbox и т.д.).
+*   **Dialog Result:** Immutable результат завершенного диалога.
+*   **Help Reference:** Ссылка на package-owned help system.
 
-### Snapshot и revision
+### 3.6. Внешние процессы (`mc.process`)
+Контролируемый запуск системных команд.
 
-Snapshot — неизменяемое описание состояния на конкретной revision. Идентификатор
-revision является токеном равенства, а не сохраняемой версией документа.
-Операция с устаревшими координатами должна завершаться `stale_revision`, не
-изменяя данные.
+*   **Process Request:** Команда (argv), рабочая директория, лимиты.
+*   **Process Result:** Результат завершения процесса (stdout, stderr, exit status, признаки truncation).
+*   **Pipeline Source:** Композиция process sources.
 
-### Action
+### 3.7. События (`mc.on`)
+Механизм подписки на действия MC.
 
-Именованная операция пакета. Может иметь клавишу и место в меню, но её ID не
-зависит от представления. Keymap и меню доставляют один и тот же action, а
-runtime не исполняет entry-файл повторно.
+*   **Subscription:** Регистрация пакета на событие.
+*   **Event Snapshot:** Неизменяемый снимок данных события. Не дает доступа к живому виджету.
 
-### Source
+---
 
-Описание источника данных, а не открытый `FILE *`. Источник может быть bytes,
-локальным файлом, процессом или pipeline. Host материализует источник,
-передаёт его штатному consumer и освобождает ресурсы.
+## 4. Поток управления и жизненный цикл (Key Bindings Flow)
 
-### Error
+Важно показать, как доменная модель работает в динамике.
 
-На границе ABI используются стабильные машинные коды (`not_supported`,
-`closed`, `stale_revision`, `provider_busy`) и отдельный диагностический текст.
-Lua-ошибка callback изолируется runtime и не должна завершать MC.
+1.  Нажатие клавиши в MC.
+2.  Глобальный keymap преобразует её в **MC Command** (например, `CK_EditNew`).
+3.  Плагин панели получает команду через `handle_key()`.
+4.  **Runtime Adapter** перехватывает вызов и переводит его в **Domain Operation** (вызывает Lua-callback `on_edit_new` у провайдера).
+5.  Lua-пакет выполняет логику и возвращает результат (например, `NavigationRequest` или `EditTransaction`).
 
-## Доменный словарь
-
-Ниже перечислены сущности модели и их связи. Это не перечень функций ABI:
-методы, поля C-структур и ограничения сериализации описывают контракты, а
-доменная модель фиксирует смысл объектов.
-
-### Runtime
-
-Загруженный движок языка. Runtime регистрируется в MC один раз, объявляет
-версию, capabilities и минимальные требования к host. Он обнаруживает packages,
-создаёт их окружения и является единственным посредником между ними и host.
-
-### Workspace
-
-Область применения package: файловый менеджер, редактор, viewer, terminal или
-diff viewer. Workspace определяет доступный контекст и каталог обнаружения, но
-не создаёт отдельный Lua runtime.
-
-### Package descriptor
-
-Декларативная идентичность package: ID, имя, workspace, версия API, entry point
-и класс пакета. Descriptor существует отдельно от загруженного Lua state и
-проверяется до исполнения entry point.
-
-### Package origin и precedence
-
-Источник package — системный или пользовательский каталог. Одинаковый ID в
-более приоритетном origin замещает менее приоритетный. Origin входит в модель
-обнаружения и диагностики, но не меняет доменный API package.
-
-### Capability
-
-Именованное право на класс host-операций. Наличие функции в ABI ещё не означает,
-что она доступна в текущем run mode или callback phase. Effective capability
-является пересечением возможностей сборки, host, runtime, workspace и активного
-контекста.
-
-### Subscription
-
-Регистрация package на event с типом и приоритетом. Subscription принадлежит
-package, снимается явно либо автоматически при unload. Она не является
-синхронным запросом и не возвращает решение вызывающему домену.
-
-### Event snapshot
-
-Неизменяемый снимок события. Содержит общую метаинформацию и typed payload
-конкретного домена. Snapshot не предоставляет доступ к живому widget и не
-должен сохраняться как handle host-объекта.
-
-### Editor document
-
-Host-owned редактируемый документ. Его идентичность представлена editor handle,
-а состояние — document info snapshot. Документ содержит buffer, cursor,
-selection, revision и file state.
-
-### Position и range
-
-Position связывает byte offset с вычисленными line и column на одной revision.
-Range — полуоткрытый интервал двух offsets. Координаты не являются отдельными
-живыми объектами и теряют применимость при изменении revision.
-
-### Selection
-
-Снимок режима выделения и одного или нескольких ranges. Selection может быть
-отсутствующим, линейным или колонным. Выделенный текст является производным
-значением buffer на той же revision.
-
-### Edit и transaction
-
-Edit — декларативная замена range текстом. Transaction — проверенный набор
-edits, применяемый атомарно и образующий одну undo-запись. Host отвечает за
-порядок применения, проверку пересечений, revision и redraw.
-
-### Panel и panel reference
-
-Panel — host-owned UI-представление списка. `mc.panel` предоставляет временную
-ссылку на уже существующую active или passive panel. Эта ссылка не является
-provider instance и не даёт владения panel widget.
-
-### Panel provider
-
-Глобальная регистрация логического namespace. Provider содержит identity,
-prefix, capabilities, callbacks, actions и help metadata. Один provider может
-обслуживать несколько независимых instances.
-
-### Connection
-
-Сохранённое описание точки входа provider. Connection имеет стабильный ID и
-display metadata. В callbacks редактирования передаётся immutable snapshot;
-создание, копирование, переименование и удаление являются отдельными
-транзакционными операциями provider.
-
-### Provider instance
-
-Состояние одного открытия provider. Instance принадлежит паре provider/panel,
-хранит текущую logical location и закрывается вместе с panel либо package.
-Несколько instances не разделяют навигационное состояние неявно.
-
-### Panel view
-
-Revisioned snapshot текущей logical location. View объединяет presentation,
-columns, entries, focus, actions, footer и contextual help. Он заменяется
-целиком после reload или результата операции.
-
-### Panel entry
-
-Элемент view с устойчивым в пределах instance ID, display name, kind, role,
-metadata и значениями columns. Entry является snapshot, а не файлом и не
-`file_entry_t`. Directory-like entry задаёт навигацию; file-like entry может
-предоставлять content.
-
-### Column и presentation
-
-Column описывает семантическое поле entry и правила его показа. Presentation
-содержит только данные отображения; решение о ширине, обрезке, сортировке и
-отрисовке остаётся у host.
-
-### Panel selection
-
-Снимок current entry и отмеченных entry IDs на одной view revision. Selection
-передаётся action как значение и не является изменяемой коллекцией panel.
-
-### Navigation request и operation result
-
-Navigation request типизирует переход к entry, parent или location. Operation
-result декларативно сообщает host о refresh, новой location, focus, status или
-закрытии instance; callback не управляет panel widget напрямую.
-
-### Content contract
-
-Связь panel entry с consumer содержимого. Provider может передать custom view,
-source/stream либо local-copy representation. Содержимое отделено от entry
-metadata и имеет собственное владение и cleanup.
-
-### Viewer source definition
-
-Глобальное описание семейства управляемых источников: identity, callbacks,
-help и правила подготовки. Definition не содержит открытый источник.
-
-### Viewer session
-
-Состояние одного созданного controller. Session появляется после `create`,
-передаётся viewer во владение при открытии и закрывается ровно один раз.
-
-### Viewer controller
-
-Opaque объект, связывающий session с host viewer. Controller управляет
-prepare/options/commit/rollback/key lifecycle, но не предоставляет Lua доступ
-к `WView`.
-
-### Viewer source specification
-
-Подготовленный snapshot источника: source, display title, help и политика
-auto-scroll. Spec валидируется до замены текущего datasource; неудачная
-подготовка оставляет прежний источник активным.
-
-### Bytes source
-
-Неизменяемая последовательность байтов с явной длиной. Embedded NUL допустим,
-если consumer поддерживает byte content. При необходимости host материализует
-bytes во временный ресурс.
-
-### File source
-
-Ссылка на локальный путь с явно определённым владением временным файлом. Путь
-является transport detail, а display title задаётся отдельно.
-
-### Process source
-
-Процесс, описанный argv и рабочим каталогом. Command line не является display
-identity. Host владеет запуском, pipe, EOF, ожиданием процесса и отменой.
-
-### Pipeline source
-
-Упорядоченная композиция process sources. Pipeline является одним логическим
-источником и имеет общий lifecycle, ошибку и consumer.
-
-### Dialog specification
-
-Декларативное описание host-owned modal dialog: title, controls, buttons,
-default action и правила размещения. Lua не создаёт widgets и не назначает их
-координаты напрямую.
-
-### Dialog control
-
-Типизированный элемент формы: label, input, checkbox, radio/select либо
-разделитель. Control имеет ID, display metadata, начальное значение и, где
-применимо, options. ID связывает specification с result.
-
-### Dialog result
-
-Immutable результат завершённого dialog: выбранная action и значения controls.
-Cancel является нормальным результатом взаимодействия, а не Lua-ошибкой.
-
-### Indicator
-
-Именованный фрагмент persistent UI state, принадлежащий package и UI area.
-Повторная установка пары owner/area/ID заменяет значение; unload очищает все
-indicators owner.
-
-### Process request и result
-
-Process request задаёт команду и resource limits. Result содержит stdout,
-stderr, exit status, signal и признаки truncation. Ненулевой exit status —
-результат процесса, а невозможность запуска — ошибка host operation.
-
-### Help reference
-
-Ссылка на package-owned help source и node. Help может принадлежать provider,
-view, entry или controller; host выбирает наиболее конкретный доступный
-контекст и открывает штатную help system.
-
-## Домены API
-
-### `mc.editor`
-
-Работа с уже открытым документом:
-
-- current context и lifecycle handle;
-- document info, path, readonly, modified и revision;
-- cursor и selection snapshots;
-- чтение и замена ranges;
-- атомарные transactions с одной undo-записью;
-- `save()`.
-
-Редактор не содержит UI-методов. Диалоги находятся в `mc.ui`, процессы — в
-`mc.process`, события — в `mc.on`.
-
-### `mc.panel`
-
-Автоматизация уже существующей панели: active/passive panel, cwd, current,
-selected, refresh и chdir. Этот API не создаёт новую панель и не поставляет её
-содержимое.
-
-### `mc.panel_provider`
-
-Провайдер виртуального пространства панели:
-
-- registration metadata и capabilities;
-- список сохранённых connections и CRUD callbacks;
-- независимый instance на каждое открытие;
-- revisioned view с entries, columns и presentation metadata;
-- typed navigation;
-- actions над current/selection/view;
-- content через view, stream или local-copy contract;
-- context-dependent help.
-
-Provider определяет логическое пространство. MC владеет панельным виджетом,
-сортировкой, отметками, историей и обработкой стандартных команд. Lua adapter
-подключается через тот же `mc_panel_plugin_t`, что и нативные providers; общему
-filemanager не нужны исключения для Lua.
-
-### `mc.ui`
-
-Общие host-owned средства представления:
-
-- status и message;
-- declarative dialogs;
-- persistent indicators;
-- открытие native viewer;
-- открытие native diff viewer.
-
-`mc.ui.open_diff()` принадлежит UI-домену, а не panel ABI: он открывает
-host-owned интерфейс и доступен любому Lua-пакету.
-
-### Viewer sources
-
-Контроллер источника описывает данные, title, help и параметры обновления.
-MC открывает штатный viewer и управляет его жизненным циклом. `title` является
-человекочитаемым именем; command и временный путь остаются деталями источника.
-
-### `mc.process`
-
-Контролируемый запуск внешнего процесса с ограничением вывода и явным
-результатом: stdout, stderr, exit code, signal и признаки truncation. Process
-API не является частью editor или panel API.
-
-### Events
-
-Односторонние уведомления о lifecycle и действиях MC. События подходят для
-`open`, `save`, `key` и подобных наблюдений, но не заменяют синхронные запросы
-provider, которым требуется немедленный результат.
-
-## Владение и жизненный цикл
-
-- MC владеет native widgets и host objects.
-- Runtime владеет регистрациями, Lua states и преобразованными ABI-значениями.
-- Package владеет только Lua-состоянием своих instances и sessions.
-- Callback result действует до документированной точки освобождения.
-- Временные файлы и процессы освобождает слой, который их материализовал.
-- Закрытие panel instance, editor или viewer инвалидирует связанные handles.
-- Несколько панелей одного provider получают независимые instances.
-
-## Команды и клавиши
-
-Клавиша сначала преобразуется общим keymap в команду MC. Панельный plugin
-получает стандартную команду через `handle_key()`. Lua adapter переводит её в
-доменную операцию provider.
-
+**Пример:**
 ```text
-Shift-F4 → CK_EditNew → runtime adapter → new_connection()
-F4       → CK_Edit    → runtime adapter → edit_connection(snapshot)
-Shift-F6 → CK_MoveSingle → runtime adapter → rename_connection(snapshot)
-Shift-F3 → CK_ViewRaw → provider view(mode="plain")
+Shift-F4 → CK_EditNew → runtime adapter → calls provider's Lua function `new_connection()`
+F4       → CK_Edit    → runtime adapter → calls `edit_connection(snapshot)`
 ```
 
-Общий filemanager не должен узнавать, что provider реализован на Lua.
-
-Если расширению не хватает возможности, сначала нужно определить, отсутствует
-ли общий ABI-механизм. Исправление должно находиться в runtime adapter или
-соответствующем общем домене. Изменение ядра оправдано только тогда, когда оно
-реализует универсальный host-механизм, одинаково пригодный для разных
-расширений.
-
-## Критерии границ
-
-Новая возможность относится:
-
-- к editor ABI, если оперирует документом, selection или transaction;
-- к panel provider ABI, если описывает namespace, entries или navigation;
-- к viewer-source ABI, если описывает источник и его lifecycle;
-- к `mc.ui`, если открывает или обновляет host-owned интерфейс;
-- к `mc.process`, если запускает внешний процесс;
-- к runtime core, если касается загрузки, изоляции и ABI marshaling;
-- к пакету, если содержит его прикладную политику.
-
-Это разделение позволяет развивать Lua как универсальную платформу расширений,
-не превращая ядро MC в набор специальных случаев для отдельных скриптов.
+---
