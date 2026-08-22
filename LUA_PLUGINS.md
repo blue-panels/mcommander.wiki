@@ -5,6 +5,10 @@ the `mc` executable: `mc-lua.so` is a runtime extension loaded through
 `dlopen` only when it is available and enabled.  That extension discovers and
 runs Lua scripts.
 
+See also the generated [Lua API reference](LUA_API_REFERENCE) for the complete
+list of public methods and the [Lua domain model](Lua-domain-model) for the
+ownership, lifecycle, and ABI boundaries behind those methods.
+
 Build it with:
 
 ```sh
@@ -44,9 +48,12 @@ during a session.
 
 ## Script layout
 
-System scripts live in `${datadir}/mc/lua/scripts/`; user scripts live in
-`${XDG_CONFIG_HOME:-~/.config}/mc/lua/scripts/`.  A script belongs to a fixed
-workspace, determined by the directory immediately below `scripts/`:
+System scripts live in `${datadir}/mc/lua/scripts/`.  The primary user script
+directory is `${XDG_DATA_HOME:-~/.local/share}/mc/lua/scripts/`.  For backward
+compatibility MC also scans
+`${XDG_CONFIG_HOME:-~/.config}/mc/lua/scripts/`, unless `user_scripts_dir`
+explicitly overrides the user location.  A script belongs to a fixed workspace,
+determined by the directory immediately below `scripts/`:
 
 ```text
 scripts/editor/base64-decode/lua.ini
@@ -92,8 +99,9 @@ Each script has its own Lua state.  `require("a.b")` searches the script's
 modules are disabled for these lookups.
 
 The shared directories are `${datadir}/mc/lua/lib/` for system scripts and
-`${XDG_CONFIG_HOME:-~/.config}/mc/lua/lib/` for user scripts.  A system script
-never searches the user shared directory.
+`${XDG_DATA_HOME:-~/.local/share}/mc/lua/lib/` for user scripts.  The legacy
+`${XDG_CONFIG_HOME:-~/.config}/mc/lua/lib/` directory is also supported for
+compatibility.  A system script never searches a user shared directory.
 
 ## API
 
@@ -158,9 +166,10 @@ On success, `result` contains binary-safe `stdout` and `stderr` strings,
 `exit_code` (or `nil` if terminated by a signal), `signal`, and the booleans
 `stdout_truncated` and `stderr_truncated`.  A non-zero command exit status is a
 successful process invocation and must be handled by the script.  The call is
-allowed only during a user-initiated callback and blocks the UI until the
-command exits.  Commands are intentionally interpreted by `/bin/sh`; scripts
-must not concatenate untrusted text into `command`.
+allowed during an active callback context, except in notification-only phases
+such as `panel.file_open`, and blocks the UI until the command exits.  Commands
+are intentionally interpreted by `/bin/sh`; scripts must not concatenate
+untrusted text into `command`.
 
 ### Event handlers
 
@@ -300,6 +309,49 @@ may be combined.  For example:
 
 `mc.log.debug/info/warn/error(text)` writes a message tagged with the Lua
 script ID.
+
+### Panel providers
+
+An `mc` workspace package can register a virtual panel namespace with
+`mc.panel_provider.register(spec)`.  The specification declares the provider
+ID, title, path prefix, optional actions and package-local help, together with
+callbacks for opening and closing instances, listing revisioned views,
+navigating, entering entries, reloading, invoking actions, viewing or reading
+an entry, and managing saved connections.  Registration is declarative and
+does not expose native panel structures to Lua.
+
+Every `list(instance)` result is a snapshot with a non-zero `revision` and
+stable entry IDs.  Requests concerning an entry or selection carry that
+revision, allowing the provider to reject stale operations after its contents
+change.  A view may supply its own title, columns, actions and `help_node`, so
+different virtual levels can represent fixed folders or provider-specific
+entities rather than only filesystem directories.
+
+`open_read(instance, entry)` supplies content for another panel plugin.  In
+the current bridge it must return an `mc.source.process` description; MC adapts
+that process to its input-stream interface, which lets consumers such as an
+archive panel read a remote entry without first exposing a local filename.
+
+### Typed sources and native viewers
+
+The constructors `mc.source.bytes(data)`, `mc.source.file(spec)`,
+`mc.source.process(spec)` and `mc.source.pipeline(stages)` describe where data
+comes from without running a command or opening a viewer at construction time.
+They are typed descriptions, not open file descriptors or Lua stream objects.
+The API reference lists the fields accepted by each constructor and the
+contexts in which each source kind is supported.
+
+`mc.viewer_source.define(spec)` defines a reusable controller with `open`,
+`prepare` and `close` callbacks, optional `initial_params` and `options`
+callbacks, and help metadata.  `definition:create(argument, params)` creates a single-use
+controller; `mc.ui.open_viewer { controller = controller }` transfers its
+ownership to MC and opens the native viewer.  MC then owns the controller until
+the viewer closes, including cleanup after an error.
+
+For a direct two-way comparison,
+`mc.ui.open_diff { left, right, left_label, right_label }` opens native
+`mcdiff` over two binary-safe in-memory strings.  It must be called from an
+active callback context.
 
 The installed `notify-editor-save` and `base64-decode` Lua scripts are small
 working examples. Copy a script into the corresponding user workspace
