@@ -66,6 +66,14 @@ The `mcview_structured_auto` option makes supported files open in structured mod
 
 ![JSON in tree mode](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-tree.gif)
 
+### Images
+
+PNG, JPEG and other raster images open directly in the viewer. The picture is rendered by [Chafa](https://hpjansson.org/chafa/) into terminal characters and colours and is redrawn to fit the viewer when the window is resized. Any file with an `image/*` MIME type is handled this way; the rule lives in `magic.ini` and can be changed by the user.
+
+The renderer is a Lua file handler, `lua-chafa`, and needs the `chafa` binary. F8 switches between the rendered picture and the raw bytes of the file.
+
+![A PNG image rendered in the viewer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pla2.png)
+
 ## Viewing and filtering logs
 
 The viewer can now work with commands that never finish their output, for example:
