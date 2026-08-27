@@ -29,17 +29,32 @@
 ## Как открывается архив
 
 ```mermaid
-flowchart TB
-    A[Файл под курсором] --> B{Клавиша}
-    B -->|Enter| C["Правило Open<br/>в magic.ini"]
-    B -->|Ctrl+PgDn| D["Правило magic.ini;<br/>иначе Open-операции плагинов"]
-    C --> E[arcmc]
-    D --> E
-    E --> F{libarchive<br/>читает формат?}
-    F -->|Да| G[Панель архива]
-    F -->|Нет| H[extfs-helper]
-    H --> I[Внешний архиватор]
-    I --> G
+sequenceDiagram
+    actor User as Пользователь
+    participant Panel as Файловая панель
+    participant Magic as magic.ini
+    participant Plugins as Реестр плагинов
+    participant Arcmc as arcmc
+
+    User->>Panel: Enter или Ctrl+PgDn
+    alt Enter
+        Panel->>Magic: Найти правило Open
+        Magic-->>Panel: arcmc:open
+    else Ctrl+PgDn
+        Panel->>Magic: Найти явное правило
+        alt Есть правило arcmc
+            Magic-->>Panel: arcmc:open
+        else Правила нет
+            Panel->>Plugins: Подобрать Open по имени файла
+            Plugins-->>Panel: arcmc:open
+        end
+    end
+    Panel->>Arcmc: Открыть файл или поток
+    alt Архив принят
+        Arcmc-->>Panel: Активировать панель архива
+    else Это не архив
+        Arcmc-->>Panel: Не поддерживается
+    end
 ```
 
 Поэтому `Ctrl+PgDn` видит расширение, добавленное в `arcmc.ini` во время
