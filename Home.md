@@ -34,6 +34,9 @@ User plugins are loaded from `~/.local/lib/mc/panel-plugins`.
 
 The **arcmc** plugin makes it possible to open archives directly in a panel.
 
+See the [complete arcmc guide](Arcmc) for keyboard actions, external archiver
+configuration, extfs helpers and adding formats without recompiling mc.
+
 Supported:
 
 * browsing archives and nested archives;
