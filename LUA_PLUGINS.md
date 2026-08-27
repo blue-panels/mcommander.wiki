@@ -103,7 +103,74 @@ The shared directories are `${datadir}/mc/lua/lib/` for system scripts and
 `${XDG_CONFIG_HOME:-~/.config}/mc/lua/lib/` directory is also supported for
 compatibility.  A system script never searches a user shared directory.
 
+### Runtime and package lifecycle
+
+The native runtime is loaded once, while every enabled package gets an
+isolated Lua state. Registration calls made by the entry file describe future
+callbacks; they do not give the package a permanently active MC context.
+
+```mermaid
+sequenceDiagram
+    participant Core as MC core
+    participant Loader as Runtime loader
+    participant Lua as mc-lua
+    participant Package as Lua package
+
+    Core->>Loader: Initialize runtime plugins
+    Loader->>Lua: dlopen and init(host API, context)
+    Lua->>Lua: Discover and validate lua.ini files
+    loop Each enabled package
+        Lua->>Package: Create isolated Lua state
+        Lua->>Package: Execute entry file
+        Package-->>Lua: Register callbacks, providers and source definitions
+    end
+    Core->>Lua: Publish startup snapshot
+    Lua->>Package: startup callback, when subscribed
+    Note over Core,Package: Normal callbacks and API calls
+    Core->>Lua: Publish shutdown snapshot
+    Lua->>Package: shutdown callback, when subscribed
+    Core->>Lua: shutdown()
+    Lua->>Package: Unsubscribe, clear owned UI, close state
+```
+
 ## API
+
+### Calling the host API from a callback
+
+Lua never calls an editor, panel or viewer object directly. `mc-lua` opens a
+short-lived callback context, translates API calls into host operations, and
+returns copied snapshots or opaque handles. The context ends when the callback
+returns.
+
+```mermaid
+sequenceDiagram
+    participant Core as MC core
+    participant Host as Host services
+    participant Adapter as mc-lua adapter
+    participant Package as Lua package
+
+    Core->>Adapter: Event snapshot and active context
+    Adapter->>Package: callback(ev)
+    Package->>Adapter: mc.editor.current()
+    Adapter->>Host: Resolve current editor
+    Host->>Core: Query live editor
+    Core-->>Host: Opaque handle
+    Host-->>Adapter: Opaque handle
+    Adapter-->>Package: editor userdata
+    Package->>Adapter: editor:replace(range, text)
+    Adapter->>Adapter: Check context and capability
+    Adapter->>Host: Replace(handle, revision, range, text)
+    Host->>Core: Validate handle and revision, then apply edit
+    Core-->>Host: Result or stable error code
+    Host-->>Adapter: Result
+    Adapter-->>Package: true or nil, error
+    Package-->>Adapter: Callback result
+    Adapter-->>Core: PASS or CONSUME for editor.key, then end context
+```
+
+Calls outside the callback fail with `no active MC context`. A closed handle
+or stale revision fails at the boundary instead of dereferencing an obsolete
+MC object or changing the wrong buffer.
 
 ### Macros
 
@@ -332,6 +399,37 @@ the current bridge it must return an `mc.source.process` description; MC adapts
 that process to its input-stream interface, which lets consumers such as an
 archive panel read a remote entry without first exposing a local filename.
 
+#### Passing panel content to a native consumer
+
+The source is declarative: returning `mc.source.process(...)` does not hand a
+Lua stream to arcmc. The bridge starts the process when the consumer opens the
+stream, wraps its stdout in the native input-stream contract, and owns process
+cleanup.
+
+```mermaid
+sequenceDiagram
+    participant Consumer as Native consumer
+    participant Bridge as Panel bridge
+    participant Lua as mc-lua
+    participant Provider as Lua provider
+
+    Consumer->>Bridge: Request entry stream (ID, revision)
+    Bridge->>Lua: OPEN_READ request
+    Lua->>Provider: open_read(instance, entry ID)
+    Provider-->>Lua: mc.source.process(spec)
+    Lua-->>Bridge: Typed source descriptor
+    Bridge-->>Consumer: mc_pp_input_stream
+    Consumer->>Bridge: open()
+    Bridge->>Bridge: Start process and connect stdout
+    Bridge-->>Consumer: Stream handle
+    loop Until EOF
+        Consumer->>Bridge: read(size)
+        Bridge-->>Consumer: bytes
+    end
+    Consumer->>Bridge: close stream
+    Bridge->>Bridge: Close pipe and reap process
+```
+
 ### Typed sources and native viewers
 
 The constructors `mc.source.bytes(data)`, `mc.source.file(spec)`,
@@ -347,6 +445,52 @@ callbacks, and help metadata.  `definition:create(argument, params)` creates a s
 controller; `mc.ui.open_viewer { controller = controller }` transfers its
 ownership to MC and opens the native viewer.  MC then owns the controller until
 the viewer closes, including cleanup after an error.
+
+#### Viewer-controller lifecycle
+
+The package owns a newly created controller until `open_viewer()` succeeds.
+For a fixed source the adapter prepares the initial specification before the
+transfer; with `resize=rebuild`, the viewer requests it after its viewport is
+known. After a successful transfer, the viewer drives option changes, rebuilds
+and final cleanup through the adapter.
+
+```mermaid
+sequenceDiagram
+    participant Package as Lua package
+    participant Adapter as mc-lua adapter
+    participant Viewer as Native viewer
+
+    Package->>Adapter: definition:create(argument, params)
+    Adapter->>Package: open(argument)
+    Package-->>Adapter: Session state
+    opt initial_params is defined
+        Adapter->>Package: initial_params(session, params)
+        Package-->>Adapter: Initial parameters
+    end
+    Adapter-->>Package: Single-use controller
+    Package->>Adapter: mc.ui.open_viewer(controller)
+    alt resize is none
+        Adapter->>Package: prepare(session, params)
+        Package-->>Adapter: Initial ViewerSpec and typed Source
+        Adapter->>Viewer: Open with initial specification
+    else resize is rebuild
+        Adapter->>Viewer: Open controller
+        Viewer->>Adapter: Request specification for viewport
+        Adapter->>Package: prepare(session, params, viewport)
+        Package-->>Adapter: Initial ViewerSpec and typed Source
+        Adapter-->>Viewer: Prepared specification
+    end
+    Note over Adapter,Viewer: On success the viewer owns the controller
+    loop Options change or resize rebuild
+        Viewer->>Adapter: Request another specification
+        Adapter->>Package: options() and/or prepare()
+        Package-->>Adapter: Parameters and ViewerSpec
+        Adapter-->>Viewer: Replace prepared source
+    end
+    Viewer->>Adapter: Close
+    Adapter->>Package: close(session)
+    Adapter->>Adapter: Release controller and source state
+```
 
 For a direct two-way comparison,
 `mc.ui.open_diff { left, right, left_label, right_label }` opens native
