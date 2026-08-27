@@ -28,18 +28,17 @@ archive entry cannot escape the selected destination.
 ## How opening an archive works
 
 ```mermaid
-flowchart LR
-    A[Selected file] --> B{Key}
-    B -->|Enter| C[magic.ini Open association]
-    B -->|Ctrl+PgDn| D[Explicit magic.ini association]
-    D -->|No association| E[Registered panel-plugin Open operations]
-    C --> F[arcmc]
-    E -->|Enabled suffix and available tool| F
-    F --> G{libarchive can read it?}
-    G -->|Yes| H[Archive panel]
-    G -->|No| I[extfs helper]
-    I --> J[External archiver]
-    J --> H
+flowchart TB
+    A[File under cursor] --> B{Key}
+    B -->|Enter| C["magic.ini<br/>Open rule"]
+    B -->|Ctrl+PgDn| D["magic.ini rule;<br/>otherwise plugin Open operations"]
+    C --> E[arcmc]
+    D --> E
+    E --> F{libarchive<br/>can read it?}
+    F -->|Yes| G[Archive panel]
+    F -->|No| H[extfs helper]
+    H --> I[External archiver]
+    I --> G
 ```
 
 `Ctrl+PgDn` can therefore use a suffix added to `arcmc.ini` at runtime; adding
