@@ -16,7 +16,8 @@ is compatible with Struct Look 4.00.
   (`.dbf`, uImage, DTB, MBR out of the box), or F9 -> Command -> Struct look
   for any file.
 * In the viewer: Shift-F4 opens the file in mcstruct at the current offset;
-  Shift-F4 or F10 in mcstruct goes back to the viewer at the byte you were on.
+  Shift-F4 in mcstruct goes back to the viewer at the byte you were on, F10
+  closes both.
 
 Which def-file is used, in this order: the name given on the command line or
 in the `magic.ini` group (`[mcstruct-dbf]` means `dbf.stl`), a signature or
@@ -65,7 +66,8 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | F9 | parse errors of the def-file, Enter opens mcedit at the line |
 | Alt-= | calculator with the labels of the current structure |
 | Alt-F9 | zoom the focused zone |
-| F10, Esc, Shift-F4 | quit (asks when edits are pending) |
+| F10, Esc | quit; when opened from the viewer, the viewer closes too (asks when edits are pending) |
+| Shift-F4 | back to the viewer at the current byte |
 
 ![The records of a DBF as a grid, columns named from the field descriptors](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcstruct-grid.png)
 
