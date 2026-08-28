@@ -30,6 +30,13 @@ User plugins are loaded from `~/.local/lib/mc/panel-plugins`.
 
 ![The panel plugin menu](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pluguns.png)
 
+## Structured binary files
+
+The **mcstruct** plugin shows a binary file as a tree of named fields from a
+text description of the format (STL5 def-files), synced with a hex dump, and
+edits fields in place. See the [mcstruct guide](Mcstruct): starting it,
+keys, the language, shipped def-files, settings and skin.
+
 ## Working with archives
 
 The **arcmc** plugin makes it possible to open archives directly in a panel.
