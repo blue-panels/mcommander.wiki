@@ -13,14 +13,14 @@ is compatible with Struct Look 4.00.
 * `mcstruct FILE [DEF]` from the shell (`mcstruct` is a symlink to `mc`).
   `DEF` is a def-file name without `.stl`, or a path.
 * In the file panel: F3 on a file that a `magic.ini` group hands to the plugin
-  (`.dbf`, uImage, DTB, MBR out of the box), or F9 -> Command -> Struct look
+  (uImage, DTB, MBR out of the box), or F9 -> Command -> Struct look
   for any file.
 * In the viewer: Shift-F4 opens the file in mcstruct at the current offset;
   Shift-F4 in mcstruct goes back to the viewer at the byte you were on, F10
   closes both.
 
 Which def-file is used, in this order: the name given on the command line or
-in the `magic.ini` group (`[mcstruct-dbf]` means `dbf.stl`), a signature or
+in the `magic.ini` group (`[mcstruct-mbr]` means `mbr.stl`), a signature or
 a name pattern from `stl.als`, `<extension>.stl`, else a list to choose from.
 
 Def-files are searched in `~/.config/mc6/mcstruct/`, `/etc/mc/mcstruct/` and
