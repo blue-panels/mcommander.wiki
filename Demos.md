@@ -15,6 +15,7 @@ instead, so a tape keeps rendering the demo of the revision it pins.
 |------|-------|------|
 | `arcmc.tape` | Create a 7z archive from tagged files, with the pack dialog and progress. | `Insert` x3 (tag), `Ctrl-G` (menu), `Tab` `Down` `Space` (pick 7z), `Enter` (OK) |
 | `viewer-tree.tape` | Structured tree view of a JSON file: toggle, navigate, search, copy jq-path. | `t` (tree), `Down`/`Enter` (expand), `/` type `Enter` (search), `Ctrl-Y` (copy path), `q` |
+| `mcstruct.tape` | A DBF file in mcstruct: header fields with the hex dump and the def-file in sync, the records as a grid. | `Down` (walk the header and records), `Enter` (grid), `Right`/`Down` (cells), `Escape` (tree), `Escape` (quit) |
 | `viewer-filter.tape` | Grep-style live filter over a log, keeping only matching lines. | `Ctrl-L`, type `ERROR`, `Enter`, `]`/`[` (jump matches), `q` |
 | `git-panel.tape` | Git panel plugin: browse changes, open a file's diff. | `Ctrl-K` -> `Git status`, `Down` to file, `Ctrl-D` (diff), `Enter` (jump to hunk) |
 | `panel-hide.tape` | Hide a panel and run a shell command in the freed area. | `Ctrl-W` (hide left panel), type `ls`, `Enter` |

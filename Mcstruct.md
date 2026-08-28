@@ -6,6 +6,8 @@ can be edited in place and written back. The tool is a panel plugin with its
 own screen, in the spirit of the DOS program Struct Look; its def-file format
 is compatible with Struct Look 4.00.
 
+![mcstruct on a DBF file: header fields, hex dump and def-file in sync, then the records as a grid](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcstruct.gif)
+
 ## Starting it
 
 * `mcstruct FILE [DEF]` from the shell (`mcstruct` is a symlink to `mc`).
@@ -37,6 +39,8 @@ your `stl.als` into the first one.
  00000000 03 7E 08 1C  03 00 00 00  A1 00 1E 00 ...
 ```
 
+![The tree of header fields with the hex dump and the def-file zone](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcstruct-tree.png)
+
 Three zones, all synced: the structure tree, the hex dump and the def-file.
 Moving in the tree highlights the field's bytes in the dump and the def-file
 line that produced it; moving the hex cursor selects the field under it.
@@ -62,6 +66,8 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | Alt-= | calculator with the labels of the current structure |
 | Alt-F9 | zoom the focused zone |
 | F10, Esc, Shift-F4 | quit (asks when edits are pending) |
+
+![The records of a DBF as a grid, columns named from the field descriptors](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcstruct-grid.png)
 
 In the grid: Left/Right move between cells, `<` and `>` scroll the columns,
 F4 edits the cell, Enter follows a jump cell, Esc returns to the tree.
