@@ -89,7 +89,7 @@ A def-file starts with a version line and holds structures, tables and
 legends. Files tagged `STL 4.00` are read in strict compatibility mode;
 `STL 5.00` enables the extensions marked below.
 
-```
+```asm
 STL 5.00
 ; a comment
 /Name                ; a structure
@@ -101,7 +101,7 @@ STL 5.00
 
 A field line:
 
-```
+```asm
 [label:]  TYPE  follower  [title]   ; comment
 ```
 
@@ -117,7 +117,7 @@ split like `745` (7+4+5 bits). `0` reads the field but hides it.
 
 Other lines:
 
-```
+```asm
 :text                     a remark row
 + N   - N                 skip forward or back
 . N                       seek to a local offset (from the structure start)
@@ -128,7 +128,7 @@ j32 Struct=expr title     a jump: the value, Enter opens Struct at expr
 
 Directives:
 
-```
+```asm
 #if expr / #elseif expr / #else / #fi
 #endian big|little        byte order from here on (5.00)
 #repeat N ... #end        N passes (5.00)
@@ -150,7 +150,7 @@ structures can read the labels of the structure they are in (5.00).
 
 ### Example: a linked list
 
-```
+```asm
 STL 5.00
 /Walker
 #set ptr = 0x10
@@ -166,7 +166,7 @@ next:   u32     1       next
 
 ### Example: chunks with a checksum (PNG)
 
-```
+```asm
 #endian big
         c       8               signature
 #repeat while ^@ + 12 <= $size
@@ -183,7 +183,7 @@ are the reference for the language.
 
 ## Aliases and signatures: stl.als
 
-```
+```asm
 elf.stl: *.so *.o @0:7F454C46
 png.stl: @0:89504E470D0A1A0A
 mbr.stl: *.img @510:55AA
@@ -195,7 +195,7 @@ Name patterns match the file name, `@offset:hexbytes` the file contents.
 
 Manage plugins -> mcstruct, or `~/.config/mc6/mcstruct/mcstruct.ini`:
 
-```
+```ini
 [mcstruct]
 TreeLines=14            ; rows of the tree, 0 = the rest
 HexLines=4              ; rows of the hex zone, 0 hides it
@@ -214,7 +214,7 @@ FloatingPointFormat=%g
 Three sections, one per zone; a missing section falls back to the core
 colors.
 
-```
+```ini
 [mcstruct-tree]  _default_ frame frame-active head selected
                  offset name type value struct jump remark error
 [mcstruct-hex]   _default_ head offset mark changed cursor frame
