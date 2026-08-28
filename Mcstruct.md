@@ -63,21 +63,30 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | F4 | edit the current field |
 | F5 | go to an offset (an expression, labels of the current structure allowed) |
 | F6, Shift-F6 | choose a def-file; open the current one in mcedit at the current line |
-| F7, Shift-F7 | search a field name or value; next |
+| F7, Shift-F7 | search a field name or value; next. In the hex zone: bytes (hex) or text from the cursor, the hit becomes the block |
 | F8 | hide or show the hex zone |
 | F9 | parse errors of the def-file, Enter opens mcedit at the line |
 | Alt-= | calculator with the labels of the current structure |
 | Alt-F9 | zoom the focused zone |
+| Ctrl-PgDn, Ctrl-PgUp | the same structure right after / before this one |
 | F10, Esc | quit; when opened from the viewer, the viewer closes too (asks when edits are pending) |
 | Shift-F4 | back to the viewer at the current byte |
 
 ![The records of a DBF as a grid, columns named from the field descriptors](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/mcstruct-grid.png)
 
-In the grid: Left/Right move between cells, `<` and `>` scroll the columns,
-F4 edits the cell, Enter follows a jump cell, Esc returns to the tree.
+In the grid: Left/Right and Tab move between cells, `<` and `>` scroll the
+columns, F4 edits the cell, Enter follows a jump cell, Esc returns to the
+tree. The first column is the row number or the file offset of the row
+(`GridRowColumn`).
 
 In the hex zone: Tab switches between the hex and the text column, typing
-edits the byte under the cursor.
+edits the byte under the cursor. `[` and `]` set the start and the end of a
+block at the cursor, `*` clears it; Shift-F2 and Ctrl-F2 then write or read
+the block instead of the current row. F7 searches bytes (hex) or text from
+the cursor, the hit becomes the block.
+
+In the def-file zone: Enter goes to the structure the line refers to
+(`* N Name`, `jNN Name=expr`, `:Table`).
 
 ### Editing
 
@@ -209,6 +218,7 @@ DefLayout=auto          ; auto (right of the tree when wide), right, bottom
 DefWidth=45             ; percent, when on the right
 NameWidth=16            ; the field name column
 OffsetColumn=global     ; none, local, global
+GridRowColumn=offset    ; first grid column: none, number, offset
 ShowHiddenStructures=false
 LazyRows=64             ; arrays longer than this are built on expand
 FloatingPointFormat=%g
