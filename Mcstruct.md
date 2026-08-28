@@ -108,7 +108,8 @@ A field line:
 Types: `c` chars, `b w d q` hex 1/2/4/8 bytes, `i8..i64` and `u8..u64`
 decimal, `t8..t64` bit fields, `m8..m64` big-endian hex, `f32 f64 f80`
 float, `sp` Pascal string, `sc` C string, `td tu` DOS and unix time,
-`j8..j64` jumps, `s8 s16` fixed-size UTF-8 and UTF-16 strings (5.00). Any
+`j8..j64` jumps, `s8 s16` fixed-size UTF-8 and UTF-16 strings, `v vl`
+SQLite varint and LEB128 (5.00). Any
 numeric type takes a `.le` or `.be` suffix (5.00).
 
 The follower is a count (for `c` a length, for `sc` a maximum), a label, an
@@ -178,7 +179,7 @@ crc:    d       1               crc
 #end
 ```
 
-The shipped def-files (`zip exe dbf elf mbr fat_boot uimage dtb png bmp wav`)
+The shipped def-files (`zip exe dbf elf mbr fat_boot uimage dtb png bmp wav sqlite`)
 are the reference for the language.
 
 ## Aliases and signatures: stl.als
