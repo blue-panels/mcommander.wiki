@@ -57,6 +57,8 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | 1..9, * | expand to depth, expand all |
 | Tab | next zone (tree, hex, def-file) |
 | F2 | write pending edits |
+| Shift-F2 | the bytes of the current row (field, structure, table, array element) to a file |
+| Ctrl-F2 | the bytes of a file into the current row; the size does not change, F2 writes the result |
 | F3 | choose a structure and an offset to apply it at |
 | F4 | edit the current field |
 | F5 | go to an offset (an expression, labels of the current structure allowed) |
