@@ -50,7 +50,7 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | key | action |
 |-----|--------|
 | Up Down PgUp PgDn Home End | move |
-| Right, Enter | expand; on an array, table or `#repeat` open it as a grid; on a jump follow it |
+| Right, Enter | expand; on an array, table or `#repeat` open it as a grid; on a jump follow it; on a string show the whole text |
 | Left | collapse or go to the parent |
 | Backspace | back from a jump |
 | 1..9, * | expand to depth, expand all |
