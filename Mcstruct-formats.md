@@ -71,7 +71,7 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | journal.stl | log/systemd_journal | CC0-1.0 | data, field and entry objects decoded |
 | lnk.stl | windows/windows_lnk_file | CC0-1.0 | shell items inlined (an #include cannot be entered in place), link info, string data; FILETIME with tf |
 | luks.stl | filesystem/luks | CC0-1.0 | LUKS1 |
-| lvm2.stl | filesystem/lvm2 | GFDL-1.3-or-later | label; LVM2_MDA for the metadata area header via F3 |
+| lvm2.stl | LVM2 sources | GPL-2.0 | label; LVM2_MDA for the metadata area header via F3 |
 | lzh.stl | archive/lzh | CC0-1.0 | header levels 0 and 2, as the ksy |
 | macho.stl | executable/mach_o | CC0-1.0 | header and load commands (segments with sections, dylibs, uuid, build version, main, dyld info, linkedit data) |
 | macho_fat.stl | executable/mach_o_fat | CC0-1.0 | slices not followed into mach_o (not ported yet) |
