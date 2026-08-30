@@ -262,7 +262,8 @@ gif, jpeg, tga, pcx, ico, tiff/exif, icc, dicom, wmf, xwd), media (wav, avi,
 midi, ogg, mov/mp4, s3m, xm, id3v1/v2, voc, au), networks (pcap, ethernet
 with ipv4/ipv6/tcp/udp, dns, rtp/rtcp, tls hello, some/ip), and more:
 sqlite, dbf, regf, lnk, evt, minidump, cfb, ttf, pcf, pff2, btrfs stream,
-systemd journal, utmp. `stl.als` maps them to signatures and name patterns.
+systemd journal, utmp. `stl.als` maps them to signatures and name patterns;
+the full list with sources and notes is on [Mcstruct-formats](Mcstruct-formats).
 
 ## Aliases and signatures: stl.als
 
