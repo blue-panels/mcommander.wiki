@@ -35,7 +35,7 @@ The rest of the commands:
 | `up`     | images, server and mc, from nothing                                 |
 | `mc`     | run mc against the environment                                      |
 | `build`  | rebuild mc, keeping the object files: `build [-f profiles]`         |
-| `test`   | press the keys in the cases: `test [-c subject] [-w transports] [-l locale] [-o key=value]... [-k keymap] [dir...]` |
+| `test`   | press the keys in the cases: `test [-c subject] [-w transports] [-l locale] [-o key=value]... [-k keymap] [-g] [dir...]` |
 | `ui`     | the same, chosen from a menu                                        |
 | `check`  | ask every protocol for a listing, without a terminal                |
 | `shell`  | a shell next to mc: `ssh`, `curl`, `smbclient` are there            |
@@ -56,7 +56,12 @@ What is chosen is chosen apart:
   project takes, 2.58, with libarchive 3.3, curl 7.64 and libssh2 1.8 around
   it. Base images are pinned by digest.
 - **the subject** (`cases/<name>/`): the files and the `cases.tsv` of what
-  to press on them. One so far, `archives`.
+  to press on them. `archives` opens archives over every transport;
+  `editor` presses keys in mcedit (the line filter, the search dialog);
+  `terminal` presses them in the embedded terminal (a command, Ctrl-L against
+  Ctrl-Alt-L, the keybar, insert mode in the shell's line); `struct` opens a
+  u-boot image and an MBR through the mcstruct plugin. The last three are
+  local only: they press keys on mc itself, not on a file a server holds.
 - **how mc is run there**: the transport (`local`, `sftp`, `ftp`, `smb`,
   `sh` for shell-link), the locale (`-l ru_RU.KOI8-R`), ini values written
   before mc starts (`-o old_esc_mode=true`), a keymap from `common/keymaps/`
@@ -166,7 +171,13 @@ the mistake.
 `run-cases.sh` starts mc under tmux in the case directory (through the
 plugin's connection list for a remote one), finds the file by quick search,
 presses the keys and reads what came of it: an `Arcmc:` panel title, the
-viewer's button bar, an `Error` box, the file in `/tmp`. mc's stderr is
+viewer's button bar, an `Error` box, the file in `/tmp`, or plainly
+`text: <what the screen must show>` and `no text: <what it must not>`. A key
+is `Enter`, `F3`, `F5`, `C-o`, `..`, `on <name>`, `cd <path>`, `type <text>`,
+or `key <name>` for anything tmux has a name for: `F4`, `M-S`, `C-M-l`,
+`Escape`. What mc keeps between runs -- the cursor position per file, the
+history of every dialog -- is thrown away before each case, so one case does
+not hand the next its state. mc's stderr is
 read as well; an assertion or a critical warning fails the case whatever the
 screen shows. Each line comes out as `ok`, `FAIL` (with the screen mc showed),
 `known`, `FIXED` or `skip`; the exit status is 0 when nothing failed.
@@ -193,6 +204,57 @@ directories -- with the mouse or the arrows, shows the command it adds up
 to, runs it and opens the screens of what failed. It holds nothing the
 command line cannot do; the last choice is kept in `reports/last.ui` and the
 last command in `reports/last.cmd`.
+
+## Under valgrind
+
+The same cases, with mc running under memcheck:
+
+    tests/misc/docker/sandbox.sh debian-12 build -f all,debug
+    tests/misc/docker/sandbox.sh debian-12 test -g -w local 01-formats
+
+The `debug` profile builds with `-O0 -g3 -fno-omit-frame-pointer`, so a stack
+in the log reads as source lines instead of addresses. `-g` starts mc under
+`valgrind --tool=memcheck`.
+
+It costs time: about 28 seconds a case against 3 without it, three minutes for
+a directory of five cases. So a run under memcheck is one directory at a time,
+not the whole subject over every transport. Every wait in the script is
+multiplied by six for it, and `$SLOW` sets another factor for a slow machine.
+
+mc is asked to quit with F10 at the end of a case instead of being killed,
+because a killed process writes no summary; `confirm_exit` is turned off for
+the run so that F10 does not stop at a question. The screen of the case is
+taken before that.
+
+What fails a case is an invalid read, write or free, or a jump on an
+uninitialised value with mc in the stack -- whatever the screen shows. What is
+definitely lost is written down and left to a person: mc frees little on the
+way out by design.
+
+`common/valgrind.supp` holds what the libraries never free -- glib, ncurses,
+S-Lang, `dlopen`, iconv, libmagic, samba, curl -- and names no frame of mc's
+own. One thing it cannot hold is the regex engine: pcre2 compiles a pattern to
+machine code of its own and reads the subject a word at a time past its end,
+which memcheck reports as a jump on uninitialised bytes with a stack of bare
+addresses. A suppression that matches an unnamed frame matches every error
+there is, so those are counted apart instead, as `opaque`, and fail nothing.
+A panel drawn with file highlighting on gives seven of them, the viewer about
+a hundred.
+
+The log of each case is kept next to its screen as `<case>.<key>.valgrind`,
+`<transport>/valgrind.tsv` counts them, and `index.md` gains a table:
+
+    | transport | case                  | key   | errors | invalid | opaque | definitely lost |
+    |-----------|-----------------------|-------|--------|---------|--------|-----------------|
+    | local     | 01-formats/small.zip  | Enter | 7      | 0       | 7      | 0               |
+
+Only `debian-12` has valgrind in its image; `-g` in another environment says so
+and stops. `sandbox.sh ui` offers it as **Memory check**.
+
+Keys pressed while mc is still coming up are dropped -- the shell in the
+terminal has not printed its prompt yet -- and memcheck stretches that window
+from a fraction of a second to several seconds, which is why the script waits
+before it presses anything.
 
 ## Adding an environment
 
