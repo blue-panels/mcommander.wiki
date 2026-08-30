@@ -84,7 +84,10 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | minidump.stl | windows/windows_minidump | stream directory with typed jumps for system info, misc info, thread, memory, memory64 and exception streams |
 | mo.stl | database/gettext_mo | strings by jump from the descriptor; the hash lookup is an algorithm, not a structure |
 | mov.stl | media/quicktime_mov | containers entered, tree listed flat; ftyp, mvhd, tkhd, mdhd, hdlr decoded |
+| msgpack.stl | serialization/msgpack | values listed flat; a map or array row says how many items follow |
 | nanoapp.stl | executable/android_nanoapp_header |  |
+| nitf.stl | image/nitf | file header and segment table; NITF_IMAGE for an image subheader |
+| nt_mdt.stl | scientific/nt_mdt/nt_mdt | frames; MDA calibrations, spectroscopy variables, curves blocks |
 | nt_mdt_pal.stl | scientific/nt_mdt/nt_mdt_pal | per-table counts read back from the meta records with @u8/@u16 |
 | ogg.stl | media/ogg | page body length summed over the segment table in a #repeat |
 | op2.stl | media/genmidi_op2 | operator settings as 6 raw bytes |
@@ -140,23 +143,10 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | xar.stl | archive/xar | TOC via call('inflate') |
 | xm.stl | media/tracker_modules/fasttracker_xm_module | sample data skipped by the summed lengths |
 | xwd.stl | image/xwd |  |
+| zchunk.stl | archive/zchunk | lead, preface, index and chunk table |
 | zisofs.stl | archive/zisofs | block count from #set |
 | zx_tap.stl | filesystem/zx_spectrum_tap |  |
 
 Shipped before the port, not in the gallery table: zip, exe (PE), elf, dbf, mbr,
 fat_boot, uimage, dtb, png, bmp, wav, sqlite.
 
-## Not ported
-
-| format | source | why |
-|--------|--------|-----|
-| dcmp_0/1/2 | macos/resource_compression/* | blocked: decompression algorithms, not structures-like) |
-| helpers | common/bytes_with_io, vlq_base128_be/le, utf16_with_bom, utf8_string, dos_datetime, bcd | n/a: building blocks, not formats: v, vl, td, s16 cover them |
-| msgpack | serialization/msgpack | blocked: recursive value tree with no fixed layout |
-| nitf | image/nitf | deferred: 823-line fixed-width text header; nothing missing in the language, not done yet |
-| nt_mdt | scientific/nt_mdt/nt_mdt | deferred: 789-line frame catalogue; nothing missing in the language, not done yet |
-| php_serialized | serialization/php_serialized_value | blocked: text grammar with decimal lengths |
-| protocol_body | network/protocol_body | covered: TCP/UDP/ICMP selection is inside ether.stl |
-| python_pickle | serialization/python_pickle | blocked: opcode stream with a stack, not a structure |
-| ruby_marshal | serialization/ruby_marshal | blocked: recursive value tree |
-| zchunk | archive/zchunk | blocked: compressed integers with an inverted continuation bit (neither v nor vl) |
