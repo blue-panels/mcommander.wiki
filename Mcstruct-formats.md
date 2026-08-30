@@ -13,7 +13,7 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | allegro_dat.stl | game/allegro_dat | properties and object sizes; BMP, RLE and FONT bodies decoded |
 | amlogic_mpt.stl | filesystem/amlogic_emmc_partitions |Amlogic eMMC partition table: version, checksum and the partition entries (name, size, offset, flags) |
 | andes_fw.stl | firmware/andes_firmware |Andes Technology firmware image: header with the ILM and DLM block lengths, versions and build time |
-| android_dto.stl | archive/android_dto | entry size assumed 32 (dt_entry_size is a field |
+| android_dto.stl | archive/android_dto | header and entries with the entry size from the header |
 | android_img.stl | archive/android_img | header versions 0-2; image positions shown with =x |
 | android_super.stl | filesystem/android_super | slot 0 primary metadata and its partition table |
 | apm.stl | filesystem/apm_partition_table | open at 512; count from the first entry with @u32 |
@@ -122,7 +122,7 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | sudoers_ts.stl | log/sudoers_ts | timespec with tu64i32 |
 | swf.stl | executable/swf | body via raw or inflate; lzma not decoded |
 | systemtime.stl | windows/windows_systemtime |Windows SYSTEMTIME: year, month, day of week, day, hour, minute, second, milliseconds |
-| tga.stl | image/tga | color map skipped as one block (entry size from a field |
+| tga.stl | image/tga | header, color map as a table (entry size from the depth), TGA 2.0 footer and extension area |
 | tim.stl | image/psx_tim | CLUT and image blocks through one hidden structure (no caption on the row |
 | tls_hello.stl | network/tls_client_hello | SNI and ALPN decoded, other extensions skipped |
 | trdos.stl | filesystem/tr_dos_image |TR-DOS disk image: the file catalog as a grid and the volume info sector (disk type, free sectors, label) |

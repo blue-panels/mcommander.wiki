@@ -151,6 +151,8 @@ Other lines:
 .. N                      seek to an absolute file offset (5.00)
 * N Struct                N nested structures, or  * N :Table
 * N Struct "caption"      the same, the row titled by the caption (5.00)
+* N Struct step expr      records expr bytes apart, the entry size a field
+                          of the header; the grid works as usual (5.00)
 * 1 Struct via call(...)  the structure read from the bytes a provider
                           gives, see below (5.00)
 j32 Struct=expr title     a jump: the value, Enter opens Struct at expr
