@@ -51,14 +51,14 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | key | action |
 |-----|--------|
 | Up Down PgUp PgDn Home End | move |
-| Right, Enter | expand; on an array, table or `#repeat` open it as a grid; on a jump follow it; on a string show the whole text |
+| Right, Enter | expand; on an array, table or `#repeat` open it as a grid; on a jump follow it; on a buffer (`via`) open the structure over the bytes; on a string show the whole text |
 | Left | collapse or go to the parent |
-| Backspace | back from a jump |
+| Backspace | back from a jump or a buffer |
 | 1..9, * | expand to depth, expand all |
 | Tab | next zone (tree, hex, def-file) |
 | F2 | write pending edits |
-| Shift-F2 | the bytes of the current row (field, structure, table, array element) to a file |
-| Ctrl-F2 | the bytes of a file into the current row; the size does not change, F2 writes the result |
+| Shift-F2 | save the bytes of the current row (field, structure, table, array element) as a numbered fragment, or to a file |
+| Ctrl-F2 | a saved fragment, or a file, into the current row; the size does not change, F2 writes the result |
 | F3 | choose a structure and an offset to apply it at |
 | F4 | edit the current field |
 | F5 | go to an offset (an expression, labels of the current structure allowed) |
@@ -87,6 +87,17 @@ the cursor, the hit becomes the block.
 
 In the def-file zone: Enter goes to the structure the line refers to
 (`* N Name`, `jNN Name=expr`, `:Table`).
+
+### Saved fragments
+
+Shift-F2 keeps the bytes of the current row under a number that is never
+reused, with a name (the structure by default), the file they came from and
+the time. The set lives in `~/.cache/mc6/mcstruct/bytes/` and is shared by
+every mcstruct, so bytes taken from one file go into another opened later:
+Ctrl-F2 lists them newest first (`#7  512  fat_boot  FatBoot  disk.img
+2026-08-30 02:10`, `!` when the size differs from the target row), Enter puts
+the fragment over the row, Delete drops it, the last item reads a file.
+Fragments older than `FragmentDays` (7 by default, 0 keeps them) are dropped.
 
 ### Editing
 
@@ -120,10 +131,11 @@ A field line:
 
 Types: `c` chars, `b w d q` hex 1/2/4/8 bytes, `i8..i64` and `u8..u64`
 decimal, `t8..t64` bit fields, `m8..m64` big-endian hex, `f32 f64 f80`
-float, `sp` Pascal string, `sc` C string, `td tu` DOS and unix time,
-`j8..j64` jumps, `s8 s16` fixed-size UTF-8 and UTF-16 strings, `v vl`
-SQLite varint and LEB128 (5.00). Any
-numeric type takes a `.le` or `.be` suffix (5.00).
+float, `sp` Pascal string, `sc` C string (`sc.0A` ends at byte 0x0A instead
+of NUL, 5.00), `td tu` DOS and unix time, `tu64 tf` 64-bit unix time and
+Windows FILETIME (5.00), `j8..j64` jumps, `s8 s16` fixed-size UTF-8 and
+UTF-16 strings, `v vl` SQLite varint and LEB128 (5.00). Any numeric type
+takes a `.le` or `.be` suffix (5.00).
 
 The follower is a count (for `c` a length, for `sc` a maximum), a label, an
 expression, a legend reference (`'name` or `` `name ``), or for `t*` a bit
@@ -137,7 +149,12 @@ Other lines:
 . N                       seek to a local offset (from the structure start)
 .. N                      seek to an absolute file offset (5.00)
 * N Struct                N nested structures, or  * N :Table
+* 1 Struct via call(...)  the structure read from the bytes a provider
+                          gives, see below (5.00)
 j32 Struct=expr title     a jump: the value, Enter opens Struct at expr
+= expr title              a computed value as a row, no bytes; =x hex,
+                          =t unix time; a label on it gets the value (5.00)
+check expr title          a row marked OK or MISMATCH by the expression (5.00)
 ```
 
 Directives:
@@ -148,6 +165,10 @@ Directives:
 #repeat N ... #end        N passes (5.00)
 #repeat while expr ... #end
 #set label = expr         a label without bytes (5.00)
+#switch expr / #case v1, v2 / #default / #end
+                          an #if chain on one value (5.00)
+#encoding cp866           text fields that follow are converted from that
+                          charset; #encoding utf-8 turns it off (5.00)
 #include "file"           (5.00)
 crc32 a..b == label       a check field, also sum8 and sum16 (5.00)
 ```
@@ -155,8 +176,43 @@ crc32 a..b == label       a check field, also sum8 and sum16 (5.00)
 Expressions: integers, `+ - * / % & | ^ ~ << >> ! && ||`, comparisons,
 labels, `@` the value at the current offset, `@u32` read as that type,
 `@u32(addr)` read at an absolute offset (5.00), `^label` the file offset of
-a label, `^` the structure start, `$size` the file size. `"PK"` is a packed
-literal that compares equal to a little-endian read of the bytes `PK`.
+a label, `^` the structure start, `$size` the file size, `$pos` the current
+offset. `"PK"` is a packed literal that compares equal to a little-endian read
+of the bytes `PK`; `'PK'` (5.00) is the value of the bytes as they lie in the
+file. An expression with spaces is written in quotes; `"$size"` in quotes is
+still an expression, only text that looks like a literal (`"PK"`) is one.
+
+### call() and buffers (5.00)
+
+`call('name', args)` in an expression asks a provider for a value:
+
+```lisp
+crc32 / crc16 / adler32 / sum8 / sum16 / sum32 (from, len)   checksums of a range
+find (from, len, value, width)     offset of the little-endian value, -1 when absent
+exec:command (from, len)           the range on stdin, a number on stdout
+```
+
+`* 1 Struct via call('name', args)` reads a structure from the bytes a
+provider gives instead of the file: `raw (from, len)` a bounded slice,
+`inflate / gunzip / deflate (from, len)` zlib, gzip or raw deflate data,
+`xor (from, len, key)`, `rol (from, len, bits)`, `exec:command (from, len)`
+the range on stdin and the bytes on stdout. The row shows the size; Enter
+opens the structure over the bytes (the hex zone shows the buffer, `$size`
+inside is its length), Backspace comes back. A buffer is read-only.
+
+`exec:` runs a shell command and is allowed only for def-files in
+`~/.config/mc6/mcstruct/`; shipped and system def-files get the built-in
+providers only. `inflate` needs zlib at build time.
+
+```lisp
+STL 5.00
+/GZTEXT
+        w       1               signature
+        *       1       _Text via call('gunzip', 0, $size)
+/_Text
+        c       64              first line
+        =       $size           unpacked size
+```
 
 A title written as `=expr` is read from the file as a C string (5.00), so a
 record layout that comes from the file can name its fields. Nested
@@ -195,6 +251,19 @@ crc:    d       1               crc
 The shipped def-files (`zip exe dbf elf mbr fat_boot uimage dtb png bmp wav sqlite`)
 are the reference for the language.
 
+## Shipped def-files
+
+About 140 formats come with the plugin, most of them written after the
+Kaitai Struct formats gallery: archives (zip, rar, lzh, cpio, gzip, xar,
+mar, cab-like game packs), executables (exe/pe, elf, mach-o, dex, java
+class, uefi te, swf), file systems (mbr, gpt, apm, fat boot, ext2, iso9660,
+cramfs, luks, lvm2, vdi, vmdk, android super/sparse/boot), images (png, bmp,
+gif, jpeg, tga, pcx, ico, tiff/exif, icc, dicom, wmf, xwd), media (wav, avi,
+midi, ogg, mov/mp4, s3m, xm, id3v1/v2, voc, au), networks (pcap, ethernet
+with ipv4/ipv6/tcp/udp, dns, rtp/rtcp, tls hello, some/ip), and more:
+sqlite, dbf, regf, lnk, evt, minidump, cfb, ttf, pcf, pff2, btrfs stream,
+systemd journal, utmp. `stl.als` maps them to signatures and name patterns.
+
 ## Aliases and signatures: stl.als
 
 ```lisp
@@ -222,6 +291,7 @@ GridRowColumn=offset    ; first grid column: none, number, offset
 ShowHiddenStructures=false
 LazyRows=64             ; arrays longer than this are built on expand
 FloatingPointFormat=%g
+FragmentDays=7          ; saved byte fragments older than this are dropped, 0 keeps them
 ```
 
 ## Skin
