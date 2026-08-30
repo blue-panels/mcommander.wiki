@@ -37,7 +37,7 @@ The rest of the commands:
 | `build`  | rebuild mc, keeping the object files: `build [-f profiles]`         |
 | `test`   | press the keys in the cases: `test [-c subject] [-w transports] [-l locale] [-o key=value]... [-k keymap] [-g] [dir...]` |
 | `ui`     | the same, chosen from a menu                                        |
-| `check`  | ask every protocol for a listing, without a terminal                |
+| `check`  | can every plugin be loaded, and does every protocol answer           |
 | `shell`  | a shell next to mc: `ssh`, `curl`, `smbclient` are there            |
 | `remote` | a shell on the server                                               |
 | `logs`   | what the server has to say                                          |
@@ -59,9 +59,10 @@ What is chosen is chosen apart:
   to press on them. `archives` opens archives over every transport;
   `editor` presses keys in mcedit (the line filter, the search dialog);
   `terminal` presses them in the embedded terminal (a command, Ctrl-L against
-  Ctrl-Alt-L, the keybar, insert mode in the shell's line); `struct` opens a
-  u-boot image and an MBR through the mcstruct plugin. The last three are
-  local only: they press keys on mc itself, not on a file a server holds.
+  Ctrl-Alt-L, the keybar, Ctrl-F1, insert mode in the shell's line); `struct`
+  opens a u-boot image and an MBR through the mcstruct plugin; `panel` presses
+  the quick filter, quick cd and the find dialog. The last four are local
+  only: they press keys on mc itself, not on a file a server holds.
 - **how mc is run there**: the transport (`local`, `sftp`, `ftp`, `smb`,
   `sh` for shell-link), the locale (`-l ru_RU.KOI8-R`), ini values written
   before mc starts (`-o old_esc_mode=true`), a keymap from `common/keymaps/`
@@ -255,6 +256,22 @@ Keys pressed while mc is still coming up are dropped -- the shell in the
 terminal has not printed its prompt yet -- and memcheck stretches that window
 from a fraction of a second to several seconds, which is why the script waits
 before it presses anything.
+
+## Can a plugin be loaded at all
+
+    tests/misc/docker/sandbox.sh debian-12 check
+
+Before it asks the protocols for a listing, `check` asks whether every plugin
+the build installed can be loaded: it reads the symbols each `.so` needs and
+looks for them in the mc binary and in the libraries the process carries.
+
+This is not a formality. mc links `lib/` as a static archive unless
+`--enable-mclib` is given, and a linker takes out of an archive only what the
+program itself refers to. A widget that only a plugin uses is left behind, and
+the plugin then fails at `g_module_open` with an undefined symbol -- which is
+how the mcstruct plugin came not to load in a clean build, while it worked in
+a tree configured with `--enable-mclib`. Nothing else catches that until
+someone presses the key.
 
 ## Adding an environment
 
