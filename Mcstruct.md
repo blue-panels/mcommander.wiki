@@ -132,14 +132,15 @@ A field line:
 Types: `c` chars, `b w d q` hex 1/2/4/8 bytes, `i8..i64` and `u8..u64`
 decimal, `t8..t64` bit fields, `m8..m64` big-endian hex, `f32 f64 f80`
 float, `sp` Pascal string, `sc` C string (`sc.0A` ends at byte 0x0A instead
-of NUL, 5.00), `td tu` DOS and unix time, `tu64 tf` 64-bit unix time and
+of NUL, 5.00), `sz16` UTF-16 up to a NUL word (5.00), `td tu` DOS and unix time, `tu64 tf` 64-bit unix time and
 Windows FILETIME (5.00), `j8..j64` jumps, `s8 s16` fixed-size UTF-8 and
 UTF-16 strings, `v vl` SQLite varint and LEB128 (5.00). Any numeric type
 takes a `.le` or `.be` suffix (5.00).
 
 The follower is a count (for `c` a length, for `sc` a maximum), a label, an
 expression, a legend reference (`'name` or `` `name ``), or for `t*` a bit
-split like `745` (7+4+5 bits). `0` reads the field but hides it.
+split like `745` (7+4+5 bits); `t8.lsb 44` counts the split from bit 0
+(5.00). `0` reads the field but hides it.
 
 Other lines:
 
@@ -149,6 +150,7 @@ Other lines:
 . N                       seek to a local offset (from the structure start)
 .. N                      seek to an absolute file offset (5.00)
 * N Struct                N nested structures, or  * N :Table
+* N Struct "caption"      the same, the row titled by the caption (5.00)
 * 1 Struct via call(...)  the structure read from the bytes a provider
                           gives, see below (5.00)
 j32 Struct=expr title     a jump: the value, Enter opens Struct at expr
@@ -181,6 +183,8 @@ offset. `"PK"` is a packed literal that compares equal to a little-endian read
 of the bytes `PK`; `'PK'` (5.00) is the value of the bytes as they lie in the
 file. An expression with spaces is written in quotes; `"$size"` in quotes is
 still an expression, only text that looks like a literal (`"PK"`) is one.
+A label of a text field compared with a literal compares the text:
+`kt == 'ssh-rsa'` (5.00).
 
 ### call() and buffers (5.00)
 
@@ -188,6 +192,7 @@ still an expression, only text that looks like a literal (`"PK"`) is one.
 
 ```lisp
 crc32 / crc16 / adler32 / sum8 / sum16 / sum32 (from, len)   checksums of a range
+crc32z (from, len, hole_from, hole_len)   crc32 with a field inside taken as zero
 find (from, len, value, width)     offset of the little-endian value, -1 when absent
 exec:command (from, len)           the range on stdin, a number on stdout
 ```
@@ -216,7 +221,8 @@ STL 5.00
 
 A title written as `=expr` is read from the file as a C string (5.00), so a
 record layout that comes from the file can name its fields. Nested
-structures can read the labels of the structure they are in (5.00).
+structures, jump targets and buffers can read the labels of the structure
+they are in or were opened from (5.00).
 
 ### Example: a linked list
 

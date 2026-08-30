@@ -10,7 +10,7 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | def-file | source | notes |
 |----------|--------|-------|
 | aix_utmp.stl | log/aix_utmp | timestamp with tu64 |
-| allegro_dat.stl | game/allegro_dat | properties and object sizes; typed bodies by the last property need a string compare |
+| allegro_dat.stl | game/allegro_dat | properties and object sizes; BMP, RLE and FONT bodies decoded |
 | amlogic_mpt.stl | filesystem/amlogic_emmc_partitions |Amlogic eMMC partition table: version, checksum and the partition entries (name, size, offset, flags) |
 | andes_fw.stl | firmware/andes_firmware |Andes Technology firmware image: header with the ILM and DLM block lengths, versions and build time |
 | android_dto.stl | archive/android_dto | entry size assumed 32 (dt_entry_size is a field |
@@ -117,7 +117,7 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | some_ip.stl | network/some_ip/* (5 files) | one structure: header, SD entries and options (importsswitch-on |
 | sparse.stl | archive/android_sparse | chunk length checked with check |
 | specpr.stl | scientific/spectroscopy/specpr | record type from the t32 flag word |
-| ssh_pubkey.stl | security/ssh_public_key | key type chosen by comparing the name bytes in the expression |
+| ssh_pubkey.stl | security/ssh_public_key | RSA, DSA, ECDSA and Ed25519 blobs by the key type text |
 | stl3d.stl | media/stl |Binary STL mesh: 80-byte header, triangle count, the triangles (normal, three vertices, attribute) |
 | sudoers_ts.stl | log/sudoers_ts | timespec with tu64i32 |
 | swf.stl | executable/swf | body via raw or inflate; lzma not decoded |
@@ -136,7 +136,7 @@ A "partial" file shows the part of the format that STL5 can describe today.
 | voc.stl | media/creative_voice_file | sample rate shown with = |
 | vox.stl | media/magicavoxel_vox | flat chunk walk (children not nested) |
 | vpp.stl | game/saints_row_2_vpp_pc | names and extensions are in string blocks whose starts are shown with =x |
-| wad.stl | game/doom_wad | directory listed; THINGS, LINEDEFS, SIDEDEFS, VERTEXES, SECTORS are separate structures applied with F3 (typing a lump by its name from the directory needs the entry's labels in the jump target: + |
+| wad.stl | game/doom_wad | directory; Enter on a lump opens THINGS, LINEDEFS, SIDEDEFS, VERTEXES, SECTORS by name |
 | websocket.stl | network/websocket | loop ends on the FIN bit through a #set variable |
 | winres.stl | windows/windows_resource_file | UTF-16 string ids listed char by char (a NUL-terminated s16 is still missing:; a remark must not contain "word:" at its start |
 | wmf.stl | image/wmf |Windows metafile with the placeable header: bounds, the metafile header, the records with function legends (polyline, colors, modes, window) |
