@@ -61,8 +61,12 @@ What is chosen is chosen apart:
   `terminal` presses them in the embedded terminal (a command, Ctrl-L against
   Ctrl-Alt-L, the keybar, Ctrl-F1, insert mode in the shell's line); `struct`
   opens a u-boot image and an MBR through the mcstruct plugin; `panel` presses
-  the quick filter, quick cd and the find dialog. The last four are local
-  only: they press keys on mc itself, not on a file a server holds.
+  the quick filter, quick cd and the find dialog; `lua` opens a dBase table,
+  an ELF and a picture through the viewers written in Lua. The last five are
+  local only: they press keys on mc itself, not on a file a server holds.
+  A picture is read as chafa's characters, which is what the script draws
+  where the terminal has no sixel; sixel itself is not checked and cannot be,
+  since it reaches the terminal as a DCS the screen library never sees.
 - **how mc is run there**: the transport (`local`, `sftp`, `ftp`, `smb`,
   `sh` for shell-link), the locale (`-l ru_RU.KOI8-R`), ini values written
   before mc starts (`-o old_esc_mode=true`), a keymap from `common/keymaps/`
