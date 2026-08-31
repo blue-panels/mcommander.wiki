@@ -1,24 +1,24 @@
 # mc6 v6.0.4 (2026-08-31)
 
-The centre of this release is a new **Lua extension platform**. Scripts get a
-versioned, typed API for the editor, panels, viewer, UI, processes and events,
-and can now build full-screen native interfaces with `mc.ui.screen`. The first
-substantial users ship with the release: a DBF table viewer, generated ELF and
-Java class views, Chafa and sixel image viewers, and runtime file handlers.
+The main architectural change in this release is the new Lua extension
+platform. It allows the editor, panels, viewer and UI to be extended with
+scripts without adding each new feature directly to the core.
 
-The plugin ecosystem grows in the other direction too. **mcstruct** is a new
-structured binary editor driven by STL5 definition files, and the new SQLite
-panel browses databases as a read-only directory tree. Panel plugins can pass
-seekable input streams to one another, and `magic.ini` can dispatch files to
-named plugin operations. arcmc gains encrypted 7z creation and runtime-defined
-external archive formats.
+The old subshell has been replaced by mcterm. It uses the shell's real
+prompt and provides a single command line, scrollback, text selection and
+copying, line filtering, correct resize handling and sixel support.
+([#160](https://github.com/ilia-maslakov/mcdev/pull/160) and related changes)
 
-The embedded terminal now replaces the old subshell rather than living beside
-it. It uses the shell's real prompt and line editor, keeps bounded scrollback,
-supports selection and copying, autowrap and resize reflow, line filtering,
-sixel pictures, clear-screen actions and its own keybar. Panels and the editor
-gain line and quick filters, inline Quick cd, per-bit permission colours, a
-more informative Find result list and selection-aware search.
+mcstruct is a structured viewer and editor for binary files. File formats
+are described using STL5 definitions, allowing binary data to be viewed and
+edited as structured fields instead of only as raw bytes.
+([#189](https://github.com/ilia-maslakov/mcdev/pull/189))
+
+The panel plugin API now supports seekable streams between plugins and
+routing through magic.ini. This allows remote archives and other supported
+formats to be opened directly from another plugin without downloading the
+whole file first.
+([#152](https://github.com/ilia-maslakov/mcdev/pull/152))
 
 ---
 
