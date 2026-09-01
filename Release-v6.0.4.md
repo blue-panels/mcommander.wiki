@@ -100,7 +100,7 @@ The panel plugin API now supports seekable streams between plugins and routing t
 
 ### mcedit
 
-* **Correct Unicode printability after charset conversion.** On a UTF-8 terminal, CP1251 and KOI8-R characters are tested as Unicode code points instead of truncating them through an 8-bit printability check, so valid characters no longer appear as dots. ([#165](https://github.com/ilia-maslakov/mcdev/pull/165))
+* **Correct Unicode printability after charset conversion.** On a UTF-8 terminal, CP1251 and KOI8-R characters are tested as Unicode code points instead of truncating them through an 8-bit printability check, so valid characters no longer appear as dots. ([#165](https://github.com/ilia-maslakov/mcdev/pull/165), [#213](https://github.com/ilia-maslakov/mcdev/pull/213))
 
 * **Shift-Tab with ctags enabled.** The ctags plugin no longer consumes `CtagsComplete` when text is selected, allowing the normal block-unindent action while preserving completion with no selection. ([#171](https://github.com/ilia-maslakov/mcdev/pull/171))
 
