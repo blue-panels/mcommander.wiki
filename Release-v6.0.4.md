@@ -161,5 +161,3 @@ The panel plugin API now supports seekable streams between plugins and routing t
 * **GLib 2.58 baseline and compatibility.** Configure now states the actual minimum required by the code. Compatibility helpers supply `g_memdup2`, `g_spawn_check_wait_status` and a fallback implementation of the string operation on older GLib releases, restoring a full build and plugin loading on Debian 10 with GLib 2.58. ([#163](https://github.com/ilia-maslakov/mcdev/pull/163), [#176](https://github.com/ilia-maslakov/mcdev/pull/176))
 
 * **Ubuntu 26.04 Mongo packaging.** Package metadata, build configuration and the CI matrix now produce and exercise the Mongo plugin for Ubuntu 26.04. ([#139](https://github.com/ilia-maslakov/mcdev/pull/139))
-
-* **Conditional Serbian man pages.** The Serbian manual is generated according to enabled build options so installed documentation matches the binary. ([#137](https://github.com/ilia-maslakov/mcdev/pull/137))
