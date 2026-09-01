@@ -171,6 +171,16 @@ The spell checker and etags support were moved out of the editor core into plugi
 
 User plugins are loaded from `~/.local/lib/mc/editor-plugins`.
 
+### Drawing frames and tables
+
+The editor draws box-drawing characters by itself. The Drawing menu turns single or double lines on, `Shift`+arrows then draw from the cursor, and the same menu stops drawing.
+
+Every cell is recomputed from the lines that meet in it, so corners, tees and crossings appear on their own, and a single line crossing a double one gets the mixed glyph. With overwrite mode on (`Insert`) the text of the cells is typed without moving the frame.
+
+This is a Lua editor script, `draw-table`, shipped in `lua/scripts/editor/draw-table`.
+
+![Drawing a table in mcedit with the draw-table script](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/draw-table.gif)
+
 ### Code folding
 
 `mcedit` can fold multi-line blocks by the `{}`, `[]` and `()` brackets.
