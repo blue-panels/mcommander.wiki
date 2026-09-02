@@ -1,18 +1,41 @@
-# Midnight Commander 6.0.1
+# Midnight Commander 6.0.4
 
 [Русская версия](https://github.com/ilia-maslakov/mcdev/wiki/Home-ru)
 
-Version 6.0.1 is based on GNU Midnight Commander 4.8.33.
+Version 6.0.4 is based on GNU Midnight Commander 4.8.33. What every release
+brings is listed on the [Releases](Releases) page.
 
 For building, testing and contributing, see [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style), [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/QA-Testing), which describes the Docker sandbox the panel plugins are tried in, and [Local build check](https://github.com/ilia-maslakov/mcdev/wiki/Local-build-check), which runs the CI build locally.
 
-For developing extensions with the embedded Lua runtime, see [Lua](Lua).
+For developing extensions with the Lua runtime, see [Lua](Lua).
 
-The main change of the release is the new panel plugin framework. Panel contents can now be supplied by a dynamically loaded plugin, not only by the local filesystem or the built-in VFS modules.
+The fork grows outside the core. Panel contents can be supplied by a
+dynamically loaded plugin, not only by the local filesystem; scripts reach the
+editor, the panels, the viewer and the UI through a versioned host ABI, with
+Lua itself living in a plugin rather than in the core; and the shell runs in an
+embedded terminal instead of the old subshell.
 
-Along with the new architecture, plugins for archives, Git, Docker, Kubernetes, MongoDB, S3, FTP, SFTP, Samba and others were added. The editor and the file viewer were extended considerably as well, and an embedded terminal appeared.
+Plugins for archives, Git, Docker, Kubernetes, MongoDB, S3, FTP, SFTP, Samba
+and others ship with it. The editor and the file viewer were extended
+considerably as well.
 
 ![General view of MC with two panels and the embedded terminal open](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/htop_mcterm.png)
+
+## Installing
+
+Packages for Debian, Ubuntu, Fedora, Arch and macOS are attached to every
+[release](https://github.com/ilia-maslakov/mcdev/releases). Ubuntu users can
+take them from the PPA `ppa:il-smind/mc6`, and macOS users from the Homebrew
+tap:
+
+```shell
+brew install blue-panels/tap/mc6
+```
+
+The program is installed as `mc6` alongside the distribution `mc`, and it keeps
+its own directories: `~/.config/mc6`, `~/.local/share/mc6` and `~/.cache/mc6`.
+On first start the matching `mc` directory is copied into each new one, and the
+original is left untouched.
 
 ## Panel plugins
 
@@ -26,9 +49,24 @@ Plugins can add:
 * loading and saving of files;
 * navigation history inside the plugin.
 
-User plugins are loaded from `~/.local/lib/mc/panel-plugins`.
+A plugin can also hand another plugin an open seekable stream, and `magic.ini`
+routes a file to the plugin that understands it. That is what lets an archive
+on a remote host open without downloading it whole.
+
+User plugins are loaded from `~/.local/lib/mc6/panel-plugins`.
 
 ![The panel plugin menu](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pluguns.png)
+
+## Scripting
+
+Lua support is a plugin that speaks the core ABI, so the language is not built
+into mc. A script can read and change editor documents in transactions, provide
+panels and file operations, supply the viewer with generated content, build
+native dialogs and full screens of widgets, run processes and answer events.
+
+Scripts are managed in the Manage Plugins dialog, and the API is documented in
+[Lua plugins](LUA_PLUGINS) and the [Lua API reference](LUA_API_REFERENCE).
+Several of the viewers described below are Lua scripts themselves.
 
 ## Structured binary files
 
@@ -39,7 +77,8 @@ keys, the language, shipped def-files, settings and skin.
 
 ## Working with archives
 
-The **arcmc** plugin makes it possible to open archives directly in a panel.
+The **arcmc** plugin makes it possible to open archives directly in a panel. It
+replaced the built-in tar and cpio filesystems, which the core no longer has.
 
 See the [complete arcmc guide](Arcmc) for keyboard actions, external archiver
 configuration, extfs helpers and adding formats without recompiling mc.
@@ -83,7 +122,23 @@ PNG, JPEG and other raster images open directly in the viewer. The picture is re
 
 The renderer is a Lua file handler, `lua-chafa`, and needs the `chafa` binary. F8 switches between the rendered picture and the raw bytes of the file.
 
+Where the terminal draws sixel graphics, the `lua-sixel` handler shows the real
+picture instead of characters, in the viewer and in the terminal alike. A short
+description of the image is printed above it, and `i` switches to the full
+properties.
+
 ![A PNG image rendered in the viewer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pla2.png)
+
+### Other generated views
+
+The same mechanism gives a file a readable form of its own:
+
+* ELF binaries are read by `readelf`: headers, sections, segments and dynamic data;
+* Java classes are decompiled by Procyon;
+* dBase, FoxPro and Clipper tables open as pageable tables, with the structure,
+  the record card and a choice of encoding.
+
+F8 switches between the generated view and the bytes of the file in every case.
 
 ## Viewing and filtering logs
 
@@ -139,17 +194,24 @@ The `None`, `SGR` and `Term` modes are switched with F9. ANSI colour rendering c
 
 ## Embedded terminal
 
-The **mcterm** component adds an interactive command shell directly into the file manager.
+The **mcterm** component runs the shell inside the file manager, and it has
+replaced the old subshell: a command typed on the command line goes to the
+shell already running there, and the command line shows that shell's own
+prompt, colours and cursor. The terminal is toggled with `Ctrl+O`, starts in the
+directory of the active panel and follows it, tracking the prompt, the running
+command, the exit status and the directory through OSC 133 and OSC 7.
 
-The terminal is toggled with `Ctrl+O`, starts in the directory of the active panel and keeps the current path in sync with it through OSC 7.
+It keeps a bounded scrollback: `PgUp`/`PgDn`, `Shift` with the arrows, `Home`,
+`End` and the wheel browse it, and typing returns to the live output. Output can
+be marked with the mouse or with `Shift` and the arrows and copied with
+`Ctrl+Insert`; `Alt+Shift+S` keeps only the rows that carry the selected text,
+and `Alt+S` lifts that filter. `Ctrl+L` scrolls the screen into the history,
+`Ctrl+Alt+L` clears the history as well. Long lines wrap, and the history is
+laid out again when the window changes width.
 
-Supported:
-
-* interactive input;
-* mouse;
-* focus switching between the panels and the terminal;
-* command line passthrough;
-* shell prompt tracking.
+While the terminal has the screen to itself it has a function key bar of its
+own; the manual says which keys belong to mc and which to the program running
+inside.
 
 Terminal emulation is done by the viewer's own engine, without an external library.
 
@@ -169,7 +231,7 @@ Three plugins ship with the editor:
 
 The spell checker and etags support were moved out of the editor core into plugins. The ctags navigator is new: it jumps to definitions and declarations, searches symbols and files, finds references, browses members, completes symbols and keeps the history of jumps. Indexes are managed per repository and can be rebuilt from the plugin.
 
-User plugins are loaded from `~/.local/lib/mc/editor-plugins`.
+User plugins are loaded from `~/.local/lib/mc6/editor-plugins`.
 
 ### Drawing frames and tables
 
@@ -180,6 +242,16 @@ Every cell is recomputed from the lines that meet in it, so corners, tees and cr
 This is a Lua editor script, `draw-table`, shipped in `lua/scripts/editor/draw-table`.
 
 ![Drawing a table in mcedit with the draw-table script](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/draw-table.gif)
+
+### Line filter
+
+The Search dialog (`F7`) has a Filter action that hides every line which does
+not match, with the type, case, whole word and charset settings of the dialog
+itself. The line numbers stay original, and the gutter marks each hidden run.
+`Alt+S` lifts the filter or puts the last one back on, and `Alt+Shift+S` filters
+by the selection or by the word under the cursor without opening a dialog.
+
+The dialog also opens with the selected text already in the search field.
 
 ### Code folding
 
@@ -264,6 +336,11 @@ The S3 plugin supports uploading, downloading and deleting objects, creating buc
 
 Compatible storages can be used, including MinIO, Ceph and Cloudflare R2.
 
+### SQLite
+
+The SQLite plugin opens a database as a panel of tables, columns and rows. It
+is read only.
+
 ### FTP, SFTP and Samba
 
 The FTP plugin supports FTP and FTPS, active and passive mode, proxies, keepalive and IP version settings.
@@ -275,6 +352,14 @@ The Samba plugin gives access to SMB servers and shared resources.
 ## Panel and key configuration
 
 Users can create their own panel display modes and choose the set and the width of the columns.
+
+`Alt+Shift+S` filters the panel as the pattern is typed: Quick Search and Quick
+Filter share the pattern, and `Ctrl+G` removes the filter. `Alt+C` asks for the
+directory in the mini status of the panel rather than in a dialog, with
+directory completion above the input.
+
+The `permission_colors` option colours each permission bit by what it is, the
+way `eza` does, while the file type keeps the colour of the row.
 
 Three separate dialogs were added.
 
@@ -293,37 +378,31 @@ Three separate dialogs were added.
 Terminal settings are stored in:
 
 ```text
-~/.config/mc/term/<TERM>
+~/.config/mc6/term/<TERM>
 ```
 
 ## Additional changes
 
-The release also includes:
+The list also includes:
 
 * Markdown rendering in the viewer;
 * rectangular column selection in the editor;
 * an internal implementation of the diff viewer instead of a separate `mcdiff` process;
+* the list of found files with time, size and permissions, and the matches of a
+  file grouped under an entry that opens to the lines themselves;
 * history filtering as you type;
 * copying and pasting between input lines and the editor;
 * the use of Procyon for decompiling Java classes;
 * faster horizontal scrolling of very long lines;
 * a fix for viewing DOCX, PPTX and XLSX;
-* preserved extensions of the temporary files created by plugins;
-* fixes for navigation and for restoring the panel format.
+* preserved extensions of the temporary files created by plugins.
 
 ## Summary
 
-Version 6.0.1 is mostly devoted to four directions:
+The fork is devoted to five directions:
 
-1. The move to extensible panel plugins.
-2. The development of the viewer for structured data, logs and terminal recordings.
-3. Improvements to the editor.
-4. The addition of an embedded command shell.
-
-Five screenshots are enough to illustrate the page:
-
-1. The general interface with the embedded terminal.
-2. The panel plugin menu.
-3. JSON or YAML in tree mode.
-4. Docker logs with a filter.
-5. Code folding in `mcedit`.
+1. Extensible panel plugins, and a plugin API that lets them pass data to each other.
+2. Scripting through Lua, itself a plugin rather than a part of the core.
+3. The viewer for structured data, binary formats, logs and terminal recordings.
+4. The editor: plugins, drawing, folding, filtering, history.
+5. The embedded terminal in place of the subshell.
