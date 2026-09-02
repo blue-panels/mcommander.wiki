@@ -59,7 +59,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   files, and temporary previews keep the `0600` they are created with which
   fixes cases where `g_file_set_contents()` had been dropping that to the umask
   for pod manifests and an S3 access key.
-  ([#108](https://github.com/ilia-maslakov/mcdev/pull/108))
+  ([#108](https://github.com/blue-panels/mc6/pull/108))
 
 #### plugin API / infra
 
@@ -79,7 +79,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   language line shows the code the user typed and the engine answering. Set
   `MC_SPELL_LOG=<file>` to trace engine, language, dictionary, word and verdict
   in a release build.
-  ([#112](https://github.com/ilia-maslakov/mcdev/pull/112))
+  ([#112](https://github.com/blue-panels/mc6/pull/112))
 
 ---
 
@@ -98,7 +98,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   advanced video option, and `XTGETTCAP` with "I know none of these". The
   answer is written to the `pty` by `mcterm`, and `mcview` ignores the event
   when showing a terminal recording.
-  ([#123](https://github.com/ilia-maslakov/mcdev/pull/123))
+  ([#123](https://github.com/blue-panels/mc6/pull/123))
 
 ### Core
 
@@ -109,7 +109,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   does not expand command substitutions in PS1 so the subshell handshake never
   completed and mc hung. The new behavior avoids that handshake and allows mc
   to start in all modes without requiring `-u`.
-  ([#117](https://github.com/ilia-maslakov/mcdev/pull/117))
+  ([#117](https://github.com/blue-panels/mc6/pull/117))
 - **TTY non-ASCII key handling.** Typing a non-ASCII character in the editor
   previously produced no visible character until the next keypress; a Russian
   word stayed invisible until the cursor was moved. This was a regression from
@@ -117,7 +117,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   reads waiting bytes into S-Lang's own buffer, so the second byte of a
   multibyte character was consumed there, `select()` no longer saw it, and `mc`
   waited for new input while one byte remained unread, preventing a redraw.
-  ([#113](https://github.com/ilia-maslakov/mcdev/pull/113))
+  ([#113](https://github.com/blue-panels/mc6/pull/113))
 
 ### Plugins
 
@@ -131,7 +131,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   base system but no `libarchive.pc` is installed, preventing the plugin from
   being dropped solely because `pkg-config` is absent and preserving the
   existing behavior when a `libarchive.pc` is available.
-  ([#114](https://github.com/ilia-maslakov/mcdev/pull/114))
+  ([#114](https://github.com/blue-panels/mc6/pull/114))
 
 #### plugin API / infra
 
@@ -147,7 +147,7 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   `/usr/sbin/python3` by passing the interpreter paths to configure after
   Fedora 42 made `/usr/sbin` a symlink to `bin`. The Gentoo ebuild required no
   change.
-  ([#115](https://github.com/ilia-maslakov/mcdev/pull/115))
+  ([#115](https://github.com/blue-panels/mc6/pull/115))
 
 ---
 
@@ -161,13 +161,13 @@ of **arcmc**, and the removal of the tar filesystem from the VFS layer.
   like the hunspell path so failed searches are not repeated, avoiding cases
   where mismatched sonames caused spell checking to stop and report a missing
   library.
-  ([#124](https://github.com/ilia-maslakov/mcdev/pull/124))
+  ([#124](https://github.com/blue-panels/mc6/pull/124))
 - **cpio vfs replaced by arcmc.** The cpio vfs backend has been removed and
   replaced with arcmc.
-  ([#119](https://github.com/ilia-maslakov/mcdev/pull/119))
+  ([#119](https://github.com/blue-panels/mc6/pull/119))
 - **Tar filesystem removal.** The tar filesystem has been removed from the VFS
   layer. All registration, handlers and associated code paths were deleted and
   the build and tests were updated accordingly. This simplifies the VFS
   implementation and reduces the maintenance burden. Tar archives remain
   accessible via external tools or other VFS backends.
-  ([#118](https://github.com/ilia-maslakov/mcdev/pull/118))
+  ([#118](https://github.com/blue-panels/mc6/pull/118))

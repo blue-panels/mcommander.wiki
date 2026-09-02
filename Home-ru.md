@@ -1,13 +1,13 @@
 # Midnight Commander 6.0.4
 
-[English version](https://github.com/ilia-maslakov/mcdev/wiki/Home)
+[English version](https://github.com/blue-panels/mc6/wiki/Home)
 
 Версия 6.0.4 основана на GNU Midnight Commander 4.8.33. Что принес каждый
 выпуск, перечислено на странице [Releases](Releases).
 
-Сборка, тестирование и участие в разработке: [Coding style](https://github.com/ilia-maslakov/mcdev/wiki/Coding-style), [QA testing](https://github.com/ilia-maslakov/mcdev/wiki/QA-Testing) - о Docker-песочнице, в которой проверяются панельные плагины, и [Local build check](https://github.com/ilia-maslakov/mcdev/wiki/Local-build-check) - о локальном прогоне сборки CI.
+Сборка, тестирование и участие в разработке: [Coding style](https://github.com/blue-panels/mc6/wiki/Coding-style), [QA testing](https://github.com/blue-panels/mc6/wiki/QA-Testing) - о Docker-песочнице, в которой проверяются панельные плагины, и [Local build check](https://github.com/blue-panels/mc6/wiki/Local-build-check) - о локальном прогоне сборки CI.
 
-Архитектура Lua-расширений описана на странице [Доменная модель Lua](https://github.com/ilia-maslakov/mcdev/wiki/Lua-domain-model-ru).
+Архитектура Lua-расширений описана на странице [Доменная модель Lua](https://github.com/blue-panels/mc6/wiki/Lua-domain-model-ru).
 
 Форк растет за пределами ядра. Содержимое панели может предоставляться
 динамически загружаемым плагином, а не только локальной файловой системой;
@@ -19,12 +19,12 @@
 MongoDB, S3, FTP, SFTP, Samba и другие. Возможности редактора и просмотрщика
 файлов также значительно расширены.
 
-![Общий вид MC с двумя панелями и открытым встроенным терминалом](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/htop_mcterm.png)
+![Общий вид MC с двумя панелями и открытым встроенным терминалом](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/htop_mcterm.png)
 
 ## Установка
 
 Пакеты для Debian, Ubuntu, Fedora, Arch и macOS приложены к каждому
-[релизу](https://github.com/ilia-maslakov/mcdev/releases). Для Ubuntu есть PPA
+[релизу](https://github.com/blue-panels/mc6/releases). Для Ubuntu есть PPA
 `ppa:il-smind/mc6`, для macOS - тап Homebrew:
 
 ```shell
@@ -54,7 +54,7 @@ brew install blue-panels/tap/mc6
 
 Пользовательские плагины загружаются из `~/.local/lib/mc6/panel-plugins`.
 
-![Меню панельных плагинов](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pluguns.png)
+![Меню панельных плагинов](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/pluguns.png)
 
 ## Скрипты
 
@@ -96,7 +96,7 @@ brew install blue-panels/tap/mc6
 
 При извлечении проверяются абсолютные пути и компоненты `..`, поэтому содержимое архива не может выйти за пределы выбранного каталога.
 
-![Создание архива из отмеченных файлов](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/arcmc.gif)
+![Создание архива из отмеченных файлов](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/arcmc.gif)
 
 ## Структурированный просмотр данных
 
@@ -114,7 +114,7 @@ brew install blue-panels/tap/mc6
 
 Параметр `mcview_structured_auto` открывает поддерживаемые файлы в структурированном режиме автоматически.
 
-![JSON в древовидном режиме](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-tree.gif)
+![JSON в древовидном режиме](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/viewer-tree.gif)
 
 ### Изображения
 
@@ -131,7 +131,7 @@ PNG, JPEG и другие растровые изображения открыв
 картинку вместо символов - и в просмотрщике, и в терминале. Над ней печатается
 короткое описание изображения, а `i` переключает на полные свойства.
 
-![Изображение PNG в просмотрщике](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/pla2.png)
+![Изображение PNG в просмотрщике](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/pla2.png)
 
 ### Другие генерируемые представления
 
@@ -166,7 +166,7 @@ journalctl -f
 
 Фильтр применяется к текущему источнику данных и показывает только совпадающие строки, не создавая второй файл и отдельный процесс.
 
-![Живой фильтр по файлу журнала](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/viewer-filter.gif)
+![Живой фильтр по файлу журнала](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/viewer-filter.gif)
 
 ### Настройка и форматирование журналов
 
@@ -176,15 +176,15 @@ journalctl -f
 
 Без дополнительной обработки структурированные журналы, например записи Serilog в JSON, читать неудобно:
 
-![Необработанный поток журнала](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/log_source_before.png)
+![Необработанный поток журнала](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/log_source_before.png)
 
 В диалоге источника задаются параметры получения журнала и команда обработки в поле **Pipe through**:
 
-![Диалог источника журнала](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/log_source_dialog.png)
+![Диалог источника журнала](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/log_source_dialog.png)
 
 После обработки данные показываются в более читаемом виде:
 
-![Отформатированный поток](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/log_source_after.png)
+![Отформатированный поток](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/log_source_after.png)
 
 ## ANSI и терминальные записи
 
@@ -244,7 +244,7 @@ journalctl -f
 
 Это Lua-скрипт редактора `draw-table`, поставляется в `lua/scripts/editor/draw-table`.
 
-![Рисование таблицы в mcedit скриптом draw-table](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/draw-table.gif)
+![Рисование таблицы в mcedit скриптом draw-table](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/draw-table.gif)
 
 ### Фильтр строк
 
@@ -269,7 +269,7 @@ journalctl -f
 
 Команда работает по выделенной области или определяет ближайший охватывающий блок относительно курсора.
 
-![Сворачивание и разворачивание блока в mcedit](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/fold.gif)
+![Сворачивание и разворачивание блока в mcedit](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/fold.gif)
 
 ### История отмены
 
@@ -301,7 +301,7 @@ journalctl -f
 
 Репозитории сохраняются в избранное. При выборе измененного файла вторая панель переходит к соответствующему файлу в рабочем каталоге.
 
-![Панель Git с различиями файла](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/git-panel.gif)
+![Панель Git с различиями файла](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/git-panel.gif)
 
 ### Docker
 
@@ -320,7 +320,7 @@ journalctl -f
 
 В комплекте идет скрипт форматирования журналов .NET и Serilog.
 
-![Настройка журналов контейнера в просмотрщике](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/cont_source.png)
+![Настройка журналов контейнера в просмотрщике](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/cont_source.png)
 
 ### Kubernetes
 
@@ -369,15 +369,15 @@ Filter делят общий образец, а `Ctrl+G` снимает филь
 
 **Key Bindings** меняет привязки клавиш и находит конфликты между ними, привязки сгруппированы по областям во вкладки.
 
-![Диалог Key Bindings](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/bindings.png)
+![Диалог Key Bindings](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/bindings.png)
 
 **Learn Keys** распознает модификаторы, поэтому Ctrl, Alt и Shift снимаются вместе с основной клавишей.
 
-![Learn keys с флажками модификаторов](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/learn.png)
+![Learn keys с флажками модификаторов](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/learn.png)
 
 **Key Sniffer** показывает escape-последовательность, которую терминал шлет для клавиши, вместе с сочетанием, назначенным действием и кодом клавиши.
 
-![Диалог Key Sniffer](https://raw.githubusercontent.com/wiki/ilia-maslakov/mcdev/assets/keysn.png)
+![Диалог Key Sniffer](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/keysn.png)
 
 Настройки терминала хранятся в:
 

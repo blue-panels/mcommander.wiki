@@ -101,5 +101,5 @@ compiled there -- it reaches a compiler only in the macOS release build. And
 gmodule is present and the engine is opened at run time.
 
 For what the panel plugins do against a real server, see
-[QA testing](https://github.com/ilia-maslakov/mcdev/wiki/QA-Testing). That
+[QA testing](https://github.com/blue-panels/mc6/wiki/QA-Testing). That
 sandbox builds your working tree; this one builds a commit.

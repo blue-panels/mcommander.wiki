@@ -10,7 +10,7 @@
 
 FROM ghcr.io/charmbracelet/vhs:latest
 
-ARG MC_REPO=https://github.com/ilia-maslakov/mcdev.git
+ARG MC_REPO=https://github.com/blue-panels/mc6.git
 ARG MC_REF=master
 
 RUN apt-get update \

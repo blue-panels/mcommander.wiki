@@ -1,6 +1,6 @@
 # arcmc archive browser
 
-[Русская версия](https://github.com/ilia-maslakov/mcdev/wiki/Arcmc-ru)
+[Русская версия](https://github.com/blue-panels/mc6/wiki/Arcmc-ru)
 
 `arcmc` is a panel plugin for browsing, creating, testing and extracting
 archives. It uses libarchive for the formats libarchive understands and can
@@ -162,7 +162,7 @@ For selective extraction, arcmc changes to the destination directory and runs
 ## How extfs helpers relate to arcmc
 
 The helpers shipped in
-[`src/vfs/extfs/helpers/`](https://github.com/ilia-maslakov/mcdev/tree/master/src/vfs/extfs/helpers)
+[`src/vfs/extfs/helpers/`](https://github.com/blue-panels/mc6/tree/master/src/vfs/extfs/helpers)
 implement the extfs command protocol. arcmc reuses this protocol as an adapter
 for external archivers. It executes the helper directly and does **not** open
 or mount an extfs VFS path such as `archive/uzip://`.
@@ -197,7 +197,7 @@ ufoo rm archive.foo path/inside/archive
 
 `list` is required for browsing a format libarchive cannot read, and its
 output must use the modified `ls -l` format from the
-[extfs helper documentation](https://github.com/ilia-maslakov/mcdev/blob/master/src/vfs/extfs/helpers/README).
+[extfs helper documentation](https://github.com/blue-panels/mc6/blob/master/src/vfs/extfs/helpers/README).
 `copyout` is required to view or copy files. `copyin` and `rm` are optional and
 enable adding and deleting entries.
 

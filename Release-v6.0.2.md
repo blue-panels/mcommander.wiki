@@ -46,7 +46,7 @@ user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
   entirely. The new parser was tested against 1067 XML files under /usr/share
   and /etc and only rejected a zero-byte file and a multi-root fragment,
   neither of which is a well-formed document.
-  ([#88](https://github.com/ilia-maslakov/mcdev/pull/88))
+  ([#88](https://github.com/blue-panels/mc6/pull/88))
 
 ### Plugins
 
@@ -62,7 +62,7 @@ user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
   overwriting and resuming work between plugin panels. A new `shfs-tool` runs
   the library without the UI to help tell a protocol bug from a UI bug, and the
   dynamic VFS plugin loader was removed because nothing used it.
-  ([#90](https://github.com/ilia-maslakov/mcdev/pull/90))
+  ([#90](https://github.com/blue-panels/mc6/pull/90))
 
 ---
 
@@ -79,7 +79,7 @@ user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
   syscall. MC now also checks the screen library's buffer and its decoded key
   queue and caps the repaint rate while input is still arriving, so the screen
   can show progress without flooding the terminal.
-  ([#92](https://github.com/ilia-maslakov/mcdev/pull/92))
+  ([#92](https://github.com/blue-panels/mc6/pull/92))
 
 ### mcterm
 
@@ -89,7 +89,7 @@ user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
   briefly for its initial `OSC 7` prompt. If that initialization times out, it
   falls back to the legacy execution path so the command is not lost. It also
   shares `OSC 7` setup bookkeeping between `bash` and `zsh`.
-  ([#93](https://github.com/ilia-maslakov/mcdev/pull/93))
+  ([#93](https://github.com/blue-panels/mc6/pull/93))
 
 ### Core
 
@@ -101,7 +101,7 @@ user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
   On x86_64 Linux the types coincided so the problem went unnoticed. The
   declaration is now `long` throughout and the narrowing cast that previously
   converted it back to `long` has been removed.
-  ([#97](https://github.com/ilia-maslakov/mcdev/pull/97))
+  ([#97](https://github.com/blue-panels/mc6/pull/97))
 
 ### Plugins
 
@@ -122,4 +122,4 @@ user-configurable via arcmc.ini at [arcmc]/hotkey_create (default shift-f1,
   reassignable via `arcmc.ini` at `[arcmc]/hotkey_create` (default `shift-f1`,
   `\\"none\\"` disables) and the menu shortcut label is derived from the
   binding so text and key stay in sync.
-  ([#87](https://github.com/ilia-maslakov/mcdev/pull/87))
+  ([#87](https://github.com/blue-panels/mc6/pull/87))
