@@ -381,22 +381,6 @@ Terminal settings are stored in:
 ~/.config/mc6/term/<TERM>
 ```
 
-## Additional changes
-
-The list also includes:
-
-* Markdown rendering in the viewer;
-* rectangular column selection in the editor;
-* an internal implementation of the diff viewer instead of a separate `mcdiff` process;
-* the list of found files with time, size and permissions, and the matches of a
-  file grouped under an entry that opens to the lines themselves;
-* history filtering as you type;
-* copying and pasting between input lines and the editor;
-* the use of Procyon for decompiling Java classes;
-* faster horizontal scrolling of very long lines;
-* a fix for viewing DOCX, PPTX and XLSX;
-* preserved extensions of the temporary files created by plugins.
-
 ## Summary
 
 The fork is devoted to five directions:
