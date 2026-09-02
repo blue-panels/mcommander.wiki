@@ -32,10 +32,11 @@ tap:
 brew install blue-panels/tap/mc6
 ```
 
-The program is installed as `mc6` alongside the distribution `mc`, and it keeps
-its own directories: `~/.config/mc6`, `~/.local/share/mc6` and `~/.cache/mc6`.
-On first start the matching `mc` directory is copied into each new one, and the
-original is left untouched.
+The package is called `mc6` and it replaces the `mc` of the distribution; the
+commands keep their names, `mc`, `mcedit`, `mcview` and `mcdiff`. What it does
+not share are its directories: `~/.config/mc6`, `~/.local/share/mc6` and
+`~/.cache/mc6`. On first start the matching `mc` directory is copied into each
+new one, and the original is left untouched.
 
 ## Panel plugins
 
