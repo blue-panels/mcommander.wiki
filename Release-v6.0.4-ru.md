@@ -1,4 +1,4 @@
-# mc6 v6.0.4 (2026-08-31)
+# mc6 v6.0.4 (2026-09-01)
 
 [English version](https://github.com/ilia-maslakov/mcdev/wiki/Release-v6.0.4)
 

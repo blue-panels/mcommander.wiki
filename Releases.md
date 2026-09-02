@@ -34,7 +34,7 @@ Browsing PRs by label:
 
 ## Release list
 
-- [v6.0.4](Release-v6.0.4) - 2026-08-31 - mc grows outside its core: Lua, mcstruct and plugin streams; mcterm for the subshell
+- [v6.0.4](Release-v6.0.4) - 2026-09-01 - mc grows outside its core: Lua, mcstruct and plugin streams; mcterm for the subshell
 - [v6.0.3](Release-v6.0.3) - 2026-08-02 - Packaging and plugins (spell engine and panel Quick View)
 - [v6.0.2](Release-v6.0.2) - 2026-07-31 - Packaging and CI; panel plugins
 - [v6.0.1](Release-v6.0.1) - 2026-07-19 - first tagged release: panel plugin framework and 12 plugins, mcview filter/terminal/tree modes, mcedit undo history and column blocks, FAR-style panel view modes
