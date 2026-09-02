@@ -350,6 +350,23 @@ The SFTP plugin supports password and key authentication, compression, progress 
 
 The Samba plugin gives access to SMB servers and shared resources.
 
+## The user menu
+
+`F2` opens a menu the list edits: `Ins` adds an entry, `F4` opens it in a
+dialog of a hotkey, a label and the commands, `Del` removes it, `Ctrl-Up` and
+`Ctrl-Down` move it, and `Shift-F4` opens the file it is kept in. The entries
+live in `menu.ini`, one group each, in the directory, in `~/.config/mc6` or in
+the installation.
+
+The commands take the substitutions of the old menu, `%f`, `%s`, `%{prompt}`
+and the rest; two checkboxes say whether the output goes to the viewer and
+whether the command runs without the shell of the panel. A command of several
+lines is written in the editor, from the dialog.
+
+The menu that used to ship is on a page of its own, [The user menu that shipped
+until 6.0.4](Old-user-menu). A menu file written by hand still works, and mc
+offers once to import it.
+
 ## Panel and key configuration
 
 Users can create their own panel display modes and choose the set and the width of the columns.
