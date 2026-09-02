@@ -1,5 +1,7 @@
 # mc6 v6.0.4 (2026-08-31)
 
+[Русская версия](https://github.com/ilia-maslakov/mcdev/wiki/Release-v6.0.4-ru)
+
 ### Major changes
 
 Lua support is implemented as a plugin using the mc core ABI, without embedding Lua into the core. It allows scripts to extend the editor, panels, viewer and UI without adding each new feature directly to the core.
