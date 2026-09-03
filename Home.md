@@ -360,6 +360,9 @@ nowhere else. Nothing is shipped: the menu of a new user is empty and asks for
 its first entry, and `F5` takes entries from a menu file written by hand - his
 own, or one an installed mc left behind.
 
+An entry can also be a submenu: `Ins` asks which to add, a submenu is shown with a
+slash after its name, `Enter` opens it and `Esc` goes back up.
+
 The commands take the substitutions of the old menu, `%f`, `%s`, `%{prompt}`
 and the rest; two checkboxes say whether the output goes to the viewer and
 whether the command runs without the shell of the panel. A command of several
