@@ -3,9 +3,8 @@
 mc6 no longer installs `mc.menu`. The menu on `F2` is now a key file the
 list edits: `Ins` adds an entry, `F4` opens it in a dialog of a hotkey, a
 label and the commands, `Del` removes it, `Ctrl-Up` and `Ctrl-Down` move
-it, and `Shift-F4` opens the file itself. What the installation ships is
-four entries: pack the tagged files, unpack the archive under the cursor,
-show a manual page, run a command over the tagged files.
+it, and `Shift-F4` opens the file itself. mc6 ships no entries at all:
+the menu of a new user is empty and asks for its first one.
 
 The file below is what used to ship: the menu of GNU Midnight Commander,
 carried along since the nineties. It is kept here for whoever wants an
