@@ -355,9 +355,10 @@ The Samba plugin gives access to SMB servers and shared resources.
 `F2` opens a menu the list edits: `Ins` adds an entry, `F4` opens it in a
 dialog of a hotkey, a label and the commands, `Del` removes it, `Ctrl-Up` and
 `Ctrl-Down` move it, and `Shift-F4` opens the file it is kept in. The entries
-live in `menu.ini`, one group each, in the directory or in `~/.config/mc6`.
-Nothing is shipped: the menu of a new user is empty and asks for its first
-entry.
+live in `menu.ini`, one group each, in the directory or in `~/.config/mc6`, and
+nowhere else. Nothing is shipped: the menu of a new user is empty and asks for
+its first entry, and `F5` takes entries from a menu file written by hand - his
+own, or one an installed mc left behind.
 
 The commands take the substitutions of the old menu, `%f`, `%s`, `%{prompt}`
 and the rest; two checkboxes say whether the output goes to the viewer and
