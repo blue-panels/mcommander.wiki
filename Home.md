@@ -1,8 +1,8 @@
-# Midnight Commander 6.0.4
+# M-Commander 6.0.4
 
 [Русская версия](https://github.com/blue-panels/mc6/wiki/Home-ru)
 
-Version 6.0.4 is based on GNU Midnight Commander 4.8.33. What every release
+M-Commander 6.0.4 is based on GNU Midnight Commander. What every release
 brings is listed on the [Releases](Releases) page.
 
 For building, testing and contributing, see [Coding style](https://github.com/blue-panels/mc6/wiki/Coding-style), [QA testing](https://github.com/blue-panels/mc6/wiki/QA-Testing), which describes the Docker sandbox the panel plugins are tried in, and [Local build check](https://github.com/blue-panels/mc6/wiki/Local-build-check), which runs the CI build locally.

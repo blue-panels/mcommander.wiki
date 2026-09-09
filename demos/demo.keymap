@@ -5,6 +5,13 @@
 # Purpose: add keys VHS can send (Ctrl+letter, plain letters) where a demo
 # would otherwise need a function key or an Alt combo. VHS in this setup
 # does not accept F-keys or "Alt+<letter>", so we use Ctrl instead.
+#
+# Since mcterm took over the command line (v6.0.4), a Ctrl-letter typed at
+# the shell prompt goes to the shell's line editor, not to mc, so the Ctrl
+# rebinds below only work where no prompt is under the keys (editor, viewer,
+# dialogs). What always reaches mc is Escape: VHS types "Escape" then "9"
+# and mc reads F9, "Escape" then "p" and mc reads Alt-P. New demos bind to
+# Alt keys and send them that way.
 
 [filemanager]
 # Ctrl-G opens the menu bar (default F9). Lets a demo reach menu items
@@ -17,6 +24,9 @@ PluginDriveLeft = alt-f1; ctrl-k
 # Ctrl-W hides/shows the left panel (default Ctrl-F1), so a demo can hide
 # a panel and show subshell output under it without a function-key combo.
 PanelToggleLeft = ctrl-f1; ctrl-w
+# Alt-P opens the Plugin panel chooser (unbound by default), typed as Esc p.
+# skineditor.tape picks "Skin editor" from that list.
+PanelPlugin = alt-p
 
 [editor]
 # Ctrl-A toggles the code fold at the cursor (default Alt+Shift+F, which VHS

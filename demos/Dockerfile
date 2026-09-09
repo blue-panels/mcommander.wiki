@@ -79,7 +79,7 @@ ENV SHELL=/bin/bash
 RUN printf 'PS1="\\$ "\n' > /root/.bashrc
 
 COPY demo.keymap sample.json sample.log sample.c sample.dbf /demo/
-COPY arcmc.tape git-panel.tape panel-hide.tape viewer-filter.tape viewer-tree.tape mcterm.tape fold.tape mcstruct.tape /demo/tapes/
+COPY arcmc.tape git-panel.tape panel-hide.tape viewer-filter.tape viewer-tree.tape mcterm.tape fold.tape mcstruct.tape skineditor.tape /demo/tapes/
 
 ENV MC_KEYMAP=/demo/demo.keymap \
     TERM=xterm-256color
