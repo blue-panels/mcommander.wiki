@@ -342,3 +342,28 @@ The unit tests run in there as well, against the same build:
 
     tests/misc/docker/sandbox.sh debian-12 shell
     cd /work/build-all/tests && make check
+
+## What is not covered yet
+
+The sandbox is not finished, and these are the holes a person should know
+about before trusting a green run:
+
+- **One terminal type.** `run-cases.sh` starts mc with `TERM=xterm-256color`
+  and nothing else. `linux`, `vt100` and `screen` draw and send keys
+  differently, and none of them is pressed by a script.
+- **Spell.** No image carries aspell or hunspell, so the four states mc can
+  find itself in -- no engine, aspell only, hunspell only, both -- are
+  checked by hand or not at all.
+- **Half the protocols.** The remote host serves sftp, ssh, ftp and samba.
+  s3 (minio), mongo, the docker plugin over `/var/run/docker.sock`, the git
+  panel and k8s in `kind` have no container next to mc and no cases.
+- **A file that goes away mid-copy**, and a connection that drops in the
+  middle of one. Both need a second process to interfere at the right moment.
+- **A file that cannot be read.** mc runs as root in these containers, and
+  root reads everything, so a permission case would pass without proving
+  anything.
+- **FreeBSD sh**, and FreeBSD at all: that needs a virtual machine, not a
+  container.
+- **Colour and sixel.** A captured screen is text: a skin that draws the
+  permission field in the wrong colour, or a picture drawn in sixel, reaches
+  nobody who is looking at `capture-pane`. Those stay a job for a person.
