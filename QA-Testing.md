@@ -174,6 +174,82 @@ and `notanarchive.tar.gz` -- plain text with a lying name -- gets an error
 box from the operation that was asked to open it. Silence there would hide
 the mistake.
 
+## Copy, move and delete
+
+    tests/misc/docker/sandbox.sh debian-12 test -c fileops
+    tests/misc/docker/sandbox.sh debian-12 test -c fileops 01-copy   # one directory
+    tests/misc/docker/sandbox.sh debian-12 test -c fileops -v        # keep every screen
+
+Twenty-two cases, local panel only: a file operation from a plugin panel is
+another story and has none yet.
+
+| directory   | what it presses                                                  |
+|-------------|------------------------------------------------------------------|
+| `01-copy`   | F5 on a file and on a directory, Enter to copy to the other panel, a target that is already there, and a target filesystem with no room left |
+| `02-move`   | F6: the dialog, a name typed instead of a path (a rename in place), a move onto a file that exists |
+| `03-delete` | F8: the question, the listing afterwards, Escape at the question, and a directory that is not empty |
+| `04-links`  | F8 and F6 on a symbolic link, including one that points at nothing |
+
+    $ cat 01-copy/cases.tsv
+    file         key                                          expect                        why
+    copy-me.txt  F5                                           text: Follow links            F5 on a file opens the copy dialog
+    copy-me.txt  F5,Enter                                     copy to the other panel       Enter copies it to the other panel
+    copy-me.txt  F5,key C-a,key C-k,type target,Enter         text: Overwrite this file?    a target that is already there is a question
+    big.bin      F5,key C-a,key C-k,type /small,Enter         text: No space left on device a full filesystem is an error dialog
+
+`C-a` and `C-k` clear the "to:" input of the dialog before the case types its
+own path into it -- that is how a case picks a target other than the panel
+opposite.
+
+Three things worth knowing:
+
+- Most rows read the **dialog**, not the result: what mc asks before it
+  overwrites is the part that breaks, and stopping there leaves the tree
+  alone. The rows that do finish the operation -- a rename, a delete -- are
+  the ones whose result is the point.
+- The files are **built again** whenever a case moved or deleted something,
+  so a case never inherits what the last one did and a second run starts
+  where the first one did. That is `fixtures.sh` run again, and it costs a
+  moment, not a rebuild.
+- The full filesystem is `/small`, a 64k tmpfs every environment mounts for
+  this one case. `big.bin` is 256k, so the copy cannot end well.
+
+A file **that cannot be read** is not here: mc runs as root in these
+containers, and root reads everything.
+
+## Every shell mc can drive
+
+    tests/misc/docker/sandbox.sh debian-12 test -c shells -s dash
+    tests/misc/docker/sandbox.sh debian-12 test -c shells -s tcsh
+    tests/misc/docker/ci.sh debian-12 -c shells      # all of them, one report each
+
+`-s` is the shell mc is told to drive; without it mc takes the image's own
+`$SHELL`, which is zsh. `cases/shells/shells.txt` is the list `ci.sh` walks:
+sh, bash, zsh, dash, the ash of busybox, mksh, tcsh and fish. The debian-12
+image carries all of them; where a shell is missing the run says so and is
+reported as "not run", not as a failure.
+
+Six cases, the same under each shell:
+
+| the case                            | what it proves                          |
+|-------------------------------------|------------------------------------------|
+| `key Escape`                        | mc starts at all and draws the listing    |
+| `key C-o`                           | Ctrl-O leaves the shell, with the terminal's own key bar |
+| `key C-o,type echo SHELLMARK,key Enter` | the shell behind the panels runs a command |
+| the same, then `key C-o`            | Ctrl-O brings the panels back              |
+| `key C-o,type cd elsewhere,key Enter,key C-o` | a cd in the shell moves the panel |
+| `key F10`                           | quitting mc leaves no process behind (`pgrep -x mc` finds nothing) |
+
+The panel follows a `cd` only where the terminal can teach the shell to
+report its directory: bash, zsh, fish, dash and busybox ash have a prompt
+hook or a PS1 mc can drive, **mksh and tcsh have neither**, so OSC 7 is never
+enabled there and the panel stays where it was. The cases say so: a row may
+name the shells it is for in its sixth column, and there are two rows for
+that one case -- the panel moves under six shells, and does not under two.
+
+F10 quits without a question because the subject brings its own
+`config/ini` with `confirm_exit=false` in it.
+
 ## Pressing the keys from a script
 
     tests/misc/docker/sandbox.sh debian-12 test -w local,sftp,ftp,smb,sh
