@@ -62,13 +62,18 @@ What is chosen is chosen apart:
   Ctrl-Alt-L, the keybar, Ctrl-F1, insert mode in the shell's line); `struct`
   opens a u-boot image and an MBR through the mcstruct plugin; `panel` presses
   the quick filter, quick cd and the find dialog; `lua` opens a dBase table,
-  an ELF and a picture through the viewers written in Lua. The last five are
-  local only: they press keys on mc itself, not on a file a server holds.
+  an ELF and a picture through the viewers written in Lua; `fileops` copies,
+  moves and deletes; `shells` drives mc from every shell there is. The rest --
+  `cmdline`, `sqlite`, `arcmc`, `links` -- press keys on the command line, on
+  a database, on a format only `arcmc.ini` knows, and on symbolic links.
+  Everything but `archives` and `links` is local only: they press keys on mc
+  itself, not on a file a server holds.
   A picture is read as chafa's characters, which is what the script draws
   where the terminal has no sixel; sixel itself is not checked and cannot be,
   since it reaches the terminal as a DCS the screen library never sees.
 - **how mc is run there**: the transport (`local`, `sftp`, `ftp`, `smb`,
-  `sh` for shell-link), the locale (`-l ru_RU.KOI8-R`), ini values written
+  `sh` for shell-link), the locale (`-l ru_RU.KOI8-R`), the shell mc drives
+  (`-s dash`), ini values written
   before mc starts (`-o old_esc_mode=true`), a keymap from `common/keymaps/`
   (`-k shift-tab-complete`), and a build profile from `common/features.ini`
   (`build -f all,ncurses`, `-f asan`; each set of features keeps its own
@@ -130,13 +135,16 @@ are for -- read it as a checklist, or let `test` walk it:
 | `03-nested`    | an archive inside an archive, and one inside `uzip://`     |
 | `04-non-ascii` | Cyrillic and spaces in names, inside the archives and out  |
 
-The keys go comma separated, in order: `Enter`, `F3`, `F5`, `C-o`, `..` (up
-one level), `on <name>` (the cursor goes there), `cd <path>` (the Quick cd
-box), `type <text>`. The expectations: `archive panel`, `listing`, `error
-dialog`, `nothing, no error`, `the panel it came from`, `extfs panel`, `copy
-to the other panel` (the file is then in `/tmp`, as big as mc said), `the
-name as written` (the shell printed it). The last column names the
-transports a row is for; empty means all.
+The keys go comma separated, in order: `Enter`, `F3`, `F5`, `F6`, `F8`,
+`C-o`, `..` (up one level), `on <name>` (the cursor goes there), `cd <path>`
+(the Quick cd box), `type <text>`, `key <name>` and `width <n>`. The
+expectations: `archive panel`, `listing`, `error dialog`, `nothing, no
+error`, `the panel it came from`, `extfs panel`, `copy to the other panel`
+(the file is then in `/tmp`, as big as mc said), `the name as written` (the
+shell printed it), `no process left` (mc was asked to quit and is gone),
+`text: <what the screen must show>`, `no text: <what it must not>` and
+`clipfile: <what mc copied>`. The last two columns name the transports and
+the shells a row is for; empty means all of them.
 
 The archives are generated from a seed, so they are the same bytes wherever
 they are made, and screens can be compared between runs.
@@ -209,6 +217,31 @@ directories -- with the mouse or the arrows, shows the command it adds up
 to, runs it and opens the screens of what failed. It holds nothing the
 command line cannot do; the last choice is kept in `reports/last.ui` and the
 last command in `reports/last.cmd`.
+
+## Every subject in one go, and in CI
+
+    tests/misc/docker/ci.sh debian-12                     # every subject, local panel
+    tests/misc/docker/ci.sh debian-12 -w local,sftp,ftp,smb,sh
+    tests/misc/docker/ci.sh debian-12 -c editor,panel -l ru_RU.KOI8-R
+
+`ci.sh` walks the subjects, one `test` each, and writes them into one report
+directory with an `index.md` over the lot. It does not stop at the first
+subject that fails, it tells a subject that could not be run at all from one
+whose cases failed, and its exit status is that of the worst one. A subject
+with a `shells.txt` -- `shells` is the one -- is run once under each shell
+named in it.
+
+This is what CI runs. `.github/workflows/ci-sandbox.yml` builds the image and
+mc, asks whether every plugin loads, and presses the keys of every subject on
+a local panel; `ci.yml` calls it on a push and on a pull request. Over the
+network the same cases take about three times as long, so the protocols run
+nightly and from `workflow_dispatch`. A failing run keeps the whole `reports/`
+directory as an artifact, the screens of the failures in it, and `index.md`
+goes into the job summary either way.
+
+`$SLOW` multiplies every wait; the job sets it to 2, because a runner is
+slower than the machine the waits were written on and a wait that runs out
+fails a case that would have passed.
 
 ## Under valgrind
 
