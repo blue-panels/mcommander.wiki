@@ -173,9 +173,9 @@ written with: a box for `[]`, a rounded box for `()`, a circle for `(())` and a
 diamond for `{}`. The diamond of a decision is drawn with braille dots.
 
 ```text
- ┌────────┐       ⡠⠊⠉⠉⠉⠉⠉⠉⠉⠉⠑⢄          да  ┌──────────┐      ┌───────┐
- │ Начало │─────▶◇  Условие?  ◇──────┬─────▶│ Шаг один │──┬──▶│ Конец │
- └────────┘       ⠑⢄⣀⣀⣀⣀⣀⣀⣀⣀⡠⠊       │      └──────────┘  │   └───────┘
+ ┌────────┐       ⡠⠊⠉⠉⠉⠉⠉⠉⠉⠉⠑⢄          да   ┌──────────┐       ┌───────┐
+ │ Начало │────▶◇  Условие?      ◇──────┬─────▶│ Шаг один │──┬──▶ │ Конец │
+ └────────┘       ⠑⢄⣀⣀⣀⣀⣀⣀⣀⣀⡠⠊               └──────────┘  │    └───────┘
 ```
 
 A sequence diagram keeps the order of the messages, their text and the frames
