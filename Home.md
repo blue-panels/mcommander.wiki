@@ -130,6 +130,59 @@ properties.
 
 ![A PNG image rendered in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/pla2.png)
 
+### Markdown
+
+Markdown is rendered by a Lua file handler, `lua-markdown`.
+
+* `F3` on a `.md` file shows the document laid out instead of its source, `F8`
+  brings the text back;
+* text is flowed to the width of the window, up to 120 columns, and laid out
+  again when the window is resized;
+* headings, bold, italic, strikethrough and code get real styling through
+  nroff and SGR, every heading level in a colour of its own;
+* code blocks are coloured by the syntax rules of the editor, picked by the
+  language written at the block, by a file name, or by a `#!/bin/sh` line;
+* tables are aligned in columns and drawn with box-drawing rules;
+* lists nest, each level with its own bullet; ordered lists and task lists as
+  boxes;
+* quotes get a frame, one per level of quoting;
+* mermaid diagrams: flowcharts, sequence diagrams, class diagrams in colour;
+* links are shown as OSC 8 hyperlinks and open on a click in a terminal that
+  supports them;
+* LaTeX formulas: symbols, fractions, roots, subscripts and superscripts,
+  matrices, cases;
+* footnotes and reference links, numbered in the order they are first
+  referenced;
+* the html a document carries is turned into the markup that says the same;
+* definition lists and horizontal rules;
+* CJK, emoji and combining marks are measured in the columns the terminal
+  gives them.
+
+An image is shown by its text and by the name of the file or the address it
+comes from. A file over 16 MB is left as it is.
+
+![A markdown document rendered in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/md-view.gif)
+
+#### Mermaid diagrams
+
+A mermaid block is drawn with box-drawing characters rather than shown as code.
+
+A flowchart becomes boxes laid out in layers, with the lines routed in the room
+between them and rounded where they turn. Every node keeps the shape it was
+written with: a box for `[]`, a rounded box for `()`, a circle for `(())` and a
+diamond for `{}`. The diamond of a decision is drawn with braille dots.
+
+```text
+ ┌────────┐       ⡠⠊⠉⠉⠉⠉⠉⠉⠉⠉⠑⢄          да  ┌──────────┐      ┌───────┐
+ │ Начало │─────▶◇  Условие?  ◇──────┬─────▶│ Шаг один │──┬──▶│ Конец │
+ └────────┘       ⠑⢄⣀⣀⣀⣀⣀⣀⣀⣀⡠⠊       │      └──────────┘  │   └───────┘
+```
+
+A sequence diagram keeps the order of the messages, their text and the frames
+of its branches. In a class diagram every class has a colour of its own, and
+the lines leaving it carry that colour, so a line is read together with the
+class it starts from.
+
 ### Other generated views
 
 The same mechanism gives a file a readable form of its own:

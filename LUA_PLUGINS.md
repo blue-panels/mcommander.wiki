@@ -238,6 +238,99 @@ such as `panel.file_open`, and blocks the UI until the command exits.  Commands
 are intentionally interpreted by `/bin/sh`; scripts must not concatenate
 untrusted text into `command`.
 
+### Syntax coloring
+
+`mc.syntax.scan()` colors a piece of text with the same rules the editor and
+the viewer use, so a script does not need its own lexer.  It reads nothing and
+draws nothing: it takes text and returns the colors the rules give it.  The
+call works inside an active callback context; a core without the syntax
+service answers `not_ready`.
+
+```lua
+local result, err = mc.syntax.scan (text, {
+    type = "C Program",      -- optional, the rule set named by the Syntax file
+    filename = "main.c",     -- optional, picks the rule set by file name
+})
+```
+
+The rule set is chosen in this order: `type` first, then `filename`, and
+without both the first line of the text decides, the way `#!/bin/sh` selects
+the shell rules.  The first line is taken from at most 256 bytes, the same
+limit the editor and the viewer use.  `type` is the name as the `Syntax` file
+spells it, the third field of a `file` line, for example `C Program`, not `c`.
+
+On success `result` looks like this:
+
+```lua
+{
+    type = "C Program",
+    colors = {
+        { fg = "yellow", bg = nil, attrs = "bold" },
+        { fg = "brightcyan", bg = nil, attrs = nil },
+    },
+    runs = {
+        { offset = 1, length = 3, color = 1 },
+        { offset = 4, length = 3, color = 2 },
+    },
+}
+```
+
+`colors` lists the colors of the rule set once.  `fg`, `bg` and `attrs` are
+the names the `.syntax` file uses, such as `yellow`, `brightcyan`, `bold` or
+`bold+underline`, and any of them is `nil` when the rule set leaves it out.
+
+`runs` covers the whole text with no gaps and no overlaps.  `offset` counts
+bytes from one, `length` is in bytes, and `color` is an index into `colors`.
+Bytes that share a color are one run, so the list is short for normal source
+text.  A rule set marked `line-local`, which keeps no state between lines, is
+walked line by line, the way the editor and the viewer draw it.
+
+Reading the colors of the file in the editor:
+
+```lua
+mc.macro {
+    id = "syntax-stats",
+    area = "editor",
+    key = "F11",
+    description = "Count syntax runs",
+    action = function ()
+        local editor = mc.editor.current ()
+        local text = editor and editor:text ()
+        if text == nil then
+            return mc.CONSUME
+        end
+
+        local result, err = mc.syntax.scan (text, { filename = editor:path () })
+        if result == nil then
+            mc.ui.message ("Syntax", "scan failed: " .. tostring (err))
+            return mc.CONSUME
+        end
+
+        local bytes = 0
+        for _, run in ipairs (result.runs) do
+            local color = result.colors[run.color]
+            if color.fg ~= nil then
+                bytes = bytes + run.length
+            end
+        end
+        mc.ui.message ("Syntax", result.type .. ": " .. bytes .. " colored bytes in "
+                       .. #result.runs .. " runs")
+        return mc.CONSUME
+    end,
+}
+```
+
+The failures are returned as `nil, error`:
+
+| Error | Meaning |
+| --- | --- |
+| `not_supported` | No rule set matches the type, the file name or the first line |
+| `too_large` | The text is over 4 MB, the size past which the viewer stops running the rules |
+| `not_ready` | The core has no syntax service, for example an older MC |
+
+The scan runs in the calling thread and blocks the UI, so a script that colors
+a large text should do it once and keep the result, not on every keystroke.
+
 ### Event handlers
 
 Register callbacks with `mc.on()` and remove them with `mc.off()`:
