@@ -24,19 +24,20 @@ considerably as well.
 ## Installing
 
 Packages for Debian, Ubuntu, Fedora, Arch and macOS are attached to every
-[release](https://github.com/blue-panels/mc6/releases). Ubuntu users can
-take them from the PPA `ppa:il-smind/mc6`, and macOS users from the Homebrew
-tap:
+[release](https://github.com/blue-panels/mcommander/releases). Ubuntu users can
+take them from the PPA `ppa:bluepanels/mcommander`, and macOS users from the
+Homebrew tap:
 
 ```shell
 brew install blue-panels/tap/mc6
 ```
 
-The package is called `mc6` and it replaces the `mc` of the distribution; the
-commands keep their names, `mc`, `mcedit`, `mcview` and `mcdiff`. What it does
-not share are its directories: `~/.config/mc6`, `~/.local/share/mc6` and
-`~/.cache/mc6`. On first start the matching `mc` directory is copied into each
-new one, and the original is left untouched.
+The package is called `mcommander` and it installs beside the `mc` of the
+distribution, which can stay where it is. The program is `mcommander`, with
+`mc6` as a short alias; the others are `mcedit6`, `mview`, `mdiff`, `mctree`
+and `mcstruct`. Its directories are its own: `~/.config/mc6`,
+`~/.local/share/mc6` and `~/.cache/mc6`. On first start the matching `mc`
+directory is copied into each new one, and the original is left untouched.
 
 ## Panel plugins
 

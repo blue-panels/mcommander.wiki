@@ -25,15 +25,16 @@ MongoDB, S3, FTP, SFTP, Samba и другие. Возможности редак
 ## Установка
 
 Пакеты для Debian, Ubuntu, Fedora, Arch и macOS приложены к каждому
-[релизу](https://github.com/blue-panels/mc6/releases). Для Ubuntu есть PPA
-`ppa:il-smind/mc6`, для macOS - тап Homebrew:
+[релизу](https://github.com/blue-panels/mcommander/releases). Для Ubuntu есть
+PPA `ppa:bluepanels/mcommander`, для macOS - тап Homebrew:
 
 ```shell
 brew install blue-panels/tap/mc6
 ```
 
-Пакет называется `mc6` и заменяет системный `mc`; команды остаются прежними -
-`mc`, `mcedit`, `mcview` и `mcdiff`. Собственные у него каталоги:
+Пакет называется `mcommander` и ставится рядом с системным `mc`, не трогая
+его. Программа - `mcommander`, короткий алиас к ней - `mc6`; остальные команды
+`mcedit6`, `mview`, `mdiff`, `mctree` и `mcstruct`. Каталоги у него свои:
 `~/.config/mc6`, `~/.local/share/mc6` и `~/.cache/mc6`. При первом запуске в
 каждый новый каталог копируется соответствующий каталог `mc`, а исходный
 остается нетронутым.
