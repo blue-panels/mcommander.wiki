@@ -9,6 +9,8 @@ For building, testing and contributing, see [Coding style](https://github.com/bl
 
 For developing extensions with the Lua runtime, see [Lua](Lua).
 
+For writing the help and the man pages, see [Help markup](Help-markup).
+
 The fork grows outside the core. Panel contents can be supplied by a
 dynamically loaded plugin, not only by the local filesystem; scripts reach the
 editor, the panels, the viewer and the UI through a versioned host ABI, with
