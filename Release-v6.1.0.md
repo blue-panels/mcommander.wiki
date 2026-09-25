@@ -1,5 +1,7 @@
 # M-Commander v6.1.0 (2026-09-25)
 
+[Русская версия](https://github.com/blue-panels/mcommander/wiki/Release-v6.1.0-ru)
+
 ### Major changes
 
 The project is now consistently named **M-Commander**. The main executable is installed as `mcommander`, with `mc6` retained as a compatibility symlink, while the editor, viewer and diff viewer are installed as `mcedit6`, `mview` and `mdiff`. Distribution packages are now named `mcommander`, `mcommander-plugins` and `mcommander-lua`, allowing M-Commander and GNU Midnight Commander to coexist without claiming the traditional `mc`, `mcedit`, `mcview` and `mcdiff` program names. Installed data and package directories have been renamed accordingly, while existing user configuration remains compatible. ([#234](https://github.com/blue-panels/mcommander/pull/234), [#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
