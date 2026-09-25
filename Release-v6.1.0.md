@@ -56,6 +56,8 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **Fish shell integration.** Fish is started with M-Commander's integration through its `-C` option, while terminal function keys remain available to applications running inside mcterm. ([#249](https://github.com/blue-panels/mcommander/pull/249), [#259](https://github.com/blue-panels/mcommander/pull/259))
 
+* **Search direction is a setting, and Escape undoes a search.** Alt-S searches down the output from the cursor by default and goes on from the newest row to the oldest; `search_direction=up` in the new `[Terminal]` section keeps the old order, the way less searches. Enter leaves the cursor on the match, and Escape puts back the cursor, the scroll position, the mark and the filter as they were before the search. ([#334](https://github.com/blue-panels/mcommander/pull/334))
+
 ### Panels and file manager
 
 * **Hotlist stores plugin locations.** The Hotlist can contain local directories, VFS locations and panel-plugin addresses such as Git, Docker, Kubernetes and archive locations. Its dialog is keyboard-oriented, searchable and prevents duplicate entries. ([#221](https://github.com/blue-panels/mcommander/pull/221), [#222](https://github.com/blue-panels/mcommander/pull/222))
@@ -126,6 +128,8 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **PDF pictures without sixel.** Terminals without sixel get pictures drawn with Chafa characters, wide characters are measured in screen columns, and memory used by previously viewed pages is bounded. ([#271](https://github.com/blue-panels/mcommander/pull/271))
 
+* **No hang on a PDF page with a picture when the window is resized.** The wait for the output of a child process starts again after a signal, so a resize (SIGWINCH) no longer leaves the viewer blocked while img2sixel fills the pipe. ([#277](https://github.com/blue-panels/mcommander/pull/277))
+
 ### Panels and plugins
 
 * **Panel directory survives reread.** Refreshing the file manager no longer changes the process working directory away from that of the current panel. ([#291](https://github.com/blue-panels/mcommander/pull/291))
@@ -146,9 +150,15 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **ALZ archives open again.** The `ualz` Perl helper has a valid shebang and is installed as an executable helper rather than being interpreted as shell code. ([#322](https://github.com/blue-panels/mcommander/pull/322))
 
+* **Shell links send current helper scripts.** When no helper is installed on the remote host, the built-in copy that is sent there is now generated from the helper scripts at build time. Nine of the eighteen built-in copies had fallen behind, among them an old `get` and an `ls` without symbolic link handling. Based on the approach in MidnightCommander/mc#5155 by Phil Krylov. ([#276](https://github.com/blue-panels/mcommander/pull/276))
+
 ### Input
 
 * **Ctrl-Enter is recognized from the first keypress.** Ctrl-Enter is detected from the tty ICRNL flag, and the ncurses backend no longer reports every Enter as Ctrl-Enter. ([#240](https://github.com/blue-panels/mcommander/pull/240))
+
+### Display
+
+* **Fast allocation of color pairs.** A color pair is found by its number instead of by a scan of the pair table, so allocating many pairs, for example 3840 of them, takes a few milliseconds instead of more than four seconds. ([#285](https://github.com/blue-panels/mcommander/pull/285))
 
 ---
 
@@ -167,6 +177,8 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 * **Debian package tests and release watch.** `debian/watch` follows GitHub release assets, autopkgtests check the installed program, panel plugins and Lua runtime, and plugins are linked with `-z now`. ([#324](https://github.com/blue-panels/mcommander/pull/324), [#325](https://github.com/blue-panels/mcommander/pull/325))
 
 * **Unused gnulib files removed**, and Lua dialogs initialise every field so `--enable-werror` builds with Lua succeed. ([#320](https://github.com/blue-panels/mcommander/pull/320), [#327](https://github.com/blue-panels/mcommander/pull/327))
+
+* **Run mode is chosen by the exact program name.** The program name is looked up in a table of names, so only the installed names start the editor, the viewer or the diff viewer; names such as `mcedit2` or `mcview-old` no longer start them by accident. ([#297](https://github.com/blue-panels/mcommander/pull/297))
 
 ### Syntax engine
 
