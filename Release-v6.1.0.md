@@ -4,7 +4,7 @@
 
 ### Major changes
 
-The project is now consistently named **M-Commander**. The main executable is installed as `mcommander`, with `mc6` retained as a compatibility symlink, while the editor, viewer and diff viewer are installed as `mcedit6`, `mview` and `mdiff`. Distribution packages are now named `mcommander`, `mcommander-plugins` and `mcommander-lua`, allowing M-Commander and GNU Midnight Commander to coexist without claiming the traditional `mc`, `mcedit`, `mcview` and `mcdiff` program names. Installed data and package directories have been renamed accordingly, while existing user configuration remains compatible. ([#234](https://github.com/blue-panels/mcommander/pull/234), [#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
+The project is now consistently named **M-Commander**. The main executable is installed as `mcommander`, the editor, viewer and diff viewer are installed as `mcedit6`, `mview` and `mdiff`. Distribution packages are now named `mcommander`, `mcommander-plugins` and `mcommander-lua`, allowing M-Commander and GNU Midnight Commander to coexist without claiming the traditional `mc`, `mcedit`, `mcview` and `mcdiff` program names. Installed data and package directories have been renamed accordingly, while existing user configuration remains compatible. ([#234](https://github.com/blue-panels/mcommander/pull/234), [#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
 
 Markdown files now have a native Lua-based rendered view. It covers headings, lists, tables, links, footnotes, fenced code with M-Commander's syntax highlighting, display math and Mermaid flowchart, sequence and class diagrams. Large documents are rendered incrementally so the first screen can be shown before the rest of the document is complete, and the renderer has its own configurable layout and diagram settings. ([#237](https://github.com/blue-panels/mcommander/pull/237), [#289](https://github.com/blue-panels/mcommander/pull/289), [#290](https://github.com/blue-panels/mcommander/pull/290), [#292](https://github.com/blue-panels/mcommander/pull/292), [#296](https://github.com/blue-panels/mcommander/pull/296), [#308](https://github.com/blue-panels/mcommander/pull/308), [#309](https://github.com/blue-panels/mcommander/pull/309), [#310](https://github.com/blue-panels/mcommander/pull/310))
 
@@ -56,8 +56,6 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **Fish shell integration.** Fish is started with M-Commander's integration through its `-C` option, while terminal function keys remain available to applications running inside mcterm. ([#249](https://github.com/blue-panels/mcommander/pull/249), [#259](https://github.com/blue-panels/mcommander/pull/259))
 
-* **Search direction is a setting, and Escape undoes a search.** Alt-S searches down the output from the cursor by default and goes on from the newest row to the oldest; `search_direction=up` in the new `[Terminal]` section keeps the old order, the way less searches. Enter leaves the cursor on the match, and Escape puts back the cursor, the scroll position, the mark and the filter as they were before the search. ([#334](https://github.com/blue-panels/mcommander/pull/334))
-
 ### Panels and file manager
 
 * **Hotlist stores plugin locations.** The Hotlist can contain local directories, VFS locations and panel-plugin addresses such as Git, Docker, Kubernetes and archive locations. Its dialog is keyboard-oriented, searchable and prevents duplicate entries. ([#221](https://github.com/blue-panels/mcommander/pull/221), [#222](https://github.com/blue-panels/mcommander/pull/222))
@@ -78,7 +76,7 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **Help and manual pages written in Markdown.** The Help window reads Markdown directly, with nodes built from headings and a generated contents page; manual pages are generated from the same sources, and plugin and Lua script help files use Markdown as well. ([#326](https://github.com/blue-panels/mcommander/pull/326))
 
-* **Help split by program.** Each program names its own help file, the seven plugins that had no help now have one, and the manuals in every language describe the programs as they currently are. mctree and mcstruct gained manual pages, and `mcommander(1)` gained an ENVIRONMENT section that also explains how to turn on the debug logs. ([#323](https://github.com/blue-panels/mcommander/pull/323), [#330](https://github.com/blue-panels/mcommander/pull/330), [#332](https://github.com/blue-panels/mcommander/pull/332))
+* **Help split by program.** Each program names its own help file, the seven plugins that had no help now have one, and the manuals in every language describe the programs as they currently are. mctree and mcstruct gained manual pages, and `mcommander(1)` gained an ENVIRONMENT section that also explains how to turn on the debug logs. ([#330](https://github.com/blue-panels/mcommander/pull/330), [#332](https://github.com/blue-panels/mcommander/pull/332))
 
 ### Plugins
 
@@ -116,7 +114,7 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **Menus remain above terminal redraws.** Busy-line updates no longer repaint through menus and dialogs layered over mcterm, and redundant terminal resizing is avoided. ([#315](https://github.com/blue-panels/mcommander/pull/315))
 
-* **No blink when the shell draws its first prompt.** Prompt colours are allocated before the first draw, the busy line is not shown before the first prompt, and full redraws use synchronized output where the terminal supports it. ([#284](https://github.com/blue-panels/mcommander/pull/284), [#286](https://github.com/blue-panels/mcommander/pull/286))
+* **No blink when the shell draws its first prompt.** Prompt colours are allocated before the first draw, the busy line is not shown before the first prompt, and full redraws use synchronized output where the terminal supports it. ([#284](https://github.com/blue-panels/mcommander/pull/284))
 
 ### Viewer
 
@@ -138,8 +136,6 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 * **User Menu command files survive until the shell reads them.** Temporary command scripts remove themselves after execution rather than being deleted too early by M-Commander. ([#228](https://github.com/blue-panels/mcommander/pull/228))
 
-* **Cursor stays on `..` after a plugin panel refresh.** Refreshing a plugin panel, for example after Ctrl-Space in an archive, no longer moves the cursor off `..`. ([#328](https://github.com/blue-panels/mcommander/pull/328))
-
 * **Samba returns to the correct connection.** Going up from a Samba connection to the root connection list places the cursor back on that connection. ([#227](https://github.com/blue-panels/mcommander/pull/227))
 
 * **FTP directory copies into plugin panels.** Copying a complete directory tree into the FTP plugin works rather than producing an incomplete result. ([#279](https://github.com/blue-panels/mcommander/pull/279))
@@ -147,8 +143,6 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 * **SFTP connection failures are actionable.** Failed connections keep their status window open and distinguish socket, name-resolution, authentication and libssh2 errors; a connection is attempted only once per action. ([#282](https://github.com/blue-panels/mcommander/pull/282))
 
 * **Git history for merged branches.** A branch with no commits ahead of its base now shows the commits that were merged from that branch instead of an empty history. ([#283](https://github.com/blue-panels/mcommander/pull/283))
-
-* **ALZ archives open again.** The `ualz` Perl helper has a valid shebang and is installed as an executable helper rather than being interpreted as shell code. ([#322](https://github.com/blue-panels/mcommander/pull/322))
 
 * **Shell links send current helper scripts.** When no helper is installed on the remote host, the built-in copy that is sent there is now generated from the helper scripts at build time. Nine of the eighteen built-in copies had fallen behind, among them an old `get` and an `ls` without symbolic link handling. Based on the approach in MidnightCommander/mc#5155 by Phil Krylov. ([#276](https://github.com/blue-panels/mcommander/pull/276))
 
@@ -166,24 +160,10 @@ M-Commander now includes an interactive **skin editor**. Skins can be inspected 
 
 ### Build and packaging
 
-* **Package and program names follow M-Commander.** Installation directories, gettext domain, program names, manual pages, package names, project URLs and PPA configuration have been moved from the old `mc`/`mc6` packaging identity to `mcommander`. Existing user configuration remains under the mc6 user directory and old data-file names are migrated where appropriate. ([#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
-
-* **Packaging declares the features it builds and runs.** Debian, RPM, Arch and Gentoo recipes now include the SQLite, X11 and Chafa build dependencies and the runtime tools required by the corresponding viewers and panel plugins. Obsolete dependencies inherited from GNU Midnight Commander packaging have been removed. ([#319](https://github.com/blue-panels/mcommander/pull/319))
-
-* **Non-interactive version queries need no terminal.** `mcommander --version` and `--datadir-info` work without `TERM`, allowing build scripts, containers and packaging checks to query the program without starting the TUI. ([#321](https://github.com/blue-panels/mcommander/pull/321))
-
 * **Perl and Python are no longer build dependencies.** The perl `man2hlp` tool is gone now that Help reads Markdown, and the Python-based torrent listing test has been removed. ([#326](https://github.com/blue-panels/mcommander/pull/326))
-
-* **Debian package tests and release watch.** `debian/watch` follows GitHub release assets, autopkgtests check the installed program, panel plugins and Lua runtime, and plugins are linked with `-z now`. ([#324](https://github.com/blue-panels/mcommander/pull/324), [#325](https://github.com/blue-panels/mcommander/pull/325))
-
-* **Unused gnulib files removed**, and Lua dialogs initialise every field so `--enable-werror` builds with Lua succeed. ([#320](https://github.com/blue-panels/mcommander/pull/320), [#327](https://github.com/blue-panels/mcommander/pull/327))
 
 * **Run mode is chosen by the exact program name.** The program name is looked up in a table of names, so only the installed names start the editor, the viewer or the diff viewer; names such as `mcedit2` or `mcview-old` no longer start them by accident. ([#297](https://github.com/blue-panels/mcommander/pull/297))
 
 ### Syntax engine
 
 * **Shared scanner cleanup and optimization.** Syntax parsing and pattern matching have been refactored around the shared editor/viewer scanner, with faster keyword lookup and boundary checking and updated Lua 5.4 definitions. ([#265](https://github.com/blue-panels/mcommander/pull/265), [#266](https://github.com/blue-panels/mcommander/pull/266), [#314](https://github.com/blue-panels/mcommander/pull/314))
-
-### CI
-
-* **Sandbox coverage for destructive file operations and shells.** The screen-test sandbox now exercises copy, move, delete, links and shell behaviour, with local cases running in normal CI and network-dependent cases available nightly or on demand. ([#268](https://github.com/blue-panels/mcommander/pull/268))

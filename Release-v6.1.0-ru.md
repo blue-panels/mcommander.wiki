@@ -4,7 +4,7 @@
 
 ### Основные изменения
 
-Проект теперь везде называется **M-Commander**. Основная программа устанавливается как `mcommander`, `mc6` остаётся символической ссылкой для совместимости, а редактор, просмотрщик и просмотрщик различий устанавливаются как `mcedit6`, `mview` и `mdiff`. Пакеты дистрибутивов называются `mcommander`, `mcommander-plugins` и `mcommander-lua`, поэтому M-Commander и GNU Midnight Commander могут стоять рядом, не претендуя на привычные имена `mc`, `mcedit`, `mcview` и `mcdiff`. Каталоги данных и пакетов переименованы соответственно, а существующая пользовательская конфигурация остаётся совместимой. ([#234](https://github.com/blue-panels/mcommander/pull/234), [#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
+Проект теперь везде называется **M-Commander**. Основная программа устанавливается как `mcommander`, редактор, просмотрщик и просмотрщик различий устанавливаются как `mcedit6`, `mview` и `mdiff`. Пакеты дистрибутивов называются `mcommander`, `mcommander-plugins` и `mcommander-lua`, поэтому M-Commander и GNU Midnight Commander могут стоять рядом, не претендуя на привычные имена `mc`, `mcedit`, `mcview` и `mcdiff`. Каталоги данных и пакетов переименованы соответственно, а существующая пользовательская конфигурация остаётся совместимой. ([#234](https://github.com/blue-panels/mcommander/pull/234), [#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
 
 Для Markdown-файлов появился собственный отрисованный просмотр на Lua. Он поддерживает заголовки, списки, таблицы, ссылки, сноски, блоки кода с подсветкой синтаксиса M-Commander, выносные формулы и диаграммы Mermaid: блок-схемы, диаграммы последовательностей и классов. Большие документы отрисовываются постепенно, так что первый экран виден до того, как готов весь документ, а у отрисовщика есть собственные настройки вёрстки и диаграмм. ([#237](https://github.com/blue-panels/mcommander/pull/237), [#289](https://github.com/blue-panels/mcommander/pull/289), [#290](https://github.com/blue-panels/mcommander/pull/290), [#292](https://github.com/blue-panels/mcommander/pull/292), [#296](https://github.com/blue-panels/mcommander/pull/296), [#308](https://github.com/blue-panels/mcommander/pull/308), [#309](https://github.com/blue-panels/mcommander/pull/309), [#310](https://github.com/blue-panels/mcommander/pull/310))
 
@@ -56,8 +56,6 @@
 
 * **Интеграция с fish.** Fish запускается с интеграцией M-Commander через свой ключ `-C`, а функциональные клавиши остаются доступны программам, запущенным внутри mcterm. ([#249](https://github.com/blue-panels/mcommander/pull/249), [#259](https://github.com/blue-panels/mcommander/pull/259))
 
-* **Направление поиска стало настройкой, Escape отменяет поиск.** Alt-S по умолчанию ищет вниз по выводу от курсора и после самой новой строки переходит к самой старой; `search_direction=up` в новом разделе `[Terminal]` возвращает прежний порядок, как поиск в less. Enter оставляет курсор на найденном, а Escape возвращает курсор, прокрутку, пометку и фильтр такими, какими они были до поиска. ([#334](https://github.com/blue-panels/mcommander/pull/334))
-
 ### Панели и файловый менеджер
 
 * **Hotlist хранит адреса плагинов.** В Hotlist можно добавлять локальные каталоги, адреса VFS и адреса панельных плагинов — Git, Docker, Kubernetes, архивов. Диалог рассчитан на работу с клавиатуры, поддерживает поиск и не допускает повторов. ([#221](https://github.com/blue-panels/mcommander/pull/221), [#222](https://github.com/blue-panels/mcommander/pull/222))
@@ -78,7 +76,7 @@
 
 * **Справка и man-страницы пишутся в Markdown.** Окно справки читает Markdown напрямую: узлы строятся из заголовков, оглавление создаётся автоматически. Man-страницы генерируются из тех же исходников, а файлы справки плагинов и Lua-скриптов тоже переведены на Markdown. ([#326](https://github.com/blue-panels/mcommander/pull/326))
 
-* **Справка разделена по программам.** Каждая программа указывает свой файл справки, у семи плагинов, где справки не было, она появилась, а руководства на всех языках описывают программы такими, какие они сейчас. У mctree и mcstruct появились man-страницы, а в `mcommander(1)` — раздел ENVIRONMENT, где также объясняется, как включить отладочные журналы. ([#323](https://github.com/blue-panels/mcommander/pull/323), [#330](https://github.com/blue-panels/mcommander/pull/330), [#332](https://github.com/blue-panels/mcommander/pull/332))
+* **Справка разделена по программам.** Каждая программа указывает свой файл справки, у семи плагинов, где справки не было, она появилась, а руководства на всех языках описывают программы такими, какие они сейчас. У mctree и mcstruct появились man-страницы, а в `mcommander(1)` — раздел ENVIRONMENT, где также объясняется, как включить отладочные журналы. ([#330](https://github.com/blue-panels/mcommander/pull/330), [#332](https://github.com/blue-panels/mcommander/pull/332))
 
 ### Плагины
 
@@ -116,7 +114,7 @@
 
 * **Меню остаются поверх перерисовки терминала.** Обновления строки занятости больше не прорисовываются сквозь меню и диалоги поверх mcterm, лишние изменения размера терминала устранены. ([#315](https://github.com/blue-panels/mcommander/pull/315))
 
-* **Нет мигания, когда оболочка рисует первый prompt.** Цвета prompt выделяются до первой отрисовки, строка занятости не показывается до первого prompt, а полная перерисовка использует синхронизированный вывод, если терминал его поддерживает. ([#284](https://github.com/blue-panels/mcommander/pull/284), [#286](https://github.com/blue-panels/mcommander/pull/286))
+* **Нет мигания, когда оболочка рисует первый prompt.** Цвета prompt выделяются до первой отрисовки, строка занятости не показывается до первого prompt, а полная перерисовка использует синхронизированный вывод, если терминал его поддерживает. ([#284](https://github.com/blue-panels/mcommander/pull/284))
 
 ### Просмотрщик
 
@@ -138,8 +136,6 @@
 
 * **Командные файлы пользовательского меню доживают до чтения оболочкой.** Временные командные скрипты удаляют себя сами после выполнения, а не удаляются M-Commander слишком рано. ([#228](https://github.com/blue-panels/mcommander/pull/228))
 
-* **Курсор остаётся на `..` после обновления панели плагина.** Обновление панели плагина, например после Ctrl-Space в архиве, больше не уводит курсор с `..`. ([#328](https://github.com/blue-panels/mcommander/pull/328))
-
 * **Samba возвращает к нужному соединению.** При переходе вверх из соединения Samba в корневой список соединений курсор встаёт на это соединение. ([#227](https://github.com/blue-panels/mcommander/pull/227))
 
 * **Копирование каталогов в панель FTP.** Копирование целого дерева каталогов в плагин FTP работает, а не даёт неполный результат. ([#279](https://github.com/blue-panels/mcommander/pull/279))
@@ -147,8 +143,6 @@
 * **Понятные ошибки подключения SFTP.** При неудачном подключении окно состояния остаётся открытым и различает ошибки сокета, разрешения имени, аутентификации и libssh2; на одно действие делается только одна попытка подключения. ([#282](https://github.com/blue-panels/mcommander/pull/282))
 
 * **История Git для слитых веток.** Ветка без коммитов впереди базы теперь показывает коммиты, слитые из этой ветки, а не пустую историю. ([#283](https://github.com/blue-panels/mcommander/pull/283))
-
-* **Архивы ALZ снова открываются.** Perl-помощник `ualz` получил правильный shebang и устанавливается исполняемым, а не интерпретируется как shell-код. ([#322](https://github.com/blue-panels/mcommander/pull/322))
 
 * **Shell link отправляет актуальные скрипты-помощники.** Если на удаленной машине помощник не установлен, туда отправляется встроенная копия, и теперь она собирается из скриптов-помощников при сборке. Девять из восемнадцати встроенных копий отстали, среди них старый `get` и `ls` без обработки символических ссылок. Основано на подходе из MidnightCommander/mc#5155 от Phil Krylov. ([#276](https://github.com/blue-panels/mcommander/pull/276))
 
@@ -166,24 +160,10 @@
 
 ### Сборка и упаковка
 
-* **Имена пакетов и программ следуют M-Commander.** Каталоги установки, домен gettext, имена программ, man-страницы, имена пакетов, адреса проекта и настройки PPA перенесены со старых имён `mc`/`mc6` на `mcommander`. Пользовательская конфигурация остаётся в пользовательском каталоге mc6, а старые имена файлов данных мигрируют там, где это нужно. ([#298](https://github.com/blue-panels/mcommander/pull/298), [#299](https://github.com/blue-panels/mcommander/pull/299), [#300](https://github.com/blue-panels/mcommander/pull/300), [#301](https://github.com/blue-panels/mcommander/pull/301), [#302](https://github.com/blue-panels/mcommander/pull/302))
-
-* **Упаковка объявляет то, что собирает и запускает.** Рецепты Debian, RPM, Arch и Gentoo теперь включают сборочные зависимости SQLite, X11 и Chafa и инструменты времени выполнения, нужные соответствующим просмотрщикам и панельным плагинам. Устаревшие зависимости, унаследованные от упаковки GNU Midnight Commander, удалены. ([#319](https://github.com/blue-panels/mcommander/pull/319))
-
-* **Запросы версии не требуют терминала.** `mcommander --version` и `--datadir-info` работают без `TERM`, так что сборочные скрипты, контейнеры и проверки пакетов могут опрашивать программу, не запуская TUI. ([#321](https://github.com/blue-panels/mcommander/pull/321))
-
 * **Perl и Python больше не нужны для сборки.** Perl-утилита `man2hlp` удалена, поскольку справка читает Markdown, а тест формата листинга torrent на Python убран. ([#326](https://github.com/blue-panels/mcommander/pull/326))
-
-* **Тесты пакета Debian и слежение за релизами.** `debian/watch` следит за файлами релизов на GitHub, autopkgtest проверяют установленную программу, панельные плагины и Lua runtime, а плагины компонуются с `-z now`. ([#324](https://github.com/blue-panels/mcommander/pull/324), [#325](https://github.com/blue-panels/mcommander/pull/325))
-
-* **Удалены неиспользуемые файлы gnulib**, а Lua-диалоги инициализируют все поля, так что сборка с `--enable-werror` и Lua проходит. ([#320](https://github.com/blue-panels/mcommander/pull/320), [#327](https://github.com/blue-panels/mcommander/pull/327))
 
 * **Режим запуска выбирается по точному имени программы.** Имя программы ищется в таблице имен, поэтому редактор, просмотрщик и просмотр различий запускаются только под установленными именами; имена вроде `mcedit2` или `mcview-old` больше не запускают их случайно. ([#297](https://github.com/blue-panels/mcommander/pull/297))
 
 ### Движок синтаксиса
 
 * **Чистка и ускорение общего сканера.** Разбор синтаксиса и сопоставление шаблонов переработаны вокруг общего сканера редактора и просмотрщика, поиск ключевых слов и проверка границ ускорены, определения Lua 5.4 обновлены. ([#265](https://github.com/blue-panels/mcommander/pull/265), [#266](https://github.com/blue-panels/mcommander/pull/266), [#314](https://github.com/blue-panels/mcommander/pull/314))
-
-### CI
-
-* **Покрытие песочницей разрушающих файловых операций и оболочек.** Песочница экранных тестов проверяет копирование, перемещение, удаление, ссылки и поведение оболочек; локальные случаи выполняются в обычном CI, а зависящие от сети — по ночам или по запросу. ([#268](https://github.com/blue-panels/mcommander/pull/268))
