@@ -1,11 +1,11 @@
 # M-Commander 6.0.4
 
-[Русская версия](https://github.com/blue-panels/mc6/wiki/Home-ru)
+[Русская версия](https://github.com/blue-panels/mcommander/wiki/Home-ru)
 
 M-Commander 6.0.4 is based on GNU Midnight Commander. What every release
 brings is listed on the [Releases](Releases) page.
 
-For building, testing and contributing, see [Coding style](https://github.com/blue-panels/mc6/wiki/Coding-style), [QA testing](https://github.com/blue-panels/mc6/wiki/QA-Testing), which describes the Docker sandbox the panel plugins are tried in, and [Local build check](https://github.com/blue-panels/mc6/wiki/Local-build-check), which runs the CI build locally.
+For building, testing and contributing, see [Coding style](https://github.com/blue-panels/mcommander/wiki/Coding-style), [QA testing](https://github.com/blue-panels/mcommander/wiki/QA-Testing), which describes the Docker sandbox the panel plugins are tried in, and [Local build check](https://github.com/blue-panels/mcommander/wiki/Local-build-check), which runs the CI build locally.
 
 For developing extensions with the Lua runtime, see [Lua](Lua).
 
@@ -21,7 +21,7 @@ Plugins for archives, Git, Docker, Kubernetes, MongoDB, S3, FTP, SFTP, Samba
 and others ship with it. The editor and the file viewer were extended
 considerably as well.
 
-![General view of MC with two panels and the embedded terminal open](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/htop_mcterm.png)
+![General view of MC with two panels and the embedded terminal open](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/htop_mcterm.png)
 
 ## Installing
 
@@ -31,7 +31,7 @@ take them from the PPA `ppa:bluepanels/mcommander`, and macOS users from the
 Homebrew tap:
 
 ```shell
-brew install blue-panels/tap/mc6
+brew install blue-panels/tap/mcommander
 ```
 
 The package is called `mcommander` and it installs beside the `mc` of the
@@ -59,7 +59,7 @@ on a remote host open without downloading it whole.
 
 User plugins are loaded from `~/.local/lib/mc6/panel-plugins`.
 
-![The panel plugin menu](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/pluguns.png)
+![The panel plugin menu](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/pluguns.png)
 
 ## Scripting
 
@@ -100,7 +100,7 @@ Supported:
 
 During extraction, absolute paths and `..` components are checked, so the contents of an archive cannot escape the selected directory.
 
-![Creating an archive from tagged files](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/arcmc.gif)
+![Creating an archive from tagged files](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/arcmc.gif)
 
 ## Structured data viewing
 
@@ -118,7 +118,7 @@ In tree mode you can expand and collapse nodes, set the expansion depth, search 
 
 The `mcview_structured_auto` option makes supported files open in structured mode automatically.
 
-![JSON in tree mode](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/viewer-tree.gif)
+![JSON in tree mode](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/viewer-tree.gif)
 
 ### Images
 
@@ -131,7 +131,7 @@ picture instead of characters, in the viewer and in the terminal alike. A short
 description of the image is printed above it, and `i` switches to the full
 properties.
 
-![A PNG image rendered in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/pla2.png)
+![A PNG image rendered in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/pla2.png)
 
 ### Markdown
 
@@ -164,7 +164,7 @@ Markdown is rendered by a Lua file handler, `lua-markdown`.
 An image is shown by its text and by the name of the file or the address it
 comes from. A file over 16 MB is left as it is.
 
-![A markdown document rendered in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/md-view.gif)
+![A markdown document rendered in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/md-view.gif)
 
 #### Mermaid diagrams
 
@@ -219,7 +219,7 @@ The filter offers:
 
 The filter applies to the current data source and shows only the matching lines, without creating a second file or a separate process.
 
-![Live filter over a log file](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/viewer-filter.gif)
+![Live filter over a log file](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/viewer-filter.gif)
 
 ### Configuring and formatting logs
 
@@ -229,15 +229,15 @@ The fetched data can also be passed to an external command for transformation or
 
 Without extra processing, structured logs, such as Serilog records in JSON, can be inconvenient to read:
 
-![A raw log stream](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/log_source_before.png)
+![A raw log stream](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/log_source_before.png)
 
 In the source dialog you can set the log fetch parameters and specify the processing command in the **Pipe through** field:
 
-![The log source dialog](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/log_source_dialog.png)
+![The log source dialog](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/log_source_dialog.png)
 
 After processing, the data is shown in a more readable form:
 
-![The formatted stream](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/log_source_after.png)
+![The formatted stream](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/log_source_after.png)
 
 ## ANSI and terminal recordings
 
@@ -298,7 +298,7 @@ Every cell is recomputed from the lines that meet in it, so corners, tees and cr
 
 This is a Lua editor script, `draw-table`, shipped in `lua/scripts/editor/draw-table`.
 
-![Drawing a table in mcedit with the draw-table script](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/draw-table.gif)
+![Drawing a table in mcedit with the draw-table script](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/draw-table.gif)
 
 ### Line filter
 
@@ -322,7 +322,7 @@ Folding is available:
 
 The command uses the selected area, or determines the nearest enclosing block relative to the cursor.
 
-![Folding and unfolding a block in mcedit](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/fold.gif)
+![Folding and unfolding a block in mcedit](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/fold.gif)
 
 ### Undo history
 
@@ -354,7 +354,7 @@ The Git plugin shows commits, branches and changed files. The built-in diff view
 
 Repositories can be saved as favorites. When a changed file is selected, the other panel moves to the corresponding file in the working directory.
 
-![Git panel with a file diff](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/git-panel.gif)
+![Git panel with a file diff](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/git-panel.gif)
 
 ### Docker
 
@@ -373,7 +373,7 @@ Local and SSH profiles are supported. For logs you can configure the number of l
 
 A formatting script for .NET and Serilog logs is included.
 
-![Configuring container logs in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/cont_source.png)
+![Configuring container logs in the viewer](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/cont_source.png)
 
 ### Kubernetes
 
@@ -444,15 +444,15 @@ Three separate dialogs were added.
 
 **Key Bindings** changes the key bindings and finds conflicts between them, with the bindings grouped by area into tabs.
 
-![The Key Bindings dialog](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/bindings.png)
+![The Key Bindings dialog](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/bindings.png)
 
 **Learn Keys** recognises the modifiers, so Ctrl, Alt and Shift are captured together with the base key.
 
-![Learn keys with modifier checkboxes](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/learn.png)
+![Learn keys with modifier checkboxes](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/learn.png)
 
 **Key Sniffer** shows the escape sequence the terminal sends for a key, along with the shortcut, the mapped action and the keycode.
 
-![The Key Sniffer dialog](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/keysn.png)
+![The Key Sniffer dialog](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/keysn.png)
 
 Terminal settings are stored in:
 

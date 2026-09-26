@@ -6,7 +6,7 @@ can be edited in place and written back. The tool is a panel plugin with its
 own screen, in the spirit of the DOS program Struct Look; its def-file format
 is compatible with Struct Look 4.00.
 
-![mcstruct on a DBF file: header fields, hex dump and def-file in sync, then the records as a grid](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/mcstruct.gif)
+![mcstruct on a DBF file: header fields, hex dump and def-file in sync, then the records as a grid](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/mcstruct.gif)
 
 ## Starting it
 
@@ -40,7 +40,7 @@ your `stl.als` into the first one.
  00000000 03 7E 08 1C  03 00 00 00  A1 00 1E 00 ...
 ```
 
-![The tree of header fields with the hex dump and the def-file zone](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/mcstruct-tree.png)
+![The tree of header fields with the hex dump and the def-file zone](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/mcstruct-tree.png)
 
 Three zones, all synced: the structure tree, the hex dump and the def-file.
 Moving in the tree highlights the field's bytes in the dump and the def-file
@@ -72,7 +72,7 @@ On terminals narrower than 120 columns the def-file goes below the hex dump.
 | F10, Esc | quit; when opened from the viewer, the viewer closes too (asks when edits are pending) |
 | Shift-F4 | back to the viewer at the current byte |
 
-![The records of a DBF as a grid, columns named from the field descriptors](https://raw.githubusercontent.com/wiki/blue-panels/mc6/assets/mcstruct-grid.png)
+![The records of a DBF as a grid, columns named from the field descriptors](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/mcstruct-grid.png)
 
 In the grid: Left/Right and Tab move between cells, `<` and `>` scroll the
 columns, F4 edits the cell, Enter follows a jump cell, Esc returns to the

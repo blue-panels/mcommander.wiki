@@ -9,7 +9,7 @@ requests of its milestone, and the summary each author wrote in them.
 The `release-notes` workflow writes all three. The tag gets a headline of
 one line. `CHANGELOG.md` in the repository gets a line per change, and
 that is what the package changelogs are built from, so `apt changelog
-mc6` says the same as this wiki. The page here gets a paragraph per
+mcommander` says the same as this wiki. The page here gets a paragraph per
 change, grouped by type (Features, Fixes, Internal) and, inside each
 type, by area (mcedit, mcview, mcterm, Panel, VFS, Core, Plugins — the
 latter split per plugin).
@@ -24,16 +24,17 @@ edit made in the wiki is overwritten by the next release; the release
 pages themselves are written once and left alone.
 
 Browsing PRs by label:
-[Feature](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3AFeature),
-[Bug fix](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3A%22Bug+fix%22),
-[Plugin](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3APlugin),
-[mcedit](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3Amcedit),
-[mcview](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3Amcview),
-[mcterm](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3Amcterm),
-[panel](https://github.com/blue-panels/mc6/pulls?q=is%3Apr+label%3Apanel)
+[Feature](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3AFeature),
+[Bug fix](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3A%22Bug+fix%22),
+[Plugin](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3APlugin),
+[mcedit](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3Amcedit),
+[mcview](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3Amcview),
+[mcterm](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3Amcterm),
+[panel](https://github.com/blue-panels/mcommander/pulls?q=is%3Apr+label%3Apanel)
 
 ## Release list
 
+- [v6.1.0](Release-v6.1.0) - 2026-09-26 - the fork is renamed M-Commander and installs beside mc; Markdown and Mermaid in the viewer, mcpeek, skin editor, editable User Menu
 - [v6.0.4](Release-v6.0.4) - 2026-09-01 - mc grows outside its core: Lua, mcstruct and plugin streams; mcterm for the subshell
 - [v6.0.3](Release-v6.0.3) - 2026-08-02 - Packaging and plugins (spell engine and panel Quick View)
 - [v6.0.2](Release-v6.0.2) - 2026-07-31 - Packaging and CI; panel plugins
