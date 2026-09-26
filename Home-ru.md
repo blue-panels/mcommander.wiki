@@ -1,8 +1,8 @@
-# M-Commander 6.0.4
+# M-Commander 6.1.0
 
 [English version](https://github.com/blue-panels/mcommander/wiki/Home)
 
-M-Commander 6.0.4 основан на GNU Midnight Commander. Что принес каждый
+M-Commander 6.1.0 основан на GNU Midnight Commander. Что принес каждый
 выпуск, перечислено на странице [Releases](Releases).
 
 Сборка, тестирование и участие в разработке: [Coding style](https://github.com/blue-panels/mcommander/wiki/Coding-style), [QA testing](https://github.com/blue-panels/mcommander/wiki/QA-Testing) - о Docker-песочнице, в которой проверяются панельные плагины, и [Local build check](https://github.com/blue-panels/mcommander/wiki/Local-build-check) - о локальном прогоне сборки CI.

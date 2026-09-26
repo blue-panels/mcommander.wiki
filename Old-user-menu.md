@@ -1,9 +1,9 @@
 # The user menu that shipped until 6.0.4
 
-mc6 no longer installs `mc.menu`. The menu on `F2` is now a key file the
+M-Commander no longer installs `mc.menu`. The menu on `F2` is now a key file the
 list edits: `Ins` adds an entry, `F4` opens it in a dialog of a hotkey, a
 label and the commands, `Del` removes it, `Ctrl-Up` and `Ctrl-Down` move
-it, and `Shift-F4` opens the file itself. mc6 ships no entries at all:
+it, and `Shift-F4` opens the file itself. M-Commander ships no entries at all:
 the menu of a new user is empty and asks for its first one.
 
 The file below is what used to ship: the menu of GNU Midnight Commander,

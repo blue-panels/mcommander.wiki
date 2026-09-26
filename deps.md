@@ -4,7 +4,7 @@ Reference for packagers. Every entry below was verified against the source tree 
 `master` = `4f881d07b`; nothing here is inferred from upstream mc or from distribution
 conventions.
 
-The tree splits cleanly in two: libraries linked into the `mc` binary itself, and
+The tree splits cleanly in two: libraries linked into the `mcommander` binary itself, and
 libraries pulled in by individual panel plugins, each of which is a separate `.so`.
 Only the first group is unavoidable for a minimal install.
 

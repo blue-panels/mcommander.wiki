@@ -1,7 +1,7 @@
 # Skins
 
-mc6 ships 49 skins in `misc/skins/`. A skin is picked in F9 -> Options ->
-Appearance, or on the command line with `mc -S NAME`. User skins go to
+M-Commander ships 51 skins in `misc/skins/`. A skin is picked in F9 -> Options ->
+Appearance, or on the command line with `mcommander -S NAME`. User skins go to
 `~/.local/share/mc6/skins/`; a file there with the same name as a shipped
 skin overrides it.
 

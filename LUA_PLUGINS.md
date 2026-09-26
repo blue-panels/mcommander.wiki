@@ -1,7 +1,7 @@
 # Lua runtime and scripts
 
 Midnight Commander can load optional Lua 5.3+ support.  Lua is not linked into
-the `mc` executable: `mc-lua.so` is a runtime extension loaded through
+the `mcommander` executable: `mc-lua.so` is a runtime extension loaded through
 `dlopen` only when it is available and enabled.  That extension discovers and
 runs Lua scripts.
 
@@ -33,7 +33,7 @@ user_scripts_dir=
 ```
 
 `user_scripts_dir` may override the user script directory, but must be an
-absolute path.  `mc --no-lua` and `MC_NO_LUA=1 mc` prevent Lua code from being
+absolute path.  `mcommander --no-lua` and `MC_NO_LUA=1 mcommander` prevent Lua code from being
 loaded for one run.
 
 **Manage Plugins** shows one native runtime, `runtime / lua / Lua engine`.

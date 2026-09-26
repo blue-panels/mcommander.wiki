@@ -10,7 +10,7 @@ is compatible with Struct Look 4.00.
 
 ## Starting it
 
-* `mcstruct FILE [DEF]` from the shell (`mcstruct` is a symlink to `mc`).
+* `mcstruct FILE [DEF]` from the shell (`mcstruct` is a symlink to `mcommander`).
   `DEF` is a def-file name without `.stl`, or a path.
 * In the file panel: F3 on a file that a `magic.ini` group hands to the plugin
   (uImage, DTB, MBR out of the box), or F9 -> Command -> Struct look
