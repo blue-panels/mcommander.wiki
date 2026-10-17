@@ -43,7 +43,7 @@ drops them.
 
 ## The file
 
-```sh
+```menu
 shell_patterns=0    # expression type
 
 ##############################################################################
