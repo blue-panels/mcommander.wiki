@@ -40,13 +40,15 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 * **Git panel.** The panel runs the bluerig editor for its Git window, shows merge conflicts and merges them on Shift-F3. ([#407](https://github.com/blue-panels/mcommander/pull/407), [#421](https://github.com/blue-panels/mcommander/pull/421))
 
+* **Changes of a branch.** The git panel shows all the changes of a branch in the diff folder at the top of the commit list, and Quick view shows the description of a commit. ([#425](https://github.com/blue-panels/mcommander/pull/425))
+
 * **Access control lists.** An editor of POSIX and Windows ACLs, from the Attributes menu. ([#409](https://github.com/blue-panels/mcommander/pull/409))
 
 * **sftp and shell-link.** sftp uses the default keys and keyboard-interactive authentication; shell-link reports the errors of a remote write or unlink. ([#411](https://github.com/blue-panels/mcommander/pull/411), [#412](https://github.com/blue-panels/mcommander/pull/412))
 
 * **Loading on first use.** Panel plugin modules are opened the first time they are used, with what is known about them kept in a cache. ([#462](https://github.com/blue-panels/mcommander/pull/462))
 
-* **bluerig.** The editor that the git, MongoDB and PostgreSQL panels run is called bluerig now, after coole was renamed; the old settings are still read. ([#467](https://github.com/blue-panels/mcommander/pull/467))
+* **bluerig.** The editor that the git, MongoDB and PostgreSQL panels run is called bluerig now. ([#467](https://github.com/blue-panels/mcommander/pull/467))
 
 * **Recoding.** Alt-e recodes the names of a plugin panel, as on a local one. ([#442](https://github.com/blue-panels/mcommander/pull/442))
 
@@ -58,29 +60,37 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 * **Clipboard of programs.** The OSC 52 clipboard text of a program in mcterm reaches the clipboard. ([#378](https://github.com/blue-panels/mcommander/pull/378))
 
-* **Sessions.** mc can outlive its terminal and be taken over from a new one. ([#423](https://github.com/blue-panels/mcommander/pull/423))
+* **Sessions.** mc can survive a closed terminal or a dropped connection: with the session plugin, the next start of mc returns to the same session. The plugin is turned on in Manage plugins. ([#423](https://github.com/blue-panels/mcommander/pull/423))
 
 ### Editor
 
-* **Embedded syntaxes.** One syntax can be embedded in another, and rule sets can be layered; there is new highlighting for Jinja2, Mermaid, Smarty and git commit messages. ([#404](https://github.com/blue-panels/mcommander/pull/404), [#405](https://github.com/blue-panels/mcommander/pull/405))
-
 * **Bracketed paste.** A paste comes in as one block and is undone in one step. ([#397](https://github.com/blue-panels/mcommander/pull/397))
 
-* **File chooser.** Open file in the editor uses a new file chooser. ([#419](https://github.com/blue-panels/mcommander/pull/419))
+* **File chooser.** A new file chooser dialog. ([#419](https://github.com/blue-panels/mcommander/pull/419))
+
+* **Editor.** Ctrl-A now selects all the text in the editor. ([#416](https://github.com/blue-panels/mcommander/pull/416))
+
+### Syntax highlighting
+
+* **Nested syntaxes.** One syntax can be embedded in another: scripts and style sheets in HTML are highlighted as JavaScript and CSS, and code blocks in markdown by the language they name. Rule sets can be layered, as in Smarty or Jinja2 templates. ([#404](https://github.com/blue-panels/mcommander/pull/404))
+
+* **New syntaxes.** Highlighting for Jinja2, Mermaid, Smarty and git commit messages. Code for awk, python and SQL inside shell scripts is highlighted by the rules of its language. ([#405](https://github.com/blue-panels/mcommander/pull/405))
 
 ### Viewer
 
-* **Plain byte search.** The viewer looks for plain bytes without building a regular expression. ([#458](https://github.com/blue-panels/mcommander/pull/458))
+* **Faster search in the viewer.** Searching for plain text or hex in large files is many times faster. ([#458](https://github.com/blue-panels/mcommander/pull/458))
 
 ### Compare view
 
 * **Three-way merge.** The compare view merges three files, with a chosen base, the active file and the copy direction shown; files are compared with the xdiff code of git. ([#413](https://github.com/blue-panels/mcommander/pull/413), [#415](https://github.com/blue-panels/mcommander/pull/415), [#422](https://github.com/blue-panels/mcommander/pull/422))
 
-* **Program name and keys.** The compare view is installed as `mcdiff6`; it compares files on "f", and Ctrl-A selects all in the editor. ([#343](https://github.com/blue-panels/mcommander/pull/343), [#416](https://github.com/blue-panels/mcommander/pull/416))
+* The compare program is renamed to `mcdiff6` because of a name clash. ([#343](https://github.com/blue-panels/mcommander/pull/343))
+
+* Compare files is now on Ctrl-X f; it used to be Ctrl-X Ctrl-d. ([#416](https://github.com/blue-panels/mcommander/pull/416))
 
 ### Interface and core
 
-* **Far mode.** An opt-in mode with the keys of Far Manager and its fast find on Alt with a character. ([#403](https://github.com/blue-panels/mcommander/pull/403), [#437](https://github.com/blue-panels/mcommander/pull/437))
+* **Optional Far mode.** A mode with the keys of Far Manager and its fast find on Alt with a character. Turned on by separate options. ([#403](https://github.com/blue-panels/mcommander/pull/403), [#437](https://github.com/blue-panels/mcommander/pull/437))
 
 * **Windows Terminal.** The keys of the Win32 input mode are read. ([#401](https://github.com/blue-panels/mcommander/pull/401))
 
@@ -101,13 +111,15 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 * A ctags jump no longer crashes the editor: the highlighting read the window that had been freed. ([#466](https://github.com/blue-panels/mcommander/pull/466))
 * The memory errors valgrind found are fixed, among them a character read past the end of a buffer chunk. ([#469](https://github.com/blue-panels/mcommander/pull/469))
 * Undo and redo take a UTF-8 character as a whole. ([#406](https://github.com/blue-panels/mcommander/pull/406))
-* The text is drawn when a late answer of the terminal comes at the start, and a dropped answer ends only its own wait. ([#445](https://github.com/blue-panels/mcommander/pull/445), [#447](https://github.com/blue-panels/mcommander/pull/447))
+* The editor shows its text at start, not just the title and the buttons until the first key press. ([#445](https://github.com/blue-panels/mcommander/pull/445))
+* An editor window moved off the screen no longer loads the CPU, and "Press any key to continue" waits for a real key press. ([#447](https://github.com/blue-panels/mcommander/pull/447))
 * ctags no longer leaks pointer buffers in tag lookups. ([#459](https://github.com/blue-panels/mcommander/pull/459))
 
 ### Viewer and quick view
 
-* The quick view shows the file at once, and pictures in plugin panels with local files. ([#464](https://github.com/blue-panels/mcommander/pull/464), [#465](https://github.com/blue-panels/mcommander/pull/465))
-* A plugin entry is fetched once for F3 and the quick view. ([#439](https://github.com/blue-panels/mcommander/pull/439))
+* Quick view shows the file as soon as the panel switches to it, not after the cursor moves. ([#464](https://github.com/blue-panels/mcommander/pull/464))
+* F3 and Quick view show pictures not only for local files but in plugin panels too. ([#465](https://github.com/blue-panels/mcommander/pull/465))
+* A file is no longer downloaded twice when viewed (F3 and Quick view) in panel plugins. ([#439](https://github.com/blue-panels/mcommander/pull/439))
 * A source gets its own display mode back when the view is done, and hex bytes are shown on a line of their own. ([#400](https://github.com/blue-panels/mcommander/pull/400), [#424](https://github.com/blue-panels/mcommander/pull/424))
 * Markdown keeps table rows whole, keeps long code lines inside their frame and shows plain text as text. ([#380](https://github.com/blue-panels/mcommander/pull/380), [#381](https://github.com/blue-panels/mcommander/pull/381), [#446](https://github.com/blue-panels/mcommander/pull/446))
 
@@ -120,21 +132,15 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 ### Panel plugins
 
 * mongo: the last bucket keeps the last document of its range. ([#448](https://github.com/blue-panels/mcommander/pull/448), [#450](https://github.com/blue-panels/mcommander/pull/450))
-* arcmc reads the table of contents through a hash of the paths. ([#451](https://github.com/blue-panels/mcommander/pull/451))
+* arcmc: Archives with hundreds of thousands of files open many times faster. ([#451](https://github.com/blue-panels/mcommander/pull/451))
 * F7 makes a directory inside an ftp or sftp connection, and shell-link makes the missing parent directories. ([#452](https://github.com/blue-panels/mcommander/pull/452), [#453](https://github.com/blue-panels/mcommander/pull/453))
-* The git panel adds diff to the commit list and the quick view of a commit. ([#425](https://github.com/blue-panels/mcommander/pull/425))
-* A plugin goes to the other panel only when it is a panel. ([#427](https://github.com/blue-panels/mcommander/pull/427))
+* Fixed a crash on Enter on a file in the git panel with Quick view in the other panel. ([#427](https://github.com/blue-panels/mcommander/pull/427))
 
 ### Interface and core
 
 * A turn of the mouse wheel is no longer taken for a press of a button. ([#433](https://github.com/blue-panels/mcommander/pull/433))
 * An external editor or viewer keeps the alternate screen. ([#428](https://github.com/blue-panels/mcommander/pull/428))
 * The Win32 input mode is preferred to the kitty protocol, and a paste that comes as its keys is read. ([#402](https://github.com/blue-panels/mcommander/pull/402), [#426](https://github.com/blue-panels/mcommander/pull/426))
-* The compare view folds the case of each line on its own. ([#420](https://github.com/blue-panels/mcommander/pull/420))
-* The user menu uses the normal terminal handoff outside the panel shell. ([#410](https://github.com/blue-panels/mcommander/pull/410))
-* The terminal title names the program by its package. ([#396](https://github.com/blue-panels/mcommander/pull/396))
-
-### Documentation and build
-
-* The documentation lists the real configure options, and configure stops on unknown ones. ([#353](https://github.com/blue-panels/mcommander/pull/353))
-* Ordinary builds keep the translation sources unchanged. ([#344](https://github.com/blue-panels/mcommander/pull/344))
+* Comparing with case ignored works for Cyrillic even when the file has an invalid UTF-8 byte. ([#420](https://github.com/blue-panels/mcommander/pull/420))
+* A program run from the user menu without the panel shell gets the keyboard, and the panels come back in the right mode after it ends. ([#410](https://github.com/blue-panels/mcommander/pull/410))
+* The title of the terminal window shows which command runs in the built-in terminal. ([#396](https://github.com/blue-panels/mcommander/pull/396))
