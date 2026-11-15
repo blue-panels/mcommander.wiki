@@ -20,8 +20,20 @@ instead, so a tape keeps rendering the demo of the revision it pins.
 | `git-panel.tape` | Git panel plugin: browse changes, open a file's diff. | `Ctrl-K` -> `Git status`, `Down` to file, `Ctrl-D` (diff), `Enter` (jump to hunk) |
 | `panel-hide.tape` | Hide a panel and run a shell command in the freed area. | `Ctrl-W` (hide left panel), type `ls`, `Enter` |
 | `skineditor.tape` | Skin editor on gruvbox256: open it from the Plugin panel list, walk the keys with the live sample, recolour two of them in the Color dialog, save the result as a user skin. | `Esc` `p` (Alt-P, Plugin panel), `3` `Enter` (Skin editor), `Down`/`Up`, `Space` (show), `Enter` (Color dialog), arrows + `Space` (pick), `b` (Bold), `o` (OK), `Esc` `2` (F2, save), type `demo`, `Esc` |
+| `duplicates.tape` | v6.2.0: find duplicate files with similar content, the groups with their similarity, F8 asking before a group loses its last copy, a picture in the quick view. | `Esc` `9` `c` (Command), `Up` x4 `Enter` (Find duplicates), `Enter` (OK), `Insert` x2, `Esc` `8` (F8), `Esc` `9` `r` `q` (quick view) |
+| `merge.tape` | v6.2.0: a file in conflict in the git panel, merged in the compare view and added to the index. | `Esc` `9` `c`, Plugin panel > Git status, `Esc` `m` (merge, Alt-M in the stand), `]`, `Esc` `6` (F6), `Esc` `2` (F2), `Esc` `0` (F10) |
+| `sqlite-tables.tape` | v6.2.0: a SQLite file as a panel; tables, a view with a join and the schema on F3. | `Enter` (open), `Esc` `3` (F3), `PageDown`, `Esc` `0` (F10) |
+| `github-panel.tape` | v6.2.0: the GitHub panel at the repository of the directory, the merged pull requests on Alt-F, one in the quick view. | Plugin panel > GitHub, `Enter` (pulls), `Esc` `f` x2 (Alt-F), `Esc` `9` `r` `q` |
 
 Fixtures: `sample.json`, `sample.log`, and `demo.keymap` (see below).
+
+The four v6.2.0 tapes are recorded with the mc installed on the host, not in
+the image: `./demo_stand.sh ~/dev/demo_home` makes a HOME of their own with
+the darkfar skin and the files they show, then `vhs <tape>`. The stand sends
+pictures to chafa's symbols (the terminal of vhs reports pixels but draws no
+sixel) and moves the merge key of the git panel to Alt-M (vhs sends no
+Shift-F3). `github-panel.tape` reads GitHub through gh with the login of the
+person who records, and starts in a clone of the repository.
 
 ## Recording
 

@@ -1,0 +1,140 @@
+# M-Commander v6.2.0
+
+[English version](https://github.com/blue-panels/mcommander/wiki/Release-v6.2.0)
+
+### Основные изменения
+
+Новый панельный плагин **duplicates** ищет копии файлов. Команда Command > Find duplicates... ищет в каталоге, а по желанию и в каталоге другой панели, файлы с одинаковым размером, именем или содержимым. Файлы сравниваются сначала по размеру, потом по хэшу первых и последних 4 КиБ, потом по хэшу всего файла, а хэши сохраняются для следующего поиска. Режим "похожее содержимое" собирает в группы и картинки, которые выглядят одинаково, и тексты, отличающиеся только концами строк и пробелами. Другая панель может быть эталонным каталогом, файлы которого никогда не перемещаются и не удаляются. Поиск идёт в фоне: кнопка "Show found" открывает панель с уже найденными группами, а меню дисков возвращает к ней. ([#463](https://github.com/blue-panels/mcommander/pull/463))
+
+![Поиск дубликатов: похожие картинки в группах, картинка в quick view, F8 спрашивает, прежде чем группа потеряет последнюю копию](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/duplicates.gif)
+
+Панельные плагины дотянулись до баз данных и GitHub. Плагин **postgres** показывает серверы PostgreSQL и выводит строки запроса таблицей; плагин **gh** показывает pull request-ы и issue GitHub; плагины **mongo** и **sqlite** по F3 показывают таблицей коллекцию, таблицу, view или страницу строк. Модули панельных плагинов открываются только при первом использовании и больше не замедляют запуск. ([#434](https://github.com/blue-panels/mcommander/pull/434), [#435](https://github.com/blue-panels/mcommander/pull/435), [#438](https://github.com/blue-panels/mcommander/pull/438), [#440](https://github.com/blue-panels/mcommander/pull/440), [#441](https://github.com/blue-panels/mcommander/pull/441), [#443](https://github.com/blue-panels/mcommander/pull/443), [#444](https://github.com/blue-panels/mcommander/pull/444), [#462](https://github.com/blue-panels/mcommander/pull/462))
+
+![База SQLite как панель: таблицы, view и схема по F3](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/sqlite-tables.gif)
+
+![Панель GitHub: влитые pull request-ы репозитория, один из них в quick view](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/github-panel.gif)
+
+Панели и встроенный терминал понимают полный **протокол клавиатуры kitty**. Работают сочетания вроде Ctrl с цифрой, строка клавиш меняется вслед за зажатым модификатором, а программы внутри mcterm тоже получают этот протокол. Поддерживается и режим ввода Win32 из Windows Terminal. ([#346](https://github.com/blue-panels/mcommander/pull/346), [#383](https://github.com/blue-panels/mcommander/pull/383), [#398](https://github.com/blue-panels/mcommander/pull/398), [#399](https://github.com/blue-panels/mcommander/pull/399), [#401](https://github.com/blue-panels/mcommander/pull/401))
+
+Просмотр различий умеет сливать три файла. Сравнение идёт кодом xdiff из git внутри программы, без запуска diff; можно выбрать базу слияния, видно, какой файл активен и в какую сторону копируется изменение. Git-панель показывает конфликты слияния и открывает это слияние по Shift-F3. ([#413](https://github.com/blue-panels/mcommander/pull/413), [#415](https://github.com/blue-panels/mcommander/pull/415), [#421](https://github.com/blue-panels/mcommander/pull/421), [#422](https://github.com/blue-panels/mcommander/pull/422))
+
+![Файл в конфликте в git-панели: слияние в просмотре различий и добавление в индекс](https://raw.githubusercontent.com/wiki/blue-panels/mcommander/assets/merge.gif)
+
+Включаемый по желанию **режим Far** даёт панелям клавиши Far Manager, в том числе быстрый поиск по Alt с буквой. ([#403](https://github.com/blue-panels/mcommander/pull/403), [#437](https://github.com/blue-panels/mcommander/pull/437))
+
+---
+
+## Возможности
+
+### Панельные плагины
+
+* **Дубликаты файлов.** Плагин duplicates, описанный выше: похожие картинки (JPEG и PNG, по перцептивному хэшу) и тексты, эталонный каталог, F8, который не удаляет файл, изменившийся после поиска, и спрашивает, прежде чем группа потеряет последнюю копию, и справка по F1. ([#463](https://github.com/blue-panels/mcommander/pull/463))
+
+* **PostgreSQL.** Панельный плагин для серверов, баз и отношений PostgreSQL; строки под SQL запроса показываются таблицей. ([#438](https://github.com/blue-panels/mcommander/pull/438), [#444](https://github.com/blue-panels/mcommander/pull/444))
+
+* **GitHub.** Плагин gh показывает pull request-ы и issue репозитория. ([#434](https://github.com/blue-panels/mcommander/pull/434))
+
+* **MongoDB.** Alt-F3 открывает редактор запросов для кластера и базы, вход работает через SCRAM-прокси, а F3 показывает коллекцию или bucket таблицей. ([#435](https://github.com/blue-panels/mcommander/pull/435), [#440](https://github.com/blue-panels/mcommander/pull/440), [#443](https://github.com/blue-panels/mcommander/pull/443))
+
+* **SQLite.** F3 показывает таблицу, view или страницу строк таблицей. ([#441](https://github.com/blue-panels/mcommander/pull/441))
+
+* **Git-панель.** Панель запускает редактор bluerig для своего окна Git, показывает конфликты слияния и сливает их по Shift-F3. ([#407](https://github.com/blue-panels/mcommander/pull/407), [#421](https://github.com/blue-panels/mcommander/pull/421))
+
+* **Списки доступа (ACL).** Редактор ACL для POSIX и Windows, из меню Attributes. ([#409](https://github.com/blue-panels/mcommander/pull/409))
+
+* **sftp и shell-link.** sftp берёт ключи по умолчанию и поддерживает вход keyboard-interactive; shell-link сообщает об ошибках записи и удаления на удалённой стороне. ([#411](https://github.com/blue-panels/mcommander/pull/411), [#412](https://github.com/blue-panels/mcommander/pull/412))
+
+* **Загрузка при первом использовании.** Модули панельных плагинов открываются при первом обращении, а сведения о них хранятся в кэше. ([#462](https://github.com/blue-panels/mcommander/pull/462))
+
+* **bluerig.** Редактор, который запускают панели git, MongoDB и PostgreSQL, теперь называется bluerig: так переименован coole. Старые настройки по-прежнему читаются. ([#467](https://github.com/blue-panels/mcommander/pull/467))
+
+* **Перекодировка.** Alt-e перекодирует имена в панели плагина, как в локальной. ([#442](https://github.com/blue-panels/mcommander/pull/442))
+
+### Встроенный терминал (mcterm)
+
+* **Протокол клавиатуры kitty.** Полный протокол в панелях и для программ в mcterm, Ctrl с цифрой и строка клавиш, следующая за зажатыми модификаторами. ([#346](https://github.com/blue-panels/mcommander/pull/346), [#383](https://github.com/blue-panels/mcommander/pull/383), [#398](https://github.com/blue-panels/mcommander/pull/398), [#399](https://github.com/blue-panels/mcommander/pull/399))
+
+* **Широкие символы и атрибуты.** Широкие символы занимают две клетки, показывается больше атрибутов SGR. ([#354](https://github.com/blue-panels/mcommander/pull/354))
+
+* **Буфер обмена программ.** Текст OSC 52 от программы в mcterm попадает в буфер обмена. ([#378](https://github.com/blue-panels/mcommander/pull/378))
+
+* **Сеансы.** mc может пережить свой терминал и быть подхвачен из нового. ([#423](https://github.com/blue-panels/mcommander/pull/423))
+
+### Редактор
+
+* **Вложенные синтаксисы.** Один синтаксис можно вложить в другой, а наборы правил накладывать слоями; появилась подсветка Jinja2, Mermaid, Smarty и сообщений коммитов git. ([#404](https://github.com/blue-panels/mcommander/pull/404), [#405](https://github.com/blue-panels/mcommander/pull/405))
+
+* **Bracketed paste.** Вставка приходит одним блоком и отменяется за один шаг. ([#397](https://github.com/blue-panels/mcommander/pull/397))
+
+* **Выбор файла.** Open file в редакторе открывает новое окно выбора файла. ([#419](https://github.com/blue-panels/mcommander/pull/419))
+
+### Просмотр
+
+* **Поиск байтов.** Просмотр ищет обычные байты, не строя регулярное выражение. ([#458](https://github.com/blue-panels/mcommander/pull/458))
+
+### Просмотр различий
+
+* **Слияние трёх файлов.** Просмотр различий сливает три файла, показывая выбранную базу, активный файл и направление копирования; сравнение идёт кодом xdiff из git. ([#413](https://github.com/blue-panels/mcommander/pull/413), [#415](https://github.com/blue-panels/mcommander/pull/415), [#422](https://github.com/blue-panels/mcommander/pull/422))
+
+* **Имя программы и клавиши.** Просмотр различий ставится как `mcdiff6`; сравнение файлов на "f", а Ctrl-A выделяет всё в редакторе. ([#343](https://github.com/blue-panels/mcommander/pull/343), [#416](https://github.com/blue-panels/mcommander/pull/416))
+
+### Интерфейс и ядро
+
+* **Режим Far.** Включаемый режим с клавишами Far Manager и его быстрым поиском по Alt с буквой. ([#403](https://github.com/blue-panels/mcommander/pull/403), [#437](https://github.com/blue-panels/mcommander/pull/437))
+
+* **Windows Terminal.** Читаются клавиши режима ввода Win32. ([#401](https://github.com/blue-panels/mcommander/pull/401))
+
+* **Виджеты.** Списки и таблицы рисуют полосы прокрутки так, как задаёт скин, меню выше экрана прокручивается, у флажков строки таблицы есть курсор. ([#408](https://github.com/blue-panels/mcommander/pull/408), [#432](https://github.com/blue-panels/mcommander/pull/432), [#436](https://github.com/blue-panels/mcommander/pull/436))
+
+* **Буфер обмена терминала.** Копирование идёт в буфер обмена терминала через OSC 52. ([#430](https://github.com/blue-panels/mcommander/pull/430))
+
+* **Картинки.** Картинки sixel рисуются заново после обновления экрана. ([#384](https://github.com/blue-panels/mcommander/pull/384))
+
+* **Меню пользователя.** У пунктов могут быть условия, а у меню есть файл для правки руками. ([#388](https://github.com/blue-panels/mcommander/pull/388))
+
+---
+
+## Исправления
+
+### Редактор
+
+* Переход ctags больше не роняет редактор: подсветка читала уже освобождённое окно. ([#466](https://github.com/blue-panels/mcommander/pull/466))
+* Исправлены ошибки памяти, найденные valgrind, среди них чтение символа за концом блока буфера. ([#469](https://github.com/blue-panels/mcommander/pull/469))
+* Отмена и повтор берут символ UTF-8 целиком. ([#406](https://github.com/blue-panels/mcommander/pull/406))
+* Текст рисуется, когда поздний ответ терминала приходит в начале, а пропавший ответ завершает только своё ожидание. ([#445](https://github.com/blue-panels/mcommander/pull/445), [#447](https://github.com/blue-panels/mcommander/pull/447))
+* ctags больше не теряет буферы указателей при поиске тегов. ([#459](https://github.com/blue-panels/mcommander/pull/459))
+
+### Просмотр и quick view
+
+* Quick view сразу показывает файл, а в панелях плагинов с локальными файлами и картинки. ([#464](https://github.com/blue-panels/mcommander/pull/464), [#465](https://github.com/blue-panels/mcommander/pull/465))
+* Запись плагина запрашивается один раз для F3 и quick view. ([#439](https://github.com/blue-panels/mcommander/pull/439))
+* Источник получает свой режим отображения обратно после просмотра, а байты в hex показываются на отдельной строке. ([#400](https://github.com/blue-panels/mcommander/pull/400), [#424](https://github.com/blue-panels/mcommander/pull/424))
+* Markdown не рвёт строки таблиц, держит длинные строки кода внутри рамки и показывает обычный текст как текст. ([#380](https://github.com/blue-panels/mcommander/pull/380), [#381](https://github.com/blue-panels/mcommander/pull/381), [#446](https://github.com/blue-panels/mcommander/pull/446))
+
+### Встроенный терминал (mcterm)
+
+* mcterm отвечает на DSR, запускает bash со своим файлом настроек, передаёт вставку в shell одним блоком и ждёт эха только после целого символа UTF-8. ([#342](https://github.com/blue-panels/mcommander/pull/342), [#356](https://github.com/blue-panels/mcommander/pull/356), [#379](https://github.com/blue-panels/mcommander/pull/379), [#382](https://github.com/blue-panels/mcommander/pull/382))
+* Home, End и Shift-Tab доходят до shell и программ как в xterm, а клавиши прокрутки и пометки работают со встроенным терминалом. ([#390](https://github.com/blue-panels/mcommander/pull/390), [#391](https://github.com/blue-panels/mcommander/pull/391), [#393](https://github.com/blue-panels/mcommander/pull/393))
+* После Enter не мелькает перенос строки, строки APC, PM и SOS пропускаются, правый prompt не читается как набранный текст, а mc выходит, когда завершается shell за панелями. ([#387](https://github.com/blue-panels/mcommander/pull/387), [#394](https://github.com/blue-panels/mcommander/pull/394), [#431](https://github.com/blue-panels/mcommander/pull/431), [#456](https://github.com/blue-panels/mcommander/pull/456))
+
+### Панельные плагины
+
+* mongo: последний bucket сохраняет последний документ своего диапазона. ([#448](https://github.com/blue-panels/mcommander/pull/448), [#450](https://github.com/blue-panels/mcommander/pull/450))
+* arcmc читает оглавление через хэш путей. ([#451](https://github.com/blue-panels/mcommander/pull/451))
+* F7 создаёт каталог внутри соединения ftp или sftp, а shell-link создаёт недостающие родительские каталоги. ([#452](https://github.com/blue-panels/mcommander/pull/452), [#453](https://github.com/blue-panels/mcommander/pull/453))
+* Git-панель добавляет diff в список коммитов и quick view коммита. ([#425](https://github.com/blue-panels/mcommander/pull/425))
+* Плагин переходит в другую панель, только если это панель. ([#427](https://github.com/blue-panels/mcommander/pull/427))
+
+### Интерфейс и ядро
+
+* Поворот колеса мыши больше не считается нажатием кнопки. ([#433](https://github.com/blue-panels/mcommander/pull/433))
+* Внешний редактор или просмотр сохраняет alternate screen. ([#428](https://github.com/blue-panels/mcommander/pull/428))
+* Режим ввода Win32 предпочитается протоколу kitty, а вставка, пришедшая его клавишами, читается. ([#402](https://github.com/blue-panels/mcommander/pull/402), [#426](https://github.com/blue-panels/mcommander/pull/426))
+* Просмотр различий приводит регистр каждой строки отдельно. ([#420](https://github.com/blue-panels/mcommander/pull/420))
+* Меню пользователя передаёт терминал обычным путём вне shell панелей. ([#410](https://github.com/blue-panels/mcommander/pull/410))
+* Заголовок терминала называет программу по имени её пакета. ([#396](https://github.com/blue-panels/mcommander/pull/396))
+
+### Документация и сборка
+
+* Документация перечисляет настоящие опции configure, а configure останавливается на неизвестных. ([#353](https://github.com/blue-panels/mcommander/pull/353))
+* Обычная сборка не трогает исходники переводов. ([#344](https://github.com/blue-panels/mcommander/pull/344))
