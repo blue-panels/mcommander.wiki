@@ -28,13 +28,13 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 ### Panel plugins
 
-* **Duplicate files.** The duplicates plugin, described above, with similar pictures (JPEG and PNG, by a perceptual hash) and texts, a reference directory, F8 that keeps a file changed since the search and asks before a group loses its last copy, and help on F1. ([#463](https://github.com/blue-panels/mcommander/pull/463))
+* **Duplicate file search.** The duplicates plugin also finds similar pictures (JPEG and PNG, by a perceptual hash) and texts. ([#463](https://github.com/blue-panels/mcommander/pull/463))
 
-* **PostgreSQL.** A panel plugin for PostgreSQL servers, databases and relations; the rows below the SQL of a query are shown as a table. ([#438](https://github.com/blue-panels/mcommander/pull/438), [#444](https://github.com/blue-panels/mcommander/pull/444))
+* **PostgreSQL.** A new panel plugin: servers, databases, schemas and tables. Alt-F3 opens a query console for the database (bluerig or psql), and F3 on a table shows its SQL and its first rows as a table. ([#438](https://github.com/blue-panels/mcommander/pull/438), [#444](https://github.com/blue-panels/mcommander/pull/444))
 
 * **GitHub.** The gh plugin lists the pull requests and issues of a repository. ([#434](https://github.com/blue-panels/mcommander/pull/434))
 
-* **MongoDB.** Alt-F3 opens the query editor for the cluster and the database, the login works through SCRAM proxies, and F3 shows a collection or a bucket as a table. ([#435](https://github.com/blue-panels/mcommander/pull/435), [#440](https://github.com/blue-panels/mcommander/pull/440), [#443](https://github.com/blue-panels/mcommander/pull/443))
+* **MongoDB.** Alt-F3 opens a query console for the database (bluerig or mongosh), and F3 on a collection shows its documents as a table. ([#435](https://github.com/blue-panels/mcommander/pull/435), [#440](https://github.com/blue-panels/mcommander/pull/440), [#443](https://github.com/blue-panels/mcommander/pull/443))
 
 * **SQLite.** F3 shows a table, a view or a page of rows as a table. ([#441](https://github.com/blue-panels/mcommander/pull/441))
 
@@ -46,15 +46,17 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 * **sftp and shell-link.** sftp uses the default keys and keyboard-interactive authentication; shell-link reports the errors of a remote write or unlink. ([#411](https://github.com/blue-panels/mcommander/pull/411), [#412](https://github.com/blue-panels/mcommander/pull/412))
 
-* **Loading on first use.** Panel plugin modules are opened the first time they are used, with what is known about them kept in a cache. ([#462](https://github.com/blue-panels/mcommander/pull/462))
+* **Lazy loading of plugins.** Panel plugins are loaded the first time they are used, which lowers the use of memory and other resources. ([#462](https://github.com/blue-panels/mcommander/pull/462))
 
-* **bluerig.** The editor that the git, MongoDB and PostgreSQL panels run is called bluerig now. ([#467](https://github.com/blue-panels/mcommander/pull/467))
+* **External editor.** The bluerig tool can be run from the panel plugins for git, MongoDB and PostgreSQL. ([#467](https://github.com/blue-panels/mcommander/pull/467))
 
 * **Recoding.** Alt-e recodes the names of a plugin panel, as on a local one. ([#442](https://github.com/blue-panels/mcommander/pull/442))
 
 ### Built-in terminal (mcterm)
 
-* **Kitty keyboard protocol.** The full protocol in the panels and for the programs in mcterm, Ctrl with a digit, and a key bar that follows the held modifiers. ([#346](https://github.com/blue-panels/mcommander/pull/346), [#383](https://github.com/blue-panels/mcommander/pull/383), [#398](https://github.com/blue-panels/mcommander/pull/398), [#399](https://github.com/blue-panels/mcommander/pull/399))
+* **Kitty keyboard protocol.** The full protocol in the panels and for the programs in mcterm, and Ctrl with a digit. ([#346](https://github.com/blue-panels/mcommander/pull/346), [#383](https://github.com/blue-panels/mcommander/pull/383), [#398](https://github.com/blue-panels/mcommander/pull/398), [#399](https://github.com/blue-panels/mcommander/pull/399))
+
+* **Key bar with modifiers.** While Shift, Ctrl or Alt is held, the key bar shows the commands of the F keys with that modifier. It needs a terminal with the kitty keyboard protocol and is turned on by the `keybar_modifiers` option in the settings file. ([#398](https://github.com/blue-panels/mcommander/pull/398))
 
 * **Wide characters and attributes.** Wide characters take two cells, and more SGR attributes are shown. ([#354](https://github.com/blue-panels/mcommander/pull/354))
 

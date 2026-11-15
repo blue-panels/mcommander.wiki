@@ -28,13 +28,13 @@
 
 ### Панельные плагины
 
-* **Дубликаты файлов.** Плагин duplicates, описанный выше: похожие картинки (JPEG и PNG, по перцептивному хэшу) и тексты, эталонный каталог, F8, который не удаляет файл, изменившийся после поиска, и спрашивает, прежде чем группа потеряет последнюю копию, и справка по F1. ([#463](https://github.com/blue-panels/mcommander/pull/463))
+* **Поиск дубликатов файлов.** Плагин duplicates позволяет искать похожие изображения (JPEG и PNG, по перцептивному хэшу) и тексты. ([#463](https://github.com/blue-panels/mcommander/pull/463))
 
-* **PostgreSQL.** Панельный плагин для серверов, баз и отношений PostgreSQL; строки под SQL запроса показываются таблицей. ([#438](https://github.com/blue-panels/mcommander/pull/438), [#444](https://github.com/blue-panels/mcommander/pull/444))
+* **PostgreSQL.** Новый панельный плагин: серверы, базы, схемы и таблицы. Alt-F3 открывает консоль запросов к базе (bluerig или psql), а F3 на таблице показывает её SQL и первые строки таблицей. ([#438](https://github.com/blue-panels/mcommander/pull/438), [#444](https://github.com/blue-panels/mcommander/pull/444))
 
 * **GitHub.** Плагин gh показывает pull request-ы и issue репозитория. ([#434](https://github.com/blue-panels/mcommander/pull/434))
 
-* **MongoDB.** Alt-F3 открывает редактор запросов для кластера и базы, вход работает через SCRAM-прокси, а F3 показывает коллекцию или bucket таблицей. ([#435](https://github.com/blue-panels/mcommander/pull/435), [#440](https://github.com/blue-panels/mcommander/pull/440), [#443](https://github.com/blue-panels/mcommander/pull/443))
+* **MongoDB.** Alt-F3 открывает консоль запросов к базе (bluerig или mongosh), а F3 на коллекции показывает документы таблицей. ([#435](https://github.com/blue-panels/mcommander/pull/435), [#440](https://github.com/blue-panels/mcommander/pull/440), [#443](https://github.com/blue-panels/mcommander/pull/443))
 
 * **SQLite.** F3 показывает таблицу, view или страницу строк таблицей. ([#441](https://github.com/blue-panels/mcommander/pull/441))
 
@@ -46,15 +46,17 @@
 
 * **sftp и shell-link.** sftp берёт ключи по умолчанию и поддерживает вход keyboard-interactive; shell-link сообщает об ошибках записи и удаления на удалённой стороне. ([#411](https://github.com/blue-panels/mcommander/pull/411), [#412](https://github.com/blue-panels/mcommander/pull/412))
 
-* **Загрузка при первом использовании.** Модули панельных плагинов открываются при первом обращении, а сведения о них хранятся в кэше. ([#462](https://github.com/blue-panels/mcommander/pull/462))
+* **Ленивая загрузка плагинов.** Панельные плагины загружаются при первом обращении, что позволяет снизить потребление памяти и ресурсов. ([#462](https://github.com/blue-panels/mcommander/pull/462))
 
-* **bluerig.** Редактор, который запускают панели git, MongoDB и PostgreSQL, теперь называется bluerig. ([#467](https://github.com/blue-panels/mcommander/pull/467))
+* **Внешний редактор.** Утилиту bluerig можно запускать из панельных плагинов для работы с git, MongoDB и PostgreSQL. ([#467](https://github.com/blue-panels/mcommander/pull/467))
 
 * **Перекодировка.** Alt-e перекодирует имена в панели плагина, как в локальной. ([#442](https://github.com/blue-panels/mcommander/pull/442))
 
 ### Встроенный терминал (mcterm)
 
-* **Протокол клавиатуры kitty.** Полный протокол в панелях и для программ в mcterm, Ctrl с цифрой и строка клавиш, следующая за зажатыми модификаторами. ([#346](https://github.com/blue-panels/mcommander/pull/346), [#383](https://github.com/blue-panels/mcommander/pull/383), [#398](https://github.com/blue-panels/mcommander/pull/398), [#399](https://github.com/blue-panels/mcommander/pull/399))
+* **Протокол клавиатуры kitty.** Полный протокол в панелях и для программ в mcterm, Ctrl с цифрой. ([#346](https://github.com/blue-panels/mcommander/pull/346), [#383](https://github.com/blue-panels/mcommander/pull/383), [#398](https://github.com/blue-panels/mcommander/pull/398), [#399](https://github.com/blue-panels/mcommander/pull/399))
+
+* **Строка клавиш с модификаторами.** Пока зажат Shift, Ctrl или Alt, нижняя строка клавиш показывает команды F-клавиш с этим модификатором. Нужен терминал с протоколом клавиатуры kitty; включается опцией `keybar_modifiers` в файле настроек. ([#398](https://github.com/blue-panels/mcommander/pull/398))
 
 * **Широкие символы и атрибуты.** Широкие символы занимают две клетки, показывается больше атрибутов SGR. ([#354](https://github.com/blue-panels/mcommander/pull/354))
 
