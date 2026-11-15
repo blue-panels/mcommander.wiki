@@ -28,7 +28,7 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 ### Panel plugins
 
-* **Duplicate file search.** The duplicates plugin also finds similar pictures (JPEG and PNG, by a perceptual hash) and texts. ([#463](https://github.com/blue-panels/mcommander/pull/463))
+* **Duplicate file search.** The duplicates plugin also finds similar pictures (JPEG and PNG, using a perceptual hash) and texts. ([#463](https://github.com/blue-panels/mcommander/pull/463))
 
 * **PostgreSQL.** A new panel plugin: servers, databases, schemas and tables. Alt-F3 opens a query console for the database (bluerig or psql), and F3 on a table shows its SQL and its first rows as a table. ([#438](https://github.com/blue-panels/mcommander/pull/438), [#444](https://github.com/blue-panels/mcommander/pull/444))
 
@@ -50,7 +50,7 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 * **External editor.** The bluerig tool can be run from the panel plugins for git, MongoDB and PostgreSQL. ([#467](https://github.com/blue-panels/mcommander/pull/467))
 
-* **Recoding.** Alt-e recodes the names of a plugin panel, as on a local one. ([#442](https://github.com/blue-panels/mcommander/pull/442))
+* **Recoding.** Alt-e recodes filenames in a plugin panel, as in a local one. ([#442](https://github.com/blue-panels/mcommander/pull/442))
 
 ### Built-in terminal (mcterm)
 
@@ -98,7 +98,7 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 * **Widgets.** Lists and tables draw scrollbars as the skin sets them, a drop-down menu taller than the screen scrolls, and the check boxes of a table row get a cursor. ([#408](https://github.com/blue-panels/mcommander/pull/408), [#432](https://github.com/blue-panels/mcommander/pull/432), [#436](https://github.com/blue-panels/mcommander/pull/436))
 
-* **Clipboard of the terminal.** Copying goes to the clipboard of the terminal by OSC 52. ([#430](https://github.com/blue-panels/mcommander/pull/430))
+* **Clipboard of the terminal.** Copying goes to the clipboard of the terminal via OSC 52. ([#430](https://github.com/blue-panels/mcommander/pull/430))
 
 * **Pictures.** Sixel pictures are drawn again after the screen is refreshed. ([#384](https://github.com/blue-panels/mcommander/pull/384))
 
@@ -129,7 +129,7 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 * mcterm answers DSR, starts bash with its own startup file, passes a paste to the shell as one block and waits for the echo only after a whole UTF-8 character. ([#342](https://github.com/blue-panels/mcommander/pull/342), [#356](https://github.com/blue-panels/mcommander/pull/356), [#379](https://github.com/blue-panels/mcommander/pull/379), [#382](https://github.com/blue-panels/mcommander/pull/382))
 * Home, End and Shift-Tab reach the shell and the programs as in xterm, and the scroll and tag keys work with the embedded terminal. ([#390](https://github.com/blue-panels/mcommander/pull/390), [#391](https://github.com/blue-panels/mcommander/pull/391), [#393](https://github.com/blue-panels/mcommander/pull/393))
-* No line break shows right after Enter, APC, PM and SOS strings are skipped, the right prompt is not read as typed text, and mc quits when the shell behind the panels ends. ([#387](https://github.com/blue-panels/mcommander/pull/387), [#394](https://github.com/blue-panels/mcommander/pull/394), [#431](https://github.com/blue-panels/mcommander/pull/431), [#456](https://github.com/blue-panels/mcommander/pull/456))
+* No line break shows right after Enter, APC, PM and SOS strings are skipped, the right prompt is not read as typed text, and mc quits when the shell behind the panels exits. ([#387](https://github.com/blue-panels/mcommander/pull/387), [#394](https://github.com/blue-panels/mcommander/pull/394), [#431](https://github.com/blue-panels/mcommander/pull/431), [#456](https://github.com/blue-panels/mcommander/pull/456))
 
 ### Panel plugins
 
@@ -140,9 +140,9 @@ An opt-in **Far mode** gives the panels the keys of Far Manager, including the f
 
 ### Interface and core
 
-* A turn of the mouse wheel is no longer taken for a press of a button. ([#433](https://github.com/blue-panels/mcommander/pull/433))
+* A mouse wheel scroll is no longer treated as a button press. ([#433](https://github.com/blue-panels/mcommander/pull/433))
 * An external editor or viewer keeps the alternate screen. ([#428](https://github.com/blue-panels/mcommander/pull/428))
 * The Win32 input mode is preferred to the kitty protocol, and a paste that comes as its keys is read. ([#402](https://github.com/blue-panels/mcommander/pull/402), [#426](https://github.com/blue-panels/mcommander/pull/426))
 * Comparing with case ignored works for Cyrillic even when the file has an invalid UTF-8 byte. ([#420](https://github.com/blue-panels/mcommander/pull/420))
-* A program run from the user menu without the panel shell gets the keyboard, and the panels come back in the right mode after it ends. ([#410](https://github.com/blue-panels/mcommander/pull/410))
+* A program run from the user menu without the panel shell gets the keyboard, and the panels come back in the right mode after it exits. ([#410](https://github.com/blue-panels/mcommander/pull/410))
 * The title of the terminal window shows which command runs in the built-in terminal. ([#396](https://github.com/blue-panels/mcommander/pull/396))
