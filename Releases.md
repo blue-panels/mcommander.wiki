@@ -34,6 +34,7 @@ Browsing PRs by label:
 
 ## Release list
 
+- [v6.2.0](Release-v6.2.0) - 2026-11-15 - panel plugins for PostgreSQL, GitHub and duplicate files; full kitty keyboard protocol, three-way merge in the compare view, optional Far mode
 - [v6.1.0](Release-v6.1.0) - 2026-09-26 - the fork is renamed M-Commander and installs beside mc; Markdown and Mermaid in the viewer, mcpeek, skin editor, editable User Menu
 - [v6.0.4](Release-v6.0.4) - 2026-09-01 - mc grows outside its core: Lua, mcstruct and plugin streams; mcterm for the subshell
 - [v6.0.3](Release-v6.0.3) - 2026-08-02 - Packaging and plugins (spell engine and panel Quick View)

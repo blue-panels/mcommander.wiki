@@ -1,4 +1,4 @@
-# M-Commander v6.2.0
+# M-Commander v6.2.0 (2026-11-15)
 
 [Русская версия](https://github.com/blue-panels/mcommander/wiki/Release-v6.2.0-ru)
 
