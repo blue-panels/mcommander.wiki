@@ -460,6 +460,8 @@ Terminal settings are stored in:
 ~/.config/mc6/term/<TERM>
 ```
 
+Setting up the clipboard and window size in kitty is described on the [M-Commander in kitty](Kitty) page.
+
 ## Summary
 
 The fork is devoted to five directions:
