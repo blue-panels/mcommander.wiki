@@ -67,11 +67,17 @@ map shift+insert paste_from_clipboard
 M-Commander перехватывает мышь, поэтому, чтобы выделить текст средствами kitty, держите **Shift**.
 Затем Ctrl+Shift+C копирует выделение.
 
+С `copy_on_select clipboard` в `kitty.conf` выделение мышью сразу попадает в CLIPBOARD, и Ctrl+V
+вставляет его в любой программе без Ctrl+Shift+C. На тачпаде слово целиком выделяется двойным тапом.
+
 ## Пример `kitty.conf`
 
 ```conf
 map ctrl+shift+c copy_to_clipboard
 map shift+insert paste_from_clipboard
+
+# Выделение мышью сразу попадает в системный буфер
+copy_on_select clipboard
 
 # Размер нового окна: 140 символов на 36 строк
 remember_window_size no

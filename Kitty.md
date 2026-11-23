@@ -67,11 +67,18 @@ The middle mouse button still pastes the mouse selection.
 M-Commander captures the mouse, so hold **Shift** to select text with kitty itself. Ctrl+Shift+C
 then copies the selection.
 
+With `copy_on_select clipboard` in `kitty.conf`, a mouse selection goes straight to CLIPBOARD,
+so Ctrl+V pastes it in any application without pressing Ctrl+Shift+C. On a touchpad, a double tap
+selects a whole word.
+
 ## Sample `kitty.conf`
 
 ```conf
 map ctrl+shift+c copy_to_clipboard
 map shift+insert paste_from_clipboard
+
+# A mouse selection goes straight to the system clipboard
+copy_on_select clipboard
 
 # New window size: 140 columns by 36 rows
 remember_window_size no
